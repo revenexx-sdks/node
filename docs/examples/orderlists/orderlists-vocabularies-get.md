@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const orderlists = new sdk.Orderlists(client);
 
 const result = await orderlists.orderlistsVocabulariesGet({
-    name: sdk.OrderlistsVocabulariesGetName.Kinds
+    name: sdk.OrderlistsVocabulariesGetName.Digeststatuses
 });
 ```

@@ -9,11 +9,11 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsCreate({
-    code: '',
     kind: sdk.LoyaltyProgramsCreateKind.Points,
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
+    code: '', // optional
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional

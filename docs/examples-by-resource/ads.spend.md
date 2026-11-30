@@ -19,6 +19,27 @@ const result = await adsSpend.adsSpendFigures({
 });
 ```
 
+## ads-spend-campaigns
+
+Read the ad spend of several campaigns
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const adsSpend = new sdk.AdsSpend(client);
+
+const result = await adsSpend.adsSpendCampaigns({
+    campaignIds: '',
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
+});
+```
+
 ## ads-spend-roas
 
 Read the return on ad spend of a campaign
@@ -36,6 +57,27 @@ const adsSpend = new sdk.AdsSpend(client);
 const result = await adsSpend.adsSpendRoas({
     campaignId: '',
     model: sdk.Model.FirstTouch // optional
+});
+```
+
+## ads-spend-campaign
+
+Read a campaign's ad spend per platform
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const adsSpend = new sdk.AdsSpend(client);
+
+const result = await adsSpend.adsSpendCampaign({
+    campaignId: '',
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```
 
@@ -107,5 +149,26 @@ const adsSpend = new sdk.AdsSpend(client);
 
 const result = await adsSpend.adsSpendGet({
     id: ''
+});
+```
+
+## ads-spend-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const adsSpend = new sdk.AdsSpend(client);
+
+const result = await adsSpend.adsSpendSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```

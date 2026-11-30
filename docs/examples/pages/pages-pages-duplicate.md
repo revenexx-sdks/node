@@ -10,6 +10,7 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesDuplicate({
     id: '',
+    actor: {}, // optional
     slug: 'about-us-2', // optional
     title: 'About us (copy)' // optional
 });

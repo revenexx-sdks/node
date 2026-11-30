@@ -52,11 +52,11 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsCreate({
-    code: '',
     kind: sdk.LoyaltyProgramsCreateKind.Points,
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
+    code: '', // optional
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional
@@ -174,6 +174,25 @@ const result = await loyaltyPrograms.loyaltyProgramsUpdate({
 });
 ```
 
+## loyalty-programs-checklist
+
+Check whether a programme is ready to start
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
+
+const result = await loyaltyPrograms.loyaltyProgramsChecklist({
+    id: ''
+});
+```
+
 ## loyalty-programs-figures
 
 Read the active members of a programme per tier
@@ -190,6 +209,30 @@ const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsFigures({
     id: ''
+});
+```
+
+## loyalty-programs-near-next-tier
+
+List the holders just below their next tier
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
+
+const result = await loyaltyPrograms.loyaltyProgramsNearNextTier({
+    id: '',
+    period: '2026', // optional
+    gap: 5000, // optional
+    limit: 50, // optional
+    offset: 0, // optional
+    order: sdk.Order.GapAsc // optional
 });
 ```
 
@@ -213,6 +256,27 @@ const result = await loyaltyPrograms.loyaltyProgramsOpenPeriod({
 });
 ```
 
+## loyalty-programs-preview
+
+Preview who would hold which tier today, and what the programme would cost
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
+
+const result = await loyaltyPrograms.loyaltyProgramsPreview({
+    id: '',
+    period: '2026', // optional
+    gap: 5000 // optional
+});
+```
+
 ## loyalty-programs-restore
 
 Bring a programme back out of the trash
@@ -229,5 +293,46 @@ const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsRestore({
     id: ''
+});
+```
+
+## loyalty-programs-start
+
+Start a programme
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
+
+const result = await loyaltyPrograms.loyaltyProgramsStart({
+    id: '',
+    data: {}
+});
+```
+
+## loyalty-programs-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
+
+const result = await loyaltyPrograms.loyaltyProgramsSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```

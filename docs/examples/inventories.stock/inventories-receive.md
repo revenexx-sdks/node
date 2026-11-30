@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesReceive({
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     productId: '', // optional

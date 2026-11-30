@@ -11,6 +11,7 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 const result = await pagesCollaboration.pagesEditorCommentsUpdate({
     pageId: '',
     uuid: '',
-    body: '<p>Please shorten this headline.</p>'
+    body: '<p>Please shorten this headline.</p>',
+    actor: {} // optional
 });
 ```

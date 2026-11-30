@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsBatch({
+    badges: true, // optional
     full: true, // optional
     ids: [], // optional
     skus: [] // optional

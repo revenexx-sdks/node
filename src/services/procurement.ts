@@ -5,6 +5,8 @@ import { Condition } from '../enums/condition';
 import { Effect } from '../enums/effect';
 import { ApproverType } from '../enums/approver-type';
 import { ProcurementPurchaseRequestItemsCreateType } from '../enums/procurement-purchase-request-items-create-type';
+import { Unmatched } from '../enums/unmatched';
+import { BudgetBasis } from '../enums/budget-basis';
 import { ProcurementVocabulariesGetName } from '../enums/procurement-vocabularies-get-name';
 
 export class Procurement {
@@ -1331,39 +1333,43 @@ export class Procurement {
      * @param {number} params.limit - Page size (default 50, max 200).
      * @param {number} params.offset - Row offset for pagination (default 0).
      * @param {string} params.order - Sort as 'column.asc' | 'column.desc', e.g. 'created_at.desc'.
+     * @param {string} params.externalId - Exact-match filter on the key the system that owns or mirrors the purchase request line knows it by — how an import finds the row it wrote last run instead of opening a second one. Unique per tenant, so this answers at most one purchase request line; one nobody imported matches nothing.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    procurementPurchaseRequestItemsList(params?: { limit?: number, offset?: number, order?: string }): Promise<{}>;
+    procurementPurchaseRequestItemsList(params?: { limit?: number, offset?: number, order?: string, externalId?: string }): Promise<{}>;
     /**
      *
      * @param {number} limit - Page size (default 50, max 200).
      * @param {number} offset - Row offset for pagination (default 0).
      * @param {string} order - Sort as 'column.asc' | 'column.desc', e.g. 'created_at.desc'.
+     * @param {string} externalId - Exact-match filter on the key the system that owns or mirrors the purchase request line knows it by — how an import finds the row it wrote last run instead of opening a second one. Unique per tenant, so this answers at most one purchase request line; one nobody imported matches nothing.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    procurementPurchaseRequestItemsList(limit?: number, offset?: number, order?: string): Promise<{}>;
+    procurementPurchaseRequestItemsList(limit?: number, offset?: number, order?: string, externalId?: string): Promise<{}>;
     procurementPurchaseRequestItemsList(
-        paramsOrFirst?: { limit?: number, offset?: number, order?: string } | number,
-        ...rest: [(number)?, (string)?]    
+        paramsOrFirst?: { limit?: number, offset?: number, order?: string, externalId?: string } | number,
+        ...rest: [(number)?, (string)?, (string)?]    
     ): Promise<{}> {
-        let params: { limit?: number, offset?: number, order?: string };
+        let params: { limit?: number, offset?: number, order?: string, externalId?: string };
         
         if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { limit?: number, offset?: number, order?: string };
+            params = (paramsOrFirst || {}) as { limit?: number, offset?: number, order?: string, externalId?: string };
         } else {
             params = {
                 limit: paramsOrFirst as number,
                 offset: rest[0] as number,
-                order: rest[1] as string            
+                order: rest[1] as string,
+                externalId: rest[2] as string            
             };
         }
         
         const limit = params.limit;
         const offset = params.offset;
         const order = params.order;
+        const externalId = params.externalId;
 
 
         const apiPath = '/v1/procurement/purchase-request-items';
@@ -1376,6 +1382,9 @@ export class Procurement {
         }
         if (typeof order !== 'undefined') {
             apiPayload['order'] = order;
+        }
+        if (typeof externalId !== 'undefined') {
+            apiPayload['external_id'] = externalId;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1397,6 +1406,8 @@ export class Procurement {
      * @param {number} params.quantity - 
      * @param {object} params.configuration - 
      * @param {string} params.costCenter - 
+     * @param {string} params.externalId - The key this purchase request line has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request line with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request line, not the spend.
+     * @param {object} params.externalRefs - Every OTHER system that knows this purchase request line, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} params.lineTotal - 
      * @param {object} params.metadata - 
      * @param {number} params.position - 
@@ -1404,6 +1415,8 @@ export class Procurement {
      * @param {object} params.product - 
      * @param {string} params.productId - 
      * @param {string} params.sku - 
+     * @param {object} params.sourceData - What the source said about this purchase request line, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} params.sourceSyncedAt - When this purchase request line was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} params.taxAmount - 
      * @param {number} params.taxRate - 
      * @param {ProcurementPurchaseRequestItemsCreateType} params.type - 
@@ -1413,7 +1426,7 @@ export class Procurement {
      * @throws {RevenexxException}
      * @returns {Promise<Models.PurchaseRequestItem>}
      */
-    procurementPurchaseRequestItemsCreate(params: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object }): Promise<Models.PurchaseRequestItem>;
+    procurementPurchaseRequestItemsCreate(params: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object }): Promise<Models.PurchaseRequestItem>;
     /**
      *
      * @param {string} name - 
@@ -1421,6 +1434,8 @@ export class Procurement {
      * @param {number} quantity - 
      * @param {object} configuration - 
      * @param {string} costCenter - 
+     * @param {string} externalId - The key this purchase request line has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request line with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request line, not the spend.
+     * @param {object} externalRefs - Every OTHER system that knows this purchase request line, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} lineTotal - 
      * @param {object} metadata - 
      * @param {number} position - 
@@ -1428,6 +1443,8 @@ export class Procurement {
      * @param {object} product - 
      * @param {string} productId - 
      * @param {string} sku - 
+     * @param {object} sourceData - What the source said about this purchase request line, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} sourceSyncedAt - When this purchase request line was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} taxAmount - 
      * @param {number} taxRate - 
      * @param {ProcurementPurchaseRequestItemsCreateType} type - 
@@ -1438,15 +1455,15 @@ export class Procurement {
      * @returns {Promise<Models.PurchaseRequestItem>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    procurementPurchaseRequestItemsCreate(name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object): Promise<Models.PurchaseRequestItem>;
+    procurementPurchaseRequestItemsCreate(name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object): Promise<Models.PurchaseRequestItem>;
     procurementPurchaseRequestItemsCreate(
-        paramsOrFirst: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object } | string,
-        ...rest: [(string)?, (number)?, (object)?, (string)?, (number)?, (object)?, (number)?, (string)?, (object)?, (string)?, (string)?, (number)?, (number)?, (ProcurementPurchaseRequestItemsCreateType)?, (string)?, (number)?, (object)?]    
+        paramsOrFirst: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object } | string,
+        ...rest: [(string)?, (number)?, (object)?, (string)?, (string)?, (object)?, (number)?, (object)?, (number)?, (string)?, (object)?, (string)?, (string)?, (object)?, (string)?, (number)?, (number)?, (ProcurementPurchaseRequestItemsCreateType)?, (string)?, (number)?, (object)?]    
     ): Promise<Models.PurchaseRequestItem> {
-        let params: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
+        let params: { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
+            params = (paramsOrFirst || {}) as { name: string, purchaseRequestId: string, quantity: number, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, position?: number, positionText?: string, product?: object, productId?: string, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
         } else {
             params = {
                 name: paramsOrFirst as string,
@@ -1454,19 +1471,23 @@ export class Procurement {
                 quantity: rest[1] as number,
                 configuration: rest[2] as object,
                 costCenter: rest[3] as string,
-                lineTotal: rest[4] as number,
-                metadata: rest[5] as object,
-                position: rest[6] as number,
-                positionText: rest[7] as string,
-                product: rest[8] as object,
-                productId: rest[9] as string,
-                sku: rest[10] as string,
-                taxAmount: rest[11] as number,
-                taxRate: rest[12] as number,
-                type: rest[13] as ProcurementPurchaseRequestItemsCreateType,
-                unit: rest[14] as string,
-                unitPrice: rest[15] as number,
-                userData: rest[16] as object            
+                externalId: rest[4] as string,
+                externalRefs: rest[5] as object,
+                lineTotal: rest[6] as number,
+                metadata: rest[7] as object,
+                position: rest[8] as number,
+                positionText: rest[9] as string,
+                product: rest[10] as object,
+                productId: rest[11] as string,
+                sku: rest[12] as string,
+                sourceData: rest[13] as object,
+                sourceSyncedAt: rest[14] as string,
+                taxAmount: rest[15] as number,
+                taxRate: rest[16] as number,
+                type: rest[17] as ProcurementPurchaseRequestItemsCreateType,
+                unit: rest[18] as string,
+                unitPrice: rest[19] as number,
+                userData: rest[20] as object            
             };
         }
         
@@ -1475,6 +1496,8 @@ export class Procurement {
         const quantity = params.quantity;
         const configuration = params.configuration;
         const costCenter = params.costCenter;
+        const externalId = params.externalId;
+        const externalRefs = params.externalRefs;
         const lineTotal = params.lineTotal;
         const metadata = params.metadata;
         const position = params.position;
@@ -1482,6 +1505,8 @@ export class Procurement {
         const product = params.product;
         const productId = params.productId;
         const sku = params.sku;
+        const sourceData = params.sourceData;
+        const sourceSyncedAt = params.sourceSyncedAt;
         const taxAmount = params.taxAmount;
         const taxRate = params.taxRate;
         const type = params.type;
@@ -1506,6 +1531,12 @@ export class Procurement {
         }
         if (typeof costCenter !== 'undefined') {
             apiPayload['cost_center'] = costCenter;
+        }
+        if (typeof externalId !== 'undefined') {
+            apiPayload['external_id'] = externalId;
+        }
+        if (typeof externalRefs !== 'undefined') {
+            apiPayload['external_refs'] = externalRefs;
         }
         if (typeof lineTotal !== 'undefined') {
             apiPayload['line_total'] = lineTotal;
@@ -1536,6 +1567,12 @@ export class Procurement {
         }
         if (typeof sku !== 'undefined') {
             apiPayload['sku'] = sku;
+        }
+        if (typeof sourceData !== 'undefined') {
+            apiPayload['source_data'] = sourceData;
+        }
+        if (typeof sourceSyncedAt !== 'undefined') {
+            apiPayload['source_synced_at'] = sourceSyncedAt;
         }
         if (typeof taxAmount !== 'undefined') {
             apiPayload['tax_amount'] = taxAmount;
@@ -1672,6 +1709,8 @@ export class Procurement {
      * @param {string} params.id - 
      * @param {object} params.configuration - 
      * @param {string} params.costCenter - 
+     * @param {string} params.externalId - The key this purchase request line has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request line with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request line, not the spend.
+     * @param {object} params.externalRefs - Every OTHER system that knows this purchase request line, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} params.lineTotal - 
      * @param {object} params.metadata - 
      * @param {string} params.name - 
@@ -1682,6 +1721,8 @@ export class Procurement {
      * @param {string} params.purchaseRequestId - 
      * @param {number} params.quantity - 
      * @param {string} params.sku - 
+     * @param {object} params.sourceData - What the source said about this purchase request line, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} params.sourceSyncedAt - When this purchase request line was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} params.taxAmount - 
      * @param {number} params.taxRate - 
      * @param {ProcurementPurchaseRequestItemsCreateType} params.type - 
@@ -1691,12 +1732,14 @@ export class Procurement {
      * @throws {RevenexxException}
      * @returns {Promise<Models.PurchaseRequestItem>}
      */
-    procurementPurchaseRequestItemsUpdate(params: { id: string, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object }): Promise<Models.PurchaseRequestItem>;
+    procurementPurchaseRequestItemsUpdate(params: { id: string, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object }): Promise<Models.PurchaseRequestItem>;
     /**
      *
      * @param {string} id - 
      * @param {object} configuration - 
      * @param {string} costCenter - 
+     * @param {string} externalId - The key this purchase request line has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request line with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request line, not the spend.
+     * @param {object} externalRefs - Every OTHER system that knows this purchase request line, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} lineTotal - 
      * @param {object} metadata - 
      * @param {string} name - 
@@ -1707,6 +1750,8 @@ export class Procurement {
      * @param {string} purchaseRequestId - 
      * @param {number} quantity - 
      * @param {string} sku - 
+     * @param {object} sourceData - What the source said about this purchase request line, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} sourceSyncedAt - When this purchase request line was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} taxAmount - 
      * @param {number} taxRate - 
      * @param {ProcurementPurchaseRequestItemsCreateType} type - 
@@ -1717,42 +1762,48 @@ export class Procurement {
      * @returns {Promise<Models.PurchaseRequestItem>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    procurementPurchaseRequestItemsUpdate(id: string, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object): Promise<Models.PurchaseRequestItem>;
+    procurementPurchaseRequestItemsUpdate(id: string, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object): Promise<Models.PurchaseRequestItem>;
     procurementPurchaseRequestItemsUpdate(
-        paramsOrFirst: { id: string, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object } | string,
-        ...rest: [(object)?, (string)?, (number)?, (object)?, (string)?, (number)?, (string)?, (object)?, (string)?, (string)?, (number)?, (string)?, (number)?, (number)?, (ProcurementPurchaseRequestItemsCreateType)?, (string)?, (number)?, (object)?]    
+        paramsOrFirst: { id: string, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object } | string,
+        ...rest: [(object)?, (string)?, (string)?, (object)?, (number)?, (object)?, (string)?, (number)?, (string)?, (object)?, (string)?, (string)?, (number)?, (string)?, (object)?, (string)?, (number)?, (number)?, (ProcurementPurchaseRequestItemsCreateType)?, (string)?, (number)?, (object)?]    
     ): Promise<Models.PurchaseRequestItem> {
-        let params: { id: string, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
+        let params: { id: string, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, configuration?: object, costCenter?: string, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
+            params = (paramsOrFirst || {}) as { id: string, configuration?: object, costCenter?: string, externalId?: string, externalRefs?: object, lineTotal?: number, metadata?: object, name?: string, position?: number, positionText?: string, product?: object, productId?: string, purchaseRequestId?: string, quantity?: number, sku?: string, sourceData?: object, sourceSyncedAt?: string, taxAmount?: number, taxRate?: number, type?: ProcurementPurchaseRequestItemsCreateType, unit?: string, unitPrice?: number, userData?: object };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 configuration: rest[0] as object,
                 costCenter: rest[1] as string,
-                lineTotal: rest[2] as number,
-                metadata: rest[3] as object,
-                name: rest[4] as string,
-                position: rest[5] as number,
-                positionText: rest[6] as string,
-                product: rest[7] as object,
-                productId: rest[8] as string,
-                purchaseRequestId: rest[9] as string,
-                quantity: rest[10] as number,
-                sku: rest[11] as string,
-                taxAmount: rest[12] as number,
-                taxRate: rest[13] as number,
-                type: rest[14] as ProcurementPurchaseRequestItemsCreateType,
-                unit: rest[15] as string,
-                unitPrice: rest[16] as number,
-                userData: rest[17] as object            
+                externalId: rest[2] as string,
+                externalRefs: rest[3] as object,
+                lineTotal: rest[4] as number,
+                metadata: rest[5] as object,
+                name: rest[6] as string,
+                position: rest[7] as number,
+                positionText: rest[8] as string,
+                product: rest[9] as object,
+                productId: rest[10] as string,
+                purchaseRequestId: rest[11] as string,
+                quantity: rest[12] as number,
+                sku: rest[13] as string,
+                sourceData: rest[14] as object,
+                sourceSyncedAt: rest[15] as string,
+                taxAmount: rest[16] as number,
+                taxRate: rest[17] as number,
+                type: rest[18] as ProcurementPurchaseRequestItemsCreateType,
+                unit: rest[19] as string,
+                unitPrice: rest[20] as number,
+                userData: rest[21] as object            
             };
         }
         
         const id = params.id;
         const configuration = params.configuration;
         const costCenter = params.costCenter;
+        const externalId = params.externalId;
+        const externalRefs = params.externalRefs;
         const lineTotal = params.lineTotal;
         const metadata = params.metadata;
         const name = params.name;
@@ -1763,6 +1814,8 @@ export class Procurement {
         const purchaseRequestId = params.purchaseRequestId;
         const quantity = params.quantity;
         const sku = params.sku;
+        const sourceData = params.sourceData;
+        const sourceSyncedAt = params.sourceSyncedAt;
         const taxAmount = params.taxAmount;
         const taxRate = params.taxRate;
         const type = params.type;
@@ -1781,6 +1834,12 @@ export class Procurement {
         }
         if (typeof costCenter !== 'undefined') {
             apiPayload['cost_center'] = costCenter;
+        }
+        if (typeof externalId !== 'undefined') {
+            apiPayload['external_id'] = externalId;
+        }
+        if (typeof externalRefs !== 'undefined') {
+            apiPayload['external_refs'] = externalRefs;
         }
         if (typeof lineTotal !== 'undefined') {
             apiPayload['line_total'] = lineTotal;
@@ -1811,6 +1870,12 @@ export class Procurement {
         }
         if (typeof sku !== 'undefined') {
             apiPayload['sku'] = sku;
+        }
+        if (typeof sourceData !== 'undefined') {
+            apiPayload['source_data'] = sourceData;
+        }
+        if (typeof sourceSyncedAt !== 'undefined') {
+            apiPayload['source_synced_at'] = sourceSyncedAt;
         }
         if (typeof taxAmount !== 'undefined') {
             apiPayload['tax_amount'] = taxAmount;
@@ -1849,39 +1914,43 @@ export class Procurement {
      * @param {number} params.limit - Page size (default 50, max 200).
      * @param {number} params.offset - Row offset for pagination (default 0).
      * @param {string} params.order - Sort as 'column.asc' | 'column.desc', e.g. 'created_at.desc'.
+     * @param {string} params.externalId - Exact-match filter on the key the system that owns or mirrors the purchase request knows it by — how an import finds the row it wrote last run instead of opening a second one. Unique per tenant, so this answers at most one purchase request; one nobody imported matches nothing.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    procurementPurchaseRequestsList(params?: { limit?: number, offset?: number, order?: string }): Promise<{}>;
+    procurementPurchaseRequestsList(params?: { limit?: number, offset?: number, order?: string, externalId?: string }): Promise<{}>;
     /**
      *
      * @param {number} limit - Page size (default 50, max 200).
      * @param {number} offset - Row offset for pagination (default 0).
      * @param {string} order - Sort as 'column.asc' | 'column.desc', e.g. 'created_at.desc'.
+     * @param {string} externalId - Exact-match filter on the key the system that owns or mirrors the purchase request knows it by — how an import finds the row it wrote last run instead of opening a second one. Unique per tenant, so this answers at most one purchase request; one nobody imported matches nothing.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    procurementPurchaseRequestsList(limit?: number, offset?: number, order?: string): Promise<{}>;
+    procurementPurchaseRequestsList(limit?: number, offset?: number, order?: string, externalId?: string): Promise<{}>;
     procurementPurchaseRequestsList(
-        paramsOrFirst?: { limit?: number, offset?: number, order?: string } | number,
-        ...rest: [(number)?, (string)?]    
+        paramsOrFirst?: { limit?: number, offset?: number, order?: string, externalId?: string } | number,
+        ...rest: [(number)?, (string)?, (string)?]    
     ): Promise<{}> {
-        let params: { limit?: number, offset?: number, order?: string };
+        let params: { limit?: number, offset?: number, order?: string, externalId?: string };
         
         if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { limit?: number, offset?: number, order?: string };
+            params = (paramsOrFirst || {}) as { limit?: number, offset?: number, order?: string, externalId?: string };
         } else {
             params = {
                 limit: paramsOrFirst as number,
                 offset: rest[0] as number,
-                order: rest[1] as string            
+                order: rest[1] as string,
+                externalId: rest[2] as string            
             };
         }
         
         const limit = params.limit;
         const offset = params.offset;
         const order = params.order;
+        const externalId = params.externalId;
 
 
         const apiPath = '/v1/procurement/purchase-requests';
@@ -1895,6 +1964,9 @@ export class Procurement {
         if (typeof order !== 'undefined') {
             apiPayload['order'] = order;
         }
+        if (typeof externalId !== 'undefined') {
+            apiPayload['external_id'] = externalId;
+        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -1902,6 +1974,127 @@ export class Procurement {
 
         return this.client.call(
             'get',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * What the Cockpit's CSV import of purchase requests calls (RAD-433). Each row finds a request by the first of `id`, `number`, `external_id` it carries and is held to every rule of the correction address: the state columns and their stamps, what the request was submitted for, the settled spend of a decided request and the addresses of an ordered one are refused with that address's codes. A row whose key names no request fails with `request_not_found` (a purchase request is created by submitting a cart, where its rules, approvals and budget are decided), unless the run sends `unmatched: "history"`: then it is taken over as a request that ended in another system — ordered, declined or cancelled, with its own number, stamps and totals, marked `imported_at` — and nothing a submission or a decision does follows (no budget, no approval, no order, no announcement). A row that says what is stored is `unchanged`. One row per request per batch (`duplicate_in_batch`). 1 to 100 rows per call (400 `batch_too_large` / `invalid_batch`); rows the call has no time left for are answered `not_processed`.
+     *
+     * @param {object[]} params.rows - The rows, answered in this order. A row is an object of purchase-request columns as a file carries them: an empty cell keeps the stored value, a jsonb column is its JSON text, a boolean is true or false. A column the request has not got fails the row (unknown_field); `updated_at` is ignored.
+     * @param {boolean} params.dryRun - True: answer what would happen, write nothing.
+     * @param {Unmatched} params.unmatched - What a row whose key names no request does. reject: it fails with request_not_found. history: it is taken over as a request that ended in another system — status ordered, declined or cancelled, its number required — written with its own number, stamps and totals and marked imported_at. A request from history reserves no budget, opens no approval, places no order, announces nothing, and the reconciliation sweep passes it by.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.PurchaseRequestImportResult>}
+     */
+    procurementPurchaseRequestsImport(params: { rows: object[], dryRun?: boolean, unmatched?: Unmatched }): Promise<Models.PurchaseRequestImportResult>;
+    /**
+     * What the Cockpit's CSV import of purchase requests calls (RAD-433). Each row finds a request by the first of `id`, `number`, `external_id` it carries and is held to every rule of the correction address: the state columns and their stamps, what the request was submitted for, the settled spend of a decided request and the addresses of an ordered one are refused with that address's codes. A row whose key names no request fails with `request_not_found` (a purchase request is created by submitting a cart, where its rules, approvals and budget are decided), unless the run sends `unmatched: "history"`: then it is taken over as a request that ended in another system — ordered, declined or cancelled, with its own number, stamps and totals, marked `imported_at` — and nothing a submission or a decision does follows (no budget, no approval, no order, no announcement). A row that says what is stored is `unchanged`. One row per request per batch (`duplicate_in_batch`). 1 to 100 rows per call (400 `batch_too_large` / `invalid_batch`); rows the call has no time left for are answered `not_processed`.
+     *
+     * @param {object[]} rows - The rows, answered in this order. A row is an object of purchase-request columns as a file carries them: an empty cell keeps the stored value, a jsonb column is its JSON text, a boolean is true or false. A column the request has not got fails the row (unknown_field); `updated_at` is ignored.
+     * @param {boolean} dryRun - True: answer what would happen, write nothing.
+     * @param {Unmatched} unmatched - What a row whose key names no request does. reject: it fails with request_not_found. history: it is taken over as a request that ended in another system — status ordered, declined or cancelled, its number required — written with its own number, stamps and totals and marked imported_at. A request from history reserves no budget, opens no approval, places no order, announces nothing, and the reconciliation sweep passes it by.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.PurchaseRequestImportResult>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    procurementPurchaseRequestsImport(rows: object[], dryRun?: boolean, unmatched?: Unmatched): Promise<Models.PurchaseRequestImportResult>;
+    procurementPurchaseRequestsImport(
+        paramsOrFirst: { rows: object[], dryRun?: boolean, unmatched?: Unmatched } | object[],
+        ...rest: [(boolean)?, (Unmatched)?]    
+    ): Promise<Models.PurchaseRequestImportResult> {
+        let params: { rows: object[], dryRun?: boolean, unmatched?: Unmatched };
+        
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('rows' in paramsOrFirst || 'dryRun' in paramsOrFirst || 'unmatched' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { rows: object[], dryRun?: boolean, unmatched?: Unmatched };
+        } else {
+            params = {
+                rows: paramsOrFirst as object[],
+                dryRun: rest[0] as boolean,
+                unmatched: rest[1] as Unmatched            
+            };
+        }
+        
+        const rows = params.rows;
+        const dryRun = params.dryRun;
+        const unmatched = params.unmatched;
+
+        if (typeof rows === 'undefined') {
+            throw new RevenexxException('Missing required parameter: "rows"');
+        }
+
+        const apiPath = '/v1/procurement/purchase-requests/import';
+        const apiPayload: Payload = {};
+        if (typeof dryRun !== 'undefined') {
+            apiPayload['dry_run'] = dryRun;
+        }
+        if (typeof rows !== 'undefined') {
+            apiPayload['rows'] = rows;
+        }
+        if (typeof unmatched !== 'undefined') {
+            apiPayload['unmatched'] = unmatched;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'content-type': 'application/json',
+        }
+
+        return this.client.call(
+            'post',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * Removes a request that holds no lines and no approvals — one nothing was submitted, reserved or signed for (RAD-427). A request with lines or approvals is refused with 409 `request_has_lines` / `request_has_approvals`, `details: { lines, approvals }`: cancel it instead. Answers `{ deleted: true, id }`.
+     *
+     * @param {string} params.id - 
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     */
+    procurementPurchaseRequestsDelete(params: { id: string }): Promise<{}>;
+    /**
+     * Removes a request that holds no lines and no approvals — one nothing was submitted, reserved or signed for (RAD-427). A request with lines or approvals is refused with 409 `request_has_lines` / `request_has_approvals`, `details: { lines, approvals }`: cancel it instead. Answers `{ deleted: true, id }`.
+     *
+     * @param {string} id - 
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    procurementPurchaseRequestsDelete(id: string): Promise<{}>;
+    procurementPurchaseRequestsDelete(
+        paramsOrFirst: { id: string } | string    
+    ): Promise<{}> {
+        let params: { id: string };
+        
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { id: string };
+        } else {
+            params = {
+                id: paramsOrFirst as string            
+            };
+        }
+        
+        const id = params.id;
+
+        if (typeof id === 'undefined') {
+            throw new RevenexxException('Missing required parameter: "id"');
+        }
+
+        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', id);
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+        }
+
+        return this.client.call(
+            'delete',
             uri,
             apiHeaders,
             apiPayload,
@@ -1961,14 +2154,20 @@ export class Procurement {
      *
      * @param {string} params.id - 
      * @param {object} params.billingAddress - An address of the platform address type (customers, https://schemas.revenexx.com/apps/customers/address/). The old flat shape (street, zip, city, country, …) and the storefront shape (companyName, contactName, postalCode, id) are accepted and stored as the type; an `id` becomes `source_address_id`; an invalid address is refused (400) naming the field. From submission on it carries `formatted` (the lines as printed) and `source_address_id`. Reads answer the type plus the old flat keys derived from it, until the storefront moves. Not correctable once the request is ordered (409).
+     * @param {BudgetBasis} params.budgetBasis - 
      * @param {object} params.buyer - 
      * @param {string} params.cartId - 
      * @param {string} params.channelId - 
      * @param {string} params.contactId - 
      * @param {string} params.currency - 
      * @param {string} params.customerOrderNumber - 
+     * @param {boolean} params.discountIncludesZeroRated - 
+     * @param {object} params.discounts - 
+     * @param {string} params.externalId - The key this purchase request has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request, not the spend.
      * @param {string} params.externalRef - 
+     * @param {object} params.externalRefs - Every OTHER system that knows this purchase request, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} params.grandTotal - 
+     * @param {string} params.importedAt - 
      * @param {number} params.itemCount - 
      * @param {object} params.metadata - 
      * @param {string} params.number - 
@@ -1978,25 +2177,33 @@ export class Procurement {
      * @param {object} params.shipping - 
      * @param {object} params.shippingAddress - An address of the platform address type (customers, https://schemas.revenexx.com/apps/customers/address/). The old flat shape (street, zip, city, country, …) and the storefront shape (companyName, contactName, postalCode, id) are accepted and stored as the type; an `id` becomes `source_address_id`; an invalid address is refused (400) naming the field. From submission on it carries `formatted` (the lines as printed) and `source_address_id`. Reads answer the type plus the old flat keys derived from it, until the storefront moves. Not correctable once the request is ordered (409).
      * @param {number} params.shippingTotal - 
+     * @param {object} params.sourceData - What the source said about this purchase request, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} params.sourceSyncedAt - When this purchase request was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} params.subtotal - 
      * @param {number} params.taxTotal - 
      * @param {object} params.userData - 
      * @throws {RevenexxException}
      * @returns {Promise<Models.PurchaseRequest>}
      */
-    procurementPurchaseRequestsUpdate(params: { id: string, billingAddress?: object, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, externalRef?: string, grandTotal?: number, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, subtotal?: number, taxTotal?: number, userData?: object }): Promise<Models.PurchaseRequest>;
+    procurementPurchaseRequestsUpdate(params: { id: string, billingAddress?: object, budgetBasis?: BudgetBasis, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, discountIncludesZeroRated?: boolean, discounts?: object, externalId?: string, externalRef?: string, externalRefs?: object, grandTotal?: number, importedAt?: string, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, sourceData?: object, sourceSyncedAt?: string, subtotal?: number, taxTotal?: number, userData?: object }): Promise<Models.PurchaseRequest>;
     /**
      *
      * @param {string} id - 
      * @param {object} billingAddress - An address of the platform address type (customers, https://schemas.revenexx.com/apps/customers/address/). The old flat shape (street, zip, city, country, …) and the storefront shape (companyName, contactName, postalCode, id) are accepted and stored as the type; an `id` becomes `source_address_id`; an invalid address is refused (400) naming the field. From submission on it carries `formatted` (the lines as printed) and `source_address_id`. Reads answer the type plus the old flat keys derived from it, until the storefront moves. Not correctable once the request is ordered (409).
+     * @param {BudgetBasis} budgetBasis - 
      * @param {object} buyer - 
      * @param {string} cartId - 
      * @param {string} channelId - 
      * @param {string} contactId - 
      * @param {string} currency - 
      * @param {string} customerOrderNumber - 
+     * @param {boolean} discountIncludesZeroRated - 
+     * @param {object} discounts - 
+     * @param {string} externalId - The key this purchase request has in the system that OWNS or mirrors it — rarely this app's own number. Unique per tenant where it is set (a second purchase request with the same key is a 409), so a repeated import finds the row it wrote instead of opening another; `?external_id=` on the list is how it finds it. Not `external_ref`, which is the readable document number. Writable in every state of the request: it describes the purchase request, not the spend.
      * @param {string} externalRef - 
+     * @param {object} externalRefs - Every OTHER system that knows this purchase request, keyed by system name. `external_id` names the leading system; this is the rest, and the next one costs no column. Answered on read and carrying no query parameter: the store compares such a field as a WHOLE document, so a filter over part of one is refused. Look the row up by `external_id` and read this off the answer.
      * @param {number} grandTotal - 
+     * @param {string} importedAt - 
      * @param {number} itemCount - 
      * @param {object} metadata - 
      * @param {string} number - 
@@ -2006,6 +2213,8 @@ export class Procurement {
      * @param {object} shipping - 
      * @param {object} shippingAddress - An address of the platform address type (customers, https://schemas.revenexx.com/apps/customers/address/). The old flat shape (street, zip, city, country, …) and the storefront shape (companyName, contactName, postalCode, id) are accepted and stored as the type; an `id` becomes `source_address_id`; an invalid address is refused (400) naming the field. From submission on it carries `formatted` (the lines as printed) and `source_address_id`. Reads answer the type plus the old flat keys derived from it, until the storefront moves. Not correctable once the request is ordered (409).
      * @param {number} shippingTotal - 
+     * @param {object} sourceData - What the source said about this purchase request, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`; `raw` holds the source fields this app does not model, so a correction here does not throw them away. Replaced wholesale, never merged.
+     * @param {string} sourceSyncedAt - When this purchase request was last confirmed against its source. A delta run asks the source for what changed since it. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed.
      * @param {number} subtotal - 
      * @param {number} taxTotal - 
      * @param {object} userData - 
@@ -2013,52 +2222,66 @@ export class Procurement {
      * @returns {Promise<Models.PurchaseRequest>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    procurementPurchaseRequestsUpdate(id: string, billingAddress?: object, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, externalRef?: string, grandTotal?: number, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, subtotal?: number, taxTotal?: number, userData?: object): Promise<Models.PurchaseRequest>;
+    procurementPurchaseRequestsUpdate(id: string, billingAddress?: object, budgetBasis?: BudgetBasis, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, discountIncludesZeroRated?: boolean, discounts?: object, externalId?: string, externalRef?: string, externalRefs?: object, grandTotal?: number, importedAt?: string, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, sourceData?: object, sourceSyncedAt?: string, subtotal?: number, taxTotal?: number, userData?: object): Promise<Models.PurchaseRequest>;
     procurementPurchaseRequestsUpdate(
-        paramsOrFirst: { id: string, billingAddress?: object, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, externalRef?: string, grandTotal?: number, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, subtotal?: number, taxTotal?: number, userData?: object } | string,
-        ...rest: [(object)?, (object)?, (string)?, (string)?, (string)?, (string)?, (string)?, (string)?, (number)?, (number)?, (object)?, (string)?, (string)?, (object)?, (string)?, (object)?, (object)?, (number)?, (number)?, (number)?, (object)?]    
+        paramsOrFirst: { id: string, billingAddress?: object, budgetBasis?: BudgetBasis, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, discountIncludesZeroRated?: boolean, discounts?: object, externalId?: string, externalRef?: string, externalRefs?: object, grandTotal?: number, importedAt?: string, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, sourceData?: object, sourceSyncedAt?: string, subtotal?: number, taxTotal?: number, userData?: object } | string,
+        ...rest: [(object)?, (BudgetBasis)?, (object)?, (string)?, (string)?, (string)?, (string)?, (string)?, (boolean)?, (object)?, (string)?, (string)?, (object)?, (number)?, (string)?, (number)?, (object)?, (string)?, (string)?, (object)?, (string)?, (object)?, (object)?, (number)?, (object)?, (string)?, (number)?, (number)?, (object)?]    
     ): Promise<Models.PurchaseRequest> {
-        let params: { id: string, billingAddress?: object, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, externalRef?: string, grandTotal?: number, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, subtotal?: number, taxTotal?: number, userData?: object };
+        let params: { id: string, billingAddress?: object, budgetBasis?: BudgetBasis, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, discountIncludesZeroRated?: boolean, discounts?: object, externalId?: string, externalRef?: string, externalRefs?: object, grandTotal?: number, importedAt?: string, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, sourceData?: object, sourceSyncedAt?: string, subtotal?: number, taxTotal?: number, userData?: object };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, billingAddress?: object, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, externalRef?: string, grandTotal?: number, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, subtotal?: number, taxTotal?: number, userData?: object };
+            params = (paramsOrFirst || {}) as { id: string, billingAddress?: object, budgetBasis?: BudgetBasis, buyer?: object, cartId?: string, channelId?: string, contactId?: string, currency?: string, customerOrderNumber?: string, discountIncludesZeroRated?: boolean, discounts?: object, externalId?: string, externalRef?: string, externalRefs?: object, grandTotal?: number, importedAt?: string, itemCount?: number, metadata?: object, number?: string, organizationId?: string, payment?: object, senderCountry?: string, shipping?: object, shippingAddress?: object, shippingTotal?: number, sourceData?: object, sourceSyncedAt?: string, subtotal?: number, taxTotal?: number, userData?: object };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 billingAddress: rest[0] as object,
-                buyer: rest[1] as object,
-                cartId: rest[2] as string,
-                channelId: rest[3] as string,
-                contactId: rest[4] as string,
-                currency: rest[5] as string,
-                customerOrderNumber: rest[6] as string,
-                externalRef: rest[7] as string,
-                grandTotal: rest[8] as number,
-                itemCount: rest[9] as number,
-                metadata: rest[10] as object,
-                number: rest[11] as string,
-                organizationId: rest[12] as string,
-                payment: rest[13] as object,
-                senderCountry: rest[14] as string,
-                shipping: rest[15] as object,
-                shippingAddress: rest[16] as object,
-                shippingTotal: rest[17] as number,
-                subtotal: rest[18] as number,
-                taxTotal: rest[19] as number,
-                userData: rest[20] as object            
+                budgetBasis: rest[1] as BudgetBasis,
+                buyer: rest[2] as object,
+                cartId: rest[3] as string,
+                channelId: rest[4] as string,
+                contactId: rest[5] as string,
+                currency: rest[6] as string,
+                customerOrderNumber: rest[7] as string,
+                discountIncludesZeroRated: rest[8] as boolean,
+                discounts: rest[9] as object,
+                externalId: rest[10] as string,
+                externalRef: rest[11] as string,
+                externalRefs: rest[12] as object,
+                grandTotal: rest[13] as number,
+                importedAt: rest[14] as string,
+                itemCount: rest[15] as number,
+                metadata: rest[16] as object,
+                number: rest[17] as string,
+                organizationId: rest[18] as string,
+                payment: rest[19] as object,
+                senderCountry: rest[20] as string,
+                shipping: rest[21] as object,
+                shippingAddress: rest[22] as object,
+                shippingTotal: rest[23] as number,
+                sourceData: rest[24] as object,
+                sourceSyncedAt: rest[25] as string,
+                subtotal: rest[26] as number,
+                taxTotal: rest[27] as number,
+                userData: rest[28] as object            
             };
         }
         
         const id = params.id;
         const billingAddress = params.billingAddress;
+        const budgetBasis = params.budgetBasis;
         const buyer = params.buyer;
         const cartId = params.cartId;
         const channelId = params.channelId;
         const contactId = params.contactId;
         const currency = params.currency;
         const customerOrderNumber = params.customerOrderNumber;
+        const discountIncludesZeroRated = params.discountIncludesZeroRated;
+        const discounts = params.discounts;
+        const externalId = params.externalId;
         const externalRef = params.externalRef;
+        const externalRefs = params.externalRefs;
         const grandTotal = params.grandTotal;
+        const importedAt = params.importedAt;
         const itemCount = params.itemCount;
         const metadata = params.metadata;
         const number = params.number;
@@ -2068,6 +2291,8 @@ export class Procurement {
         const shipping = params.shipping;
         const shippingAddress = params.shippingAddress;
         const shippingTotal = params.shippingTotal;
+        const sourceData = params.sourceData;
+        const sourceSyncedAt = params.sourceSyncedAt;
         const subtotal = params.subtotal;
         const taxTotal = params.taxTotal;
         const userData = params.userData;
@@ -2080,6 +2305,9 @@ export class Procurement {
         const apiPayload: Payload = {};
         if (typeof billingAddress !== 'undefined') {
             apiPayload['billing_address'] = billingAddress;
+        }
+        if (typeof budgetBasis !== 'undefined') {
+            apiPayload['budget_basis'] = budgetBasis;
         }
         if (typeof buyer !== 'undefined') {
             apiPayload['buyer'] = buyer;
@@ -2099,11 +2327,26 @@ export class Procurement {
         if (typeof customerOrderNumber !== 'undefined') {
             apiPayload['customer_order_number'] = customerOrderNumber;
         }
+        if (typeof discountIncludesZeroRated !== 'undefined') {
+            apiPayload['discount_includes_zero_rated'] = discountIncludesZeroRated;
+        }
+        if (typeof discounts !== 'undefined') {
+            apiPayload['discounts'] = discounts;
+        }
+        if (typeof externalId !== 'undefined') {
+            apiPayload['external_id'] = externalId;
+        }
         if (typeof externalRef !== 'undefined') {
             apiPayload['external_ref'] = externalRef;
         }
+        if (typeof externalRefs !== 'undefined') {
+            apiPayload['external_refs'] = externalRefs;
+        }
         if (typeof grandTotal !== 'undefined') {
             apiPayload['grand_total'] = grandTotal;
+        }
+        if (typeof importedAt !== 'undefined') {
+            apiPayload['imported_at'] = importedAt;
         }
         if (typeof itemCount !== 'undefined') {
             apiPayload['item_count'] = itemCount;
@@ -2131,6 +2374,12 @@ export class Procurement {
         }
         if (typeof shippingTotal !== 'undefined') {
             apiPayload['shipping_total'] = shippingTotal;
+        }
+        if (typeof sourceData !== 'undefined') {
+            apiPayload['source_data'] = sourceData;
+        }
+        if (typeof sourceSyncedAt !== 'undefined') {
+            apiPayload['source_synced_at'] = sourceSyncedAt;
         }
         if (typeof subtotal !== 'undefined') {
             apiPayload['subtotal'] = subtotal;

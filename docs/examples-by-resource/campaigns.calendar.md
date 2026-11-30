@@ -20,6 +20,8 @@ const result = await campaignsCalendar.campaignsCalendarRead({
     type: '', // optional
     market: '', // optional
     status: '', // optional
-    ownerId: '' // optional
+    ownerId: '', // optional
+    campaignId: '', // optional
+    scope: sdk.Scope.All // optional
 });
 ```

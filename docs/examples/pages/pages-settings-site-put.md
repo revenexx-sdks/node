@@ -10,6 +10,7 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSettingsSitePut({
     key: '',
-    value: {}
+    value: {},
+    actor: {} // optional
 });
 ```

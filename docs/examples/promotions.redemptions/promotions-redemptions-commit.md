@@ -15,6 +15,7 @@ const result = await promotionsRedemptions.promotionsRedemptionsCommit({
     currency: '', // optional
     market: '', // optional
     orderNumber: '', // optional
+    orderValue: 9.99, // optional
     organizationId: '', // optional
     promotions: [], // optional
     redeemedBy: '', // optional

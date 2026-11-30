@@ -13,6 +13,10 @@ const result = await paymentsMethods.paymentsMethodsCreate({
     name: 'Invoice',
     countries: ["DE","AT"], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
+    descriptions: {
+        "de": "Zahlung innerhalb von 14 Tagen nach Rechnungsdatum.",
+        "en": "Pay within 14 days of the invoice date."
+    }, // optional
     enabled: true, // optional
     feeAmount: 2.5, // optional
     feeCurrency: 'EUR', // optional
@@ -29,6 +33,7 @@ const result = await paymentsMethods.paymentsMethodsCreate({
     minOrderValue: 10, // optional
     position: 0, // optional
     provider: 'stripe', // optional
-    providerMethod: 'card' // optional
+    providerMethod: 'card', // optional
+    segments: ["rechnungskauf"] // optional
 });
 ```

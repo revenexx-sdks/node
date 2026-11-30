@@ -9,8 +9,8 @@ const client = new sdk.Client()
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesCreate({
-    code: '',
     active: true, // optional
+    code: '', // optional
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional

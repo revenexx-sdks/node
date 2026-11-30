@@ -10,7 +10,7 @@ const messaging = new sdk.Messaging(client);
 
 const result = await messaging.suppressionIndex({
     channel: '', // optional
-    scope: sdk.Scope.All, // optional
+    scope: sdk.SuppressionIndexScope.All, // optional
     reason: sdk.SuppressionIndexReason.HardBounce, // optional
     address: '', // optional
     limit: 1 // optional

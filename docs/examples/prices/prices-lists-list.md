@@ -15,6 +15,7 @@ const result = await prices.pricesListsList({
     description: 'The list every buyer falls back to.', // optional
     currency: 'EUR', // optional
     status: sdk.PriceListStatus.Active, // optional
+    kind: sdk.PriceListKind.Standard, // optional
     priority: 1, // optional
     isDefault: true, // optional
     taxBasis: sdk.PriceListTaxBasis.Net, // optional

@@ -13,7 +13,7 @@ const result = await marketingConsentsEvidence.marketingConsentsConsentEventsLis
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     addressHash: '', // optional
     kind: sdk.MarketingConsentsConsentEventsListKind.Requested, // optional
     source: sdk.MarketingConsentsConsentEventsListSource.Form, // optional

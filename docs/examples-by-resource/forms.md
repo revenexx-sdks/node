@@ -45,13 +45,32 @@ const forms = new sdk.Forms(client);
 
 const result = await forms.formsCreate({
     name: 'Price request',
-    slug: 'price-request',
     campaignRef: '', // optional
     definition: [{"$formkit":"text","label":"Company","name":"company","validation":"required"},{"$formkit":"email","label":"Email","name":"email","validation":"required|email"},{"$formkit":"textarea","label":"What do you need a price for?","name":"message","rows":4},{"$el":"p","children":"We answer price requests within one working day."}], // optional
     leadStage: 'lead', // optional
     metadata: {}, // optional
     settings: {}, // optional
+    slug: 'price-request', // optional
     status: sdk.FormStatus.Draft // optional
+});
+```
+
+## forms-blocks
+
+Ready building blocks for a form
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsBlocks({
+    subscriptionType: 'newsletter' // optional
 });
 ```
 
@@ -96,6 +115,7 @@ const result = await forms.formsSubmissionsList({
     pageUrl: 'https://example.com/kontakt', // optional
     campaignRef: '', // optional
     leadStage: 'lead', // optional
+    isPreview: true, // optional
     createdAt: '2026-01-31T09:15:00Z', // optional
     updatedAt: '2026-01-31T09:15:00Z', // optional
     limit: 50, // optional
@@ -125,11 +145,13 @@ const result = await forms.formsSubmissionsCreate({
         "message": "Please quote 200 units of ACME-4711-BLK, delivered to Hamburg."
     },
     formId: '',
+    attribution: {}, // optional
     campaignRef: '', // optional
     ip: '203.0.113.10', // optional
     locale: 'de-DE', // optional
     metadata: {}, // optional
     pageUrl: 'https://example.com/kontakt', // optional
+    previewToken: '', // optional
     source: '/contact', // optional
     userAgent: 'Mozilla/5.0' // optional
 });
@@ -152,6 +174,7 @@ const forms = new sdk.Forms(client);
 const result = await forms.formsSubmissionsPrune({
     dryRun: true, // optional
     formSlug: 'contact', // optional
+    isPreview: true, // optional
     olderThanDays: 1, // optional
     status: sdk.FormsSubmissionsPruneStatus.New // optional
 });
@@ -221,6 +244,27 @@ const result = await forms.formsSubmissionsUpdate({
     metadata: {}, // optional
     source: '/contact', // optional
     status: sdk.FormSubmissionStatus.New // optional
+});
+```
+
+## forms-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-11-26', // optional
+    to: '2026-12-10' // optional
 });
 ```
 
@@ -322,5 +366,140 @@ const result = await forms.formsUpdate({
     settings: {}, // optional
     slug: 'price-request', // optional
     status: sdk.FormStatus.Draft // optional
+});
+```
+
+## forms-after-submit
+
+What happens after a form is sent
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsAfterSubmit({
+    id: ''
+});
+```
+
+## forms-checklist
+
+Is a form ready to publish
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsChecklist({
+    id: ''
+});
+```
+
+## forms-figures
+
+What a form brought in
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsFigures({
+    id: ''
+});
+```
+
+## forms-preview-grant
+
+Issue a preview grant
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsPreviewGrant({
+    id: '',
+    ttlHours: 72 // optional
+});
+```
+
+## forms-preview-grants-list
+
+List a form's preview grants
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsPreviewGrantsList({
+    id: ''
+});
+```
+
+## forms-preview-grants-revoke
+
+Revoke a preview grant
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsPreviewGrantsRevoke({
+    id: '',
+    grantId: ''
+});
+```
+
+## forms-share
+
+How a form gets onto a page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const forms = new sdk.Forms(client);
+
+const result = await forms.formsShare({
+    id: ''
 });
 ```

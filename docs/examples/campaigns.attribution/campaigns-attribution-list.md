@@ -23,6 +23,8 @@ const result = await campaignsAttribution.campaignsAttributionList({
     market: '', // optional
     touchKind: '', // optional
     touchRef: '', // optional
-    isFirstTouch: '' // optional
+    variantId: '', // optional
+    isFirstTouch: '', // optional
+    isLastTouch: '' // optional
 });
 ```

@@ -45,7 +45,7 @@ const result = await reviewsAggregates.reviewsAggregatesRebuild({
 
 ## reviews-aggregates-review-stars
 
-Read how the review's product is rated, as bar rows
+Read how the review's product is rated
 
 ```javascript
 const sdk = require('@revenexx/node');

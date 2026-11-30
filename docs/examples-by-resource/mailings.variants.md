@@ -24,6 +24,50 @@ const result = await mailingsVariants.mailingsVariantsList({
 });
 ```
 
+## mailings-variants-create
+
+Add an A/B variant to a mailing
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const mailingsVariants = new sdk.MailingsVariants(client);
+
+const result = await mailingsVariants.mailingsVariantsCreate({
+    mailingId: '',
+    label: '', // optional
+    position: 1, // optional
+    previewText: '', // optional
+    share: 1, // optional
+    subject: '', // optional
+    templateKey: '' // optional
+});
+```
+
+## mailings-variants-delete
+
+Remove an A/B variant
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const mailingsVariants = new sdk.MailingsVariants(client);
+
+const result = await mailingsVariants.mailingsVariantsDelete({
+    id: ''
+});
+```
+
 ## mailings-variants-get
 
 Read one variant
@@ -40,5 +84,50 @@ const mailingsVariants = new sdk.MailingsVariants(client);
 
 const result = await mailingsVariants.mailingsVariantsGet({
     id: ''
+});
+```
+
+## mailings-variants-update
+
+Change an A/B variant
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const mailingsVariants = new sdk.MailingsVariants(client);
+
+const result = await mailingsVariants.mailingsVariantsUpdate({
+    id: '',
+    label: '', // optional
+    position: 1, // optional
+    previewText: '', // optional
+    share: 1, // optional
+    subject: '', // optional
+    templateKey: '' // optional
+});
+```
+
+## mailings-variants-win
+
+Pick the winner of an A/B test by hand
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const mailingsVariants = new sdk.MailingsVariants(client);
+
+const result = await mailingsVariants.mailingsVariantsWin({
+    id: '',
+    data: {}
 });
 ```

@@ -24,6 +24,25 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
 });
 ```
 
+## marketing-consents-contacts-link-run
+
+Link subscriptions to the one contact holding their address
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
+
+const result = await marketingConsentsSubscriptions.marketingConsentsContactsLinkRun({
+    data: {}
+});
+```
+
 ## marketing-consents-eligibility-check
 
 Ask which recipients may get a marketing send of a type
@@ -41,7 +60,26 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsEligibilityCheck({
     recipients: [],
     subscriptionType: 'newsletter',
-    channel: sdk.Channel.Email // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email // optional
+});
+```
+
+## marketing-consents-setup-overview
+
+Read the setup checklist and the figures of the consent page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
+
+const result = await marketingConsentsSubscriptions.marketingConsentsSetupOverview({
+    lang: sdk.Lang.De // optional
 });
 ```
 
@@ -61,7 +99,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsPreferencesLinks({
     recipients: [],
-    channel: sdk.Channel.Email // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email // optional
 });
 ```
 
@@ -126,7 +164,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsList({
     id: '', // optional
     contactId: '', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     address: '', // optional
     addressHash: '', // optional
     subscriptionTypeId: '', // optional
@@ -173,8 +211,19 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsRequest({
     subscriptionType: 'newsletter',
     address: '', // optional
+    attribution: {
+        "click_id": "EAIaIQobChMI",
+        "click_id_kind": "gclid",
+        "consent": {
+            "ads": true,
+            "analytics": true,
+            "policy_version": "2026-10"
+        },
+        "utm_medium": "cpc",
+        "utm_source": "google"
+    }, // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional
@@ -209,6 +258,48 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
 });
 ```
 
+## marketing-consents-subscriptions-create-contact
+
+Create the contact of a subscription without one
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
+
+const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsCreateContact({
+    id: '',
+    firstName: 'Anna', // optional
+    lastName: 'Berger', // optional
+    organizationId: '' // optional
+});
+```
+
+## marketing-consents-subscriptions-link-contact
+
+Link a subscription without a contact to a contact
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
+
+const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsLinkContact({
+    id: '',
+    contactId: ''
+});
+```
+
 ## marketing-consents-subscriptions-withdraw
 
 Withdraw a subscription from the back office
@@ -229,5 +320,26 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
     allocations: [], // optional
     currency: '', // optional
     note: '' // optional
+});
+```
+
+## marketing-consents-setup-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
+
+const result = await marketingConsentsSubscriptions.marketingConsentsSetupSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```

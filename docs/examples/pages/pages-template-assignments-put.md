@@ -11,6 +11,7 @@ const pages = new sdk.Pages(client);
 const result = await pages.pagesTemplateAssignmentsPut({
     resourceType: '',
     resourceId: '',
-    pageSlug: 'product-detail'
+    pageSlug: 'product-detail',
+    actor: {} // optional
 });
 ```

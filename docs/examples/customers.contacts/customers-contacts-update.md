@@ -22,6 +22,7 @@ const result = await customersContacts.customersContactsUpdate({
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: sdk.ContactStatus.Invited // optional
 });
 ```

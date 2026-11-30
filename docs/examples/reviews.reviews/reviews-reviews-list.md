@@ -13,6 +13,7 @@ const result = await reviewsReviews.reviewsReviewsList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: sdk.Trashed.Exclude, // optional
+    q: '', // optional
     id: '', // optional
     productId: '', // optional
     sku: '', // optional
@@ -22,20 +23,13 @@ const result = await reviewsReviews.reviewsReviewsList({
     requestId: '', // optional
     contactId: '', // optional
     organizationId: '', // optional
-    authorFirstName: '', // optional
-    authorLastName: '', // optional
     rating: '', // optional
-    title: '', // optional
-    body: '', // optional
     locale: '', // optional
     market: '', // optional
     verifiedPurchase: '', // optional
     source: '', // optional
     state: '', // optional
-    rejectionReason: '', // optional
-    moderatedBy: '', // optional
-    merchantReply: '', // optional
-    repliedBy: '', // optional
-    externalId: '' // optional
+    externalId: '', // optional
+    trashBatch: '' // optional
 });
 ```

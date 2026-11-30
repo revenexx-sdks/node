@@ -19,6 +19,12 @@ const result = await journeysJourneys.journeysJourneysList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: sdk.Trashed.Exclude, // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-01', // optional
+    createdFrom: '2026-11-01', // optional
+    createdTo: '2026-11-01', // optional
+    audienceId: '', // optional
+    audienceCode: '', // optional
     id: '', // optional
     name: '', // optional
     description: '', // optional
@@ -372,6 +378,26 @@ const result = await journeysJourneys.journeysJourneysRun({
 });
 ```
 
+## journeys-journeys-story
+
+Read a journey as sentences with its gaps and Startklar list
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const journeysJourneys = new sdk.JourneysJourneys(client);
+
+const result = await journeysJourneys.journeysJourneysStory({
+    id: '',
+    version: '' // optional
+});
+```
+
 ## journeys-journeys-timeline
 
 Read entries and reached goals of a journey per day
@@ -388,5 +414,26 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysTimeline({
     id: ''
+});
+```
+
+## journeys-journeys-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const journeysJourneys = new sdk.JourneysJourneys(client);
+
+const result = await journeysJourneys.journeysJourneysSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSeed({
+    actor: {}, // optional
     library: [], // optional
     menus: [], // optional
     mode: sdk.PagesSeedMode.Fill, // optional

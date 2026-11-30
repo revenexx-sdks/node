@@ -16,6 +16,7 @@ const result = await prices.pricesListsCreate({
     currency: 'EUR', // optional
     description: 'Contract prices for authorised dealers.', // optional
     isDefault: true, // optional
+    kind: sdk.PriceListKind.Standard, // optional
     labels: {
         "de": "H\u00e4ndlerpreise",
         "en": "Dealer prices"

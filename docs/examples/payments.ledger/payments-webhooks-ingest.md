@@ -11,6 +11,7 @@ const paymentsLedger = new sdk.PaymentsLedger(client);
 const result = await paymentsLedger.paymentsWebhooksIngest({
     provider: 'stripe',
     id: null, // optional
+    receivedAt: null, // optional
     request: {}, // optional
     verified: null // optional
 });

@@ -25,12 +25,21 @@ const result = await campaignsCampaigns.campaignsCampaignsList({
     description: '', // optional
     status: '', // optional
     effectiveState: '', // optional
+    startMissed: '', // optional
     ownerId: '', // optional
+    firstAudienceId: '', // optional
     utmCampaign: '', // optional
     goalMetric: '', // optional
     currency: '', // optional
+    attributionModel: '', // optional
+    compareCampaignId: '', // optional
     ordersCount: '', // optional
-    externalId: '' // optional
+    externalId: '', // optional
+    deletedBy: '', // optional
+    deletedById: '', // optional
+    trashBatch: '', // optional
+    purgeBlockedReason: '', // optional
+    audienceId: '' // optional
 });
 ```
 
@@ -49,8 +58,11 @@ const client = new sdk.Client()
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsCreate({
-    code: '',
     name: '',
+    attributionModel: sdk.AttributionModel.FirstTouch, // optional
+    audienceIds: null, // optional
+    code: '', // optional
+    compareCampaignId: '', // optional
     currency: '', // optional
     description: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
@@ -157,7 +169,10 @@ const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsUpdate({
     id: '',
+    attributionModel: sdk.AttributionModel.FirstTouch, // optional
+    audienceIds: null, // optional
     code: '', // optional
+    compareCampaignId: '', // optional
     currency: '', // optional
     description: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
@@ -204,6 +219,26 @@ const result = await campaignsCampaigns.campaignsCampaignsAttach({
     mailingId: '', // optional
     pageId: '', // optional
     promotionId: '' // optional
+});
+```
+
+## campaigns-campaigns-collect
+
+Take in the assets that name this campaign in their own app
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
+
+const result = await campaignsCampaigns.campaignsCampaignsCollect({
+    id: '',
+    data: {}
 });
 ```
 
@@ -277,7 +312,7 @@ const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsPerformance({
     id: '',
-    model: sdk.Model.FirstTouch // optional
+    model: sdk.CampaignsCampaignsPerformanceModel.FirstTouch // optional
 });
 ```
 
@@ -297,5 +332,66 @@ const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsRestore({
     id: ''
+});
+```
+
+## campaigns-campaigns-results
+
+Read the result of a campaign: one main figure, a comparison, revenue per euro of budget, the best channels
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
+
+const result = await campaignsCampaigns.campaignsCampaignsResults({
+    id: '',
+    model: sdk.CampaignsCampaignsPerformanceModel.FirstTouch // optional
+});
+```
+
+## campaigns-campaigns-workspace
+
+Read where a campaign stands: its five steps, what is open, its reach and its channels
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
+
+const result = await campaignsCampaigns.campaignsCampaignsWorkspace({
+    id: ''
+});
+```
+
+## campaigns-campaigns-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
+
+const result = await campaignsCampaigns.campaignsCampaignsSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01', // optional
+    market: '' // optional
 });
 ```

@@ -665,6 +665,8 @@ const result = await promotionsPromotions.promotionsPromotionsList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: sdk.Trashed.Exclude, // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-30', // optional
     id: '', // optional
     code: '', // optional
     name: '', // optional
@@ -696,7 +698,6 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsCreate({
-    code: '',
     name: '',
     audienceChannels: null, // optional
     audienceRoles: null, // optional
@@ -705,6 +706,7 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
     channelId: '', // optional
+    code: '', // optional
     conditionMatch: sdk.ConditionMatch.All, // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
@@ -714,11 +716,15 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: null, // optional
     priority: 1, // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: sdk.Reach.Automatic, // optional
@@ -734,7 +740,8 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 });
 ```
 
@@ -860,12 +867,16 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: null, // optional
     name: '', // optional
     priority: 1, // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: sdk.Reach.Automatic, // optional
@@ -881,7 +892,8 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 });
 ```
 
@@ -1058,5 +1070,26 @@ const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsTimeline({
     id: ''
+});
+```
+
+## promotions-promotions-summary
+
+Read this app's part of the marketing start page
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const promotionsPromotions = new sdk.PromotionsPromotions(client);
+
+const result = await promotionsPromotions.promotionsPromotionsSummary({
+    lang: sdk.Lang.De, // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 });
 ```

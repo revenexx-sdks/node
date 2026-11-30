@@ -41,14 +41,13 @@ const result = await quotesRanges.quotesRangesCreate({
     active: true, // optional
     counter: 1, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
-    id: '', // optional
     labels: {}, // optional
+    nextNumber: '', // optional
     padding: 1, // optional
     positionStep: 1, // optional
     prefix: '', // optional
     step: 1, // optional
     suffix: '', // optional
-    tenantId: '', // optional
     title: '', // optional
     updatedAt: '2026-01-01T12:00:00Z' // optional
 });
@@ -69,6 +68,7 @@ const client = new sdk.Client()
 const quotesRanges = new sdk.QuotesRanges(client);
 
 const result = await quotesRanges.quotesRangesDefaults({
+    actor: {}, // optional
     library: [], // optional
     menus: [], // optional
     mode: sdk.PagesSeedMode.Fill, // optional
@@ -137,12 +137,12 @@ const result = await quotesRanges.quotesRangesUpdate({
     createdAt: '2026-01-01T12:00:00Z', // optional
     idBody: '', // optional
     labels: {}, // optional
+    nextNumber: '', // optional
     padding: 1, // optional
     positionStep: 1, // optional
     prefix: '', // optional
     step: 1, // optional
     suffix: '', // optional
-    tenantId: '', // optional
     title: '', // optional
     updatedAt: '2026-01-01T12:00:00Z' // optional
 });

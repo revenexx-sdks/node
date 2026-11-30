@@ -10,10 +10,27 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesUpdate({
     id: '',
+    actor: {}, // optional
+    analyzeIgnored: [], // optional
     bundle: 'standard', // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    createdBy: '', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    hostOptions: {}, // optional
+    idBody: '', // optional
     meta: {}, // optional
+    publishedRevisionId: '', // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: 'this record is still referenced by other records', // optional
+    route: '/cart', // optional
+    searchText: 'About us
+about-us', // optional
     slug: 'about-us', // optional
+    sourceLanguage: 'de', // optional
     status: sdk.PageStatus.Draft, // optional
-    title: 'About us' // optional
+    tenantId: '', // optional
+    title: 'About us', // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    updatedBy: '' // optional
 });
 ```

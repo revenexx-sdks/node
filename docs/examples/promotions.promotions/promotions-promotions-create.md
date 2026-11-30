@@ -9,7 +9,6 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsCreate({
-    code: '',
     name: '',
     audienceChannels: null, // optional
     audienceRoles: null, // optional
@@ -18,6 +17,7 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
     channelId: '', // optional
+    code: '', // optional
     conditionMatch: sdk.ConditionMatch.All, // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
@@ -27,11 +27,15 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: null, // optional
     priority: 1, // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: sdk.Reach.Automatic, // optional
@@ -47,6 +51,7 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 });
 ```

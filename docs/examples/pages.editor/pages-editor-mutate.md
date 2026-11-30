@@ -11,6 +11,7 @@ const pagesEditor = new sdk.PagesEditor(client);
 const result = await pagesEditor.pagesEditorMutate({
     pageId: '',
     plugin: 'add',
+    actor: {}, // optional
     langcode: 'de', // optional
     payload: {} // optional
 });

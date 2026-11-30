@@ -11,6 +11,7 @@ const forms = new sdk.Forms(client);
 const result = await forms.formsSubmissionsPrune({
     dryRun: true, // optional
     formSlug: 'contact', // optional
+    isPreview: true, // optional
     olderThanDays: 1, // optional
     status: sdk.FormsSubmissionsPruneStatus.New // optional
 });

@@ -11,6 +11,7 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 const result = await pagesCollaboration.pagesEditorCommentsToggleTask({
     pageId: '',
     uuid: '',
-    taskIndex: 1
+    taskIndex: 1,
+    actor: {} // optional
 });
 ```

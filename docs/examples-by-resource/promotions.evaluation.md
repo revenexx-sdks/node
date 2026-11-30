@@ -84,6 +84,26 @@ const result = await promotionsEvaluation.promotionsEvaluationEvaluate({
 });
 ```
 
+## promotions-evaluation-products
+
+List the running promotions that mark these products
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const promotionsEvaluation = new sdk.PromotionsEvaluation(client);
+
+const result = await promotionsEvaluation.promotionsEvaluationProducts({
+    skus: '', // optional
+    productIds: '' // optional
+});
+```
+
 ## promotions-evaluation-vocabularies
 
 List the closed vocabularies this app enforces

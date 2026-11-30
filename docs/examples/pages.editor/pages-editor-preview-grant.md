@@ -10,6 +10,7 @@ const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorPreviewGrant({
     pageId: '',
+    actor: {}, // optional
     ttlHours: 1 // optional
 });
 ```

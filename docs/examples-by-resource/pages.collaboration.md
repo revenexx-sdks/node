@@ -107,6 +107,7 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 const result = await pagesCollaboration.pagesEditorCommentsCreate({
     pageId: '',
     body: '<p>Please shorten this headline.</p>',
+    actor: {}, // optional
     blockUuids: [], // optional
     parentUuid: '' // optional
 });
@@ -149,7 +150,8 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 const result = await pagesCollaboration.pagesEditorCommentsUpdate({
     pageId: '',
     uuid: '',
-    body: '<p>Please shorten this headline.</p>'
+    body: '<p>Please shorten this headline.</p>',
+    actor: {} // optional
 });
 ```
 
@@ -190,7 +192,8 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 const result = await pagesCollaboration.pagesEditorCommentsToggleTask({
     pageId: '',
     uuid: '',
-    taskIndex: 1
+    taskIndex: 1,
+    actor: {} // optional
 });
 ```
 

@@ -221,6 +221,26 @@ const result = await markets.marketsUpdate({
 });
 ```
 
+## markets-activate
+
+Activate a market once it is ready to sell
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const markets = new sdk.Markets(client);
+
+const result = await markets.marketsActivate({
+    id: 'northwind',
+    data: {}
+});
+```
+
 ## markets-backfill
 
 Fill a market's gaps from another market

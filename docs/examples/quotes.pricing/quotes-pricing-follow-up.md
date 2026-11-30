@@ -10,6 +10,7 @@ const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingFollowUp({
     id: '',
+    assignee: 'VK-04711', // optional
     followUpAt: '2026-10-25' // optional
 });
 ```

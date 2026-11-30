@@ -16,6 +16,7 @@ const result = await mailingsMailings.mailingsMailingsPreview({
     firstName: '', // optional
     lastName: '', // optional
     locale: '', // optional
-    market: '' // optional
+    market: '', // optional
+    variantId: '' // optional
 });
 ```

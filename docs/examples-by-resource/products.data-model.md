@@ -55,7 +55,8 @@ const result = await productsDataModel.productsAssetFamiliesCreate({
             "png"
         ],
         "pattern": "{sku}_{index}",
-        "source": "sku"
+        "source": "sku",
+        "target_attribute": "images"
     } // optional
 });
 ```
@@ -126,7 +127,8 @@ const result = await productsDataModel.productsAssetFamiliesUpdate({
             "png"
         ],
         "pattern": "{sku}_{index}",
-        "source": "sku"
+        "source": "sku",
+        "target_attribute": "images"
     } // optional
 });
 ```
@@ -625,6 +627,7 @@ const result = await productsDataModel.productsAttributesList({
     localizable: true, // optional
     scopable: true, // optional
     isUnique: true, // optional
+    isRequired: true, // optional
     isFilterable: true, // optional
     usableInGrid: true, // optional
     validation: '{}', // optional
@@ -672,6 +675,7 @@ const result = await productsDataModel.productsAttributesCreate({
     }, // optional
     groupId: '', // optional
     isFilterable: true, // optional
+    isRequired: false, // optional
     isUnique: true, // optional
     labels: {
         "de": "Nettogewicht",
@@ -768,6 +772,7 @@ const result = await productsDataModel.productsAttributesUpdate({
     }, // optional
     groupId: '', // optional
     isFilterable: true, // optional
+    isRequired: false, // optional
     isUnique: true, // optional
     labels: {
         "de": "Nettogewicht",
@@ -972,6 +977,26 @@ const result = await productsDataModel.productsFamiliesUpdate({
         "system": "pim"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+});
+```
+
+## products-families-completeness
+
+Re-measure a family's products
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsFamiliesCompleteness({
+    id: '',
+    cursor: '' // optional
 });
 ```
 

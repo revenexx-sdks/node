@@ -656,7 +656,7 @@ const messaging = new sdk.Messaging(client);
 
 const result = await messaging.suppressionIndex({
     channel: '', // optional
-    scope: sdk.Scope.All, // optional
+    scope: sdk.SuppressionIndexScope.All, // optional
     reason: sdk.SuppressionIndexReason.HardBounce, // optional
     address: '', // optional
     limit: 1 // optional
@@ -683,7 +683,7 @@ const result = await messaging.suppressionStore({
     reason: sdk.SuppressionIndexReason.HardBounce,
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: sdk.Scope.All // optional
+    scope: sdk.SuppressionIndexScope.All // optional
 });
 ```
 

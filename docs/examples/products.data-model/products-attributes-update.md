@@ -24,6 +24,7 @@ const result = await productsDataModel.productsAttributesUpdate({
     }, // optional
     groupId: '', // optional
     isFilterable: true, // optional
+    isRequired: false, // optional
     isUnique: true, // optional
     labels: {
         "de": "Nettogewicht",

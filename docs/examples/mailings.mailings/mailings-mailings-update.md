@@ -10,6 +10,9 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsUpdate({
     id: '',
+    abTestShare: 1, // optional
+    abWaitHours: 1, // optional
+    abWinnerRule: sdk.AbWinnerRule.OpenRate, // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional

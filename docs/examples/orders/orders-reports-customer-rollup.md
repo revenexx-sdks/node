@@ -10,6 +10,7 @@ const orders = new sdk.Orders(client);
 
 const result = await orders.ordersReportsCustomerRollup({
     asOf: '2026-01-01T12:00:00Z', // optional
+    contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
     statuses: [sdk.OrderStatus.Pending] // optional

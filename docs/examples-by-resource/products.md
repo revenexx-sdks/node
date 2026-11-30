@@ -38,6 +38,7 @@ const result = await products.productsList({
     quantifiedAssociations: '{}', // optional
     completeness: '{}', // optional
     manufacturerGpsrComplete: true, // optional
+    thumbnail: 'acme/products/S1230020C1TI25_front.jpg', // optional
     externalId: 'ART-4711', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -111,17 +112,6 @@ const result = await products.productsCreate({
         "webshop-de": "released"
     }, // optional
     channels: ["webshop-de","punchout"], // optional
-    completeness: {
-        "computed_at": "2026-01-01T12:00:00Z",
-        "filled": 9,
-        "missing": [
-            "net_weight",
-            "packaging_unit",
-            "safety_datasheet"
-        ],
-        "ratio": 0.75,
-        "required": 12
-    }, // optional
     copyFrom: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -180,6 +170,7 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsBatch({
+    badges: true, // optional
     full: true, // optional
     ids: [], // optional
     skus: [] // optional
@@ -226,6 +217,7 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsLabels({
+    channel: 'shop', // optional
     ids: [], // optional
     skus: [] // optional
 });
@@ -345,6 +337,26 @@ const result = await products.productsProductAssociationsUpdate({
 });
 ```
 
+## products-release-migration
+
+Release the enabled drafts from before the release status, once
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const products = new sdk.Products(client);
+
+const result = await products.productsReleaseMigration({
+    cursor: '', // optional
+    dryRun: true // optional
+});
+```
+
 ## products-setup
 
 Read the setup checklist
@@ -360,6 +372,44 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsSetup();
+```
+
+## products-setup-unmark
+
+Remove the hand mark from a setup step
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const products = new sdk.Products(client);
+
+const result = await products.productsSetupUnmark({
+    key: 'release'
+});
+```
+
+## products-setup-mark
+
+Mark a setup step done by hand
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const products = new sdk.Products(client);
+
+const result = await products.productsSetupMark({
+    key: 'release'
+});
 ```
 
 ## products-tax-classes-usage
@@ -378,6 +428,26 @@ const products = new sdk.Products(client);
 
 const result = await products.productsTaxClassesUsage({
     code: 'reduced'
+});
+```
+
+## products-thumbnails-refresh
+
+Store the thumbnail of every product again
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const products = new sdk.Products(client);
+
+const result = await products.productsThumbnailsRefresh({
+    cursor: '', // optional
+    dryRun: true // optional
 });
 ```
 
@@ -529,17 +599,6 @@ const result = await products.productsUpdate({
         "webshop-de": "released"
     }, // optional
     channels: ["webshop-de","punchout"], // optional
-    completeness: {
-        "computed_at": "2026-01-01T12:00:00Z",
-        "filled": 9,
-        "missing": [
-            "net_weight",
-            "packaging_unit",
-            "safety_datasheet"
-        ],
-        "ratio": 0.75,
-        "required": 12
-    }, // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
     deletedById: '283746592837465012', // optional

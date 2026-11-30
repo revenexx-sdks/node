@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorTranslate({
+    actor: {}, // optional
     items: [] // optional
 });
 ```

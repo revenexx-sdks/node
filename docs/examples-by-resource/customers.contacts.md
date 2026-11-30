@@ -75,6 +75,7 @@ const result = await customersContacts.customersContactsList({
     lastName: 'Berger', // optional
     phone: '+49 30 5550123', // optional
     jobTitle: 'Einkaufsleitung', // optional
+    salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: sdk.CustomersContactsListStatus.Invited, // optional
     shopAccess: sdk.ShopAccess.CanOrder, // optional
@@ -143,6 +144,7 @@ const result = await customersContacts.customersContactsCreate({
     phone: '+49 30 5550123', // optional
     registrationStatus: sdk.CustomersContactsCreateRegistrationStatus.Pending, // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: sdk.ContactStatus.Invited // optional
 });
 ```
@@ -182,6 +184,8 @@ const result = await customersContacts.customersContactsEventsCreate({
     contactId: '',
     subject: 'Called about the annual requirement',
     actor: 'vertrieb@example.com', // optional
+    assignee: 'VK-04711', // optional
+    dueAt: '2026-01-01T12:00:00Z', // optional
     kind: sdk.ContactActivityKind.Note, // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
     occurredAt: '2026-01-01T12:00:00Z' // optional
@@ -417,6 +421,7 @@ const result = await customersContacts.customersContactsUpdate({
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: sdk.ContactStatus.Invited // optional
 });
 ```
@@ -478,6 +483,8 @@ const result = await customersContacts.customersOrganizationsEventsCreate({
     contactId: '',
     subject: 'Called about the annual requirement',
     actor: 'vertrieb@example.com', // optional
+    assignee: 'VK-04711', // optional
+    dueAt: '2026-01-01T12:00:00Z', // optional
     kind: sdk.ContactActivityKind.Note, // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
     occurredAt: '2026-01-01T12:00:00Z' // optional

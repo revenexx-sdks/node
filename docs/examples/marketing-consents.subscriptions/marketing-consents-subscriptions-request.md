@@ -11,8 +11,19 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsRequest({
     subscriptionType: 'newsletter',
     address: '', // optional
+    attribution: {
+        "click_id": "EAIaIQobChMI",
+        "click_id_kind": "gclid",
+        "consent": {
+            "ads": true,
+            "analytics": true,
+            "policy_version": "2026-10"
+        },
+        "utm_medium": "cpc",
+        "utm_source": "google"
+    }, // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional

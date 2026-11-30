@@ -22,6 +22,7 @@ const result = await productsManufacturers.productsManufacturersList({
     id: '', // optional
     code: 'paul_horn', // optional
     name: 'Paul Horn', // optional
+    aliases: '{}', // optional
     descriptions: '{}', // optional
     logo: 'paul_horn_logo', // optional
     website: 'https://www.phorn.de', // optional
@@ -76,6 +77,9 @@ const result = await productsManufacturers.productsManufacturersCreate({
     country: 'DE',
     name: 'Paul Horn',
     active: true, // optional
+    aliases: [
+        "F-tronic GmbH"
+    ], // optional
     city: 'Tübingen', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -165,6 +169,32 @@ const result = await productsManufacturers.productsManufacturersMigrate({
 });
 ```
 
+## products-manufacturers-resolve
+
+Resolve a manufacturer by name and address
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsManufacturers = new sdk.ProductsManufacturers(client);
+
+const result = await productsManufacturers.productsManufacturersResolve({
+    name: 'Paul Horn GmbH',
+    postalAddress: {
+        "address_line1": "Unter dem Holz 33-35",
+        "country_code": "DE",
+        "locality": "T\u00fcbingen",
+        "organization_name": "Paul Horn GmbH",
+        "postal_code": "72072"
+    } // optional
+});
+```
+
 ## products-manufacturers-empty-trash
 
 Empty the trash of manufacturers
@@ -237,6 +267,9 @@ const productsManufacturers = new sdk.ProductsManufacturers(client);
 const result = await productsManufacturers.productsManufacturersUpdate({
     id: '',
     active: true, // optional
+    aliases: [
+        "F-tronic GmbH"
+    ], // optional
     city: 'Tübingen', // optional
     code: 'paul_horn', // optional
     country: 'DE', // optional
@@ -365,6 +398,27 @@ const result = await productsManufacturers.productsManufacturersLogoSet({
     id: '',
     assetId: '', // optional
     path: 'manufacturers/paul_horn.svg' // optional
+});
+```
+
+## products-manufacturers-merge
+
+Merge manufacturers into one
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsManufacturers = new sdk.ProductsManufacturers(client);
+
+const result = await productsManufacturers.productsManufacturersMerge({
+    id: '',
+    from: [],
+    dryRun: true // optional
 });
 ```
 

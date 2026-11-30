@@ -211,6 +211,23 @@ const result = await tagManagerTags.tagManagerTagsTriggersDetach({
 });
 ```
 
+## tag-manager-theme-events-list
+
+List the theme event names this app supports
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const tagManagerTags = new sdk.TagManagerTags(client);
+
+const result = await tagManagerTags.tagManagerThemeEventsList();
+```
+
 ## tag-manager-triggers-list
 
 List triggers
@@ -439,7 +456,7 @@ const result = await tagManagerTags.tagManagerVariablesUpdate({
 
 ## tag-manager-vocabularies-list
 
-List the theme event vocabulary
+List the value sets this app owns
 
 ```javascript
 const sdk = require('@revenexx/node');
@@ -452,4 +469,23 @@ const client = new sdk.Client()
 const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerVocabulariesList();
+```
+
+## tag-manager-vocabularies-get
+
+Read one value set in full
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const tagManagerTags = new sdk.TagManagerTags(client);
+
+const result = await tagManagerTags.tagManagerVocabulariesGet({
+    name: sdk.TagManagerVocabulariesGetName.Tagkinds
+});
 ```

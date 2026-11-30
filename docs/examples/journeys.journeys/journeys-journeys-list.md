@@ -13,6 +13,12 @@ const result = await journeysJourneys.journeysJourneysList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: sdk.Trashed.Exclude, // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-01', // optional
+    createdFrom: '2026-11-01', // optional
+    createdTo: '2026-11-01', // optional
+    audienceId: '', // optional
+    audienceCode: '', // optional
     id: '', // optional
     name: '', // optional
     description: '', // optional

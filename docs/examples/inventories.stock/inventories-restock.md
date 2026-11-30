@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesRestock({
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     orderRef: 'SO-2026-000123', // optional

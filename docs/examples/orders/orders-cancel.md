@@ -11,6 +11,7 @@ const orders = new sdk.Orders(client);
 const result = await orders.ordersCancel({
     id: '',
     cancelledBy: 'service-desk', // optional
+    cancelledByOther: 'Außendienst Süd', // optional
     reason: 'Customer withdrew the order' // optional
 });
 ```

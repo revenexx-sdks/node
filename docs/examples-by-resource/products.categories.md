@@ -84,7 +84,6 @@ const result = await productsCategories.productsCategoriesCreate({
         "sync_owner": "erp-nightly"
     }, // optional
     parentId: '', // optional
-    path: 'tools/power_tools/cordless_drills', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
@@ -157,6 +156,28 @@ const client = new sdk.Client()
 const productsCategories = new sdk.ProductsCategories(client);
 
 const result = await productsCategories.productsCategoriesEmptyTrash();
+```
+
+## products-categories-products
+
+List a category's products
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsCategories = new sdk.ProductsCategories(client);
+
+const result = await productsCategories.productsCategoriesProducts({
+    categoryId: '',
+    limit: 1, // optional
+    offset: 1, // optional
+    includeDescendants: true // optional
+});
 ```
 
 ## products-categories-rules-preview
@@ -273,7 +294,6 @@ const result = await productsCategories.productsCategoriesUpdate({
         "sync_owner": "erp-nightly"
     }, // optional
     parentId: '', // optional
-    path: 'tools/power_tools/cordless_drills', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional

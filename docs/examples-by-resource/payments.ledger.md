@@ -56,17 +56,21 @@ const result = await paymentsLedger.paymentsCreate({
     contactId: '', // optional
     country: 'DE', // optional
     currency: 'EUR', // optional
+    customer: {}, // optional
     externalId: 'ZAHL-4711', // optional
     externalRefs: {
         "bank_statement": "AZ-88120",
         "erp_ledger": "BEL-2026-004417"
     }, // optional
     idempotencyKey: 'checkout-2f9c41', // optional
+    instrument: {}, // optional
+    language: 'de', // optional
     metadata: {
         "order_source": "web"
     }, // optional
     orderId: '', // optional
     orderRef: 'ORD-10042', // optional
+    organizationId: '', // optional
     returnUrl: 'https://shop.example.com/checkout/return', // optional
     sourceData: {
         "etag": "W\/\"JzQ0O0c2\"",
@@ -189,7 +193,7 @@ const client = new sdk.Client()
 const paymentsLedger = new sdk.PaymentsLedger(client);
 
 const result = await paymentsLedger.paymentsVocabulariesGet({
-    name: sdk.PaymentsVocabulariesGetName.Connectionstates
+    name: sdk.PaymentsVocabulariesGetName.Checkoutmodes
 });
 ```
 
@@ -210,6 +214,7 @@ const paymentsLedger = new sdk.PaymentsLedger(client);
 const result = await paymentsLedger.paymentsWebhooksIngest({
     provider: 'stripe',
     id: null, // optional
+    receivedAt: null, // optional
     request: {}, // optional
     verified: null // optional
 });
@@ -288,7 +293,14 @@ const client = new sdk.Client()
 const paymentsLedger = new sdk.PaymentsLedger(client);
 
 const result = await paymentsLedger.paymentsConfirm({
-    id: ''
+    id: '',
+    returnParams: {
+        "checksum": "\u2026",
+        "rx_payment": "\u2026",
+        "status": "SUCCESS",
+        "tid": "14500000000000001",
+        "txn_secret": "\u2026"
+    } // optional
 });
 ```
 

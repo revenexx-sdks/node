@@ -10,7 +10,10 @@ const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsUpdate({
     id: '',
+    attributionModel: sdk.AttributionModel.FirstTouch, // optional
+    audienceIds: null, // optional
     code: '', // optional
+    compareCampaignId: '', // optional
     currency: '', // optional
     description: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional

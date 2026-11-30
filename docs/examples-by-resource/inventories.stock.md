@@ -15,6 +15,7 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesAdjust({
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     productId: '', // optional
@@ -218,6 +219,7 @@ const result = await inventoriesStock.inventoriesMovementsList({
     orderRef: 'SO-2026-000123', // optional
     reason: 'Delivery note 4711', // optional
     metadata: '{}', // optional
+    externalRef: 'ERP-GR-2026-000481', // optional
     createdAt: '2026-01-01T12:00:00Z' // optional
 });
 ```
@@ -256,6 +258,7 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesReceive({
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     productId: '', // optional
@@ -316,6 +319,7 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesRestock({
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     orderRef: 'SO-2026-000123', // optional
@@ -390,6 +394,26 @@ const result = await inventoriesStock.inventoriesStockCreate({
     productId: '', // optional
     reorderPoint: 10, // optional
     sku: 'ACME-4711-BLK' // optional
+});
+```
+
+## inventories-stock-migrate-products
+
+Link SKU-only records to their catalogue product
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const inventoriesStock = new sdk.InventoriesStock(client);
+
+const result = await inventoriesStock.inventoriesStockMigrateProducts({
+    cursor: '', // optional
+    dryRun: true // optional
 });
 ```
 

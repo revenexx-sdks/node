@@ -13,6 +13,8 @@ const result = await promotionsPromotions.promotionsPromotionsList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: sdk.Trashed.Exclude, // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-30', // optional
     id: '', // optional
     code: '', // optional
     name: '', // optional

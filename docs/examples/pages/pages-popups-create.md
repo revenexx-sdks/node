@@ -10,6 +10,7 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPopupsCreate({
     label: 'Newsletter-Anmeldung Herbst',
+    actor: {}, // optional
     campaignRef: '', // optional
     metadata: {}, // optional
     popup: {}, // optional

@@ -27,12 +27,16 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: null, // optional
     name: '', // optional
     priority: 1, // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: sdk.Reach.Automatic, // optional
@@ -48,6 +52,7 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 });
 ```

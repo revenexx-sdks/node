@@ -49,7 +49,7 @@ const audiencesRules = new sdk.AudiencesRules(client);
 
 const result = await audiencesRules.audiencesRulesCreate({
     audienceId: '',
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     field: '', // optional
     kind: sdk.AudiencesRulesCreateKind.Group, // optional
     matchMode: sdk.MatchMode.All, // optional
@@ -119,7 +119,7 @@ const audiencesRules = new sdk.AudiencesRules(client);
 const result = await audiencesRules.audiencesRulesUpdate({
     id: '',
     audienceId: '', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     field: '', // optional
     kind: sdk.AudiencesRulesCreateKind.Group, // optional
     matchMode: sdk.MatchMode.All, // optional

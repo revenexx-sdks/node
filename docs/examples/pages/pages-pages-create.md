@@ -10,9 +10,11 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesCreate({
     title: 'About us',
+    actor: {}, // optional
     bundle: 'standard', // optional
     hostOptions: {}, // optional
     meta: {}, // optional
+    route: '/cart', // optional
     slug: 'about-us', // optional
     sourceLanguage: 'de', // optional
     templateId: '' // optional

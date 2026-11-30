@@ -10,6 +10,7 @@ const paymentsProviders = new sdk.PaymentsProviders(client);
 
 const result = await paymentsProviders.paymentsProvidersUpdate({
     id: '',
+    checkoutMode: sdk.PaymentCheckoutMode.Embedded, // optional
     credentials: {}, // optional
     enabled: true, // optional
     name: 'Stripe', // optional
@@ -19,6 +20,7 @@ const result = await paymentsProviders.paymentsProvidersUpdate({
         "three_ds": false
     }, // optional
     provider: 'stripe', // optional
+    publicKey: '', // optional
     testMode: true, // optional
     webhookSecret: '' // optional
 });

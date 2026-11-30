@@ -19,7 +19,7 @@ const result = await marketingConsentsEvidence.marketingConsentsConsentEventsLis
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     addressHash: '', // optional
     kind: sdk.MarketingConsentsConsentEventsListKind.Requested, // optional
     source: sdk.MarketingConsentsConsentEventsListSource.Form, // optional
@@ -133,7 +133,7 @@ const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 const result = await marketingConsentsEvidence.marketingConsentsImportsList({
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     legalBasis: sdk.MarketingConsentsImportsListLegalBasis.ConsentSingle, // optional
     fileRef: '', // optional
     proofNote: '', // optional
@@ -169,7 +169,7 @@ const result = await marketingConsentsEvidence.marketingConsentsImportsCreate({
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     fileRef: 'newsletter-export-2026-09.csv' // optional
 });
 ```
@@ -233,7 +233,7 @@ const result = await marketingConsentsEvidence.marketingConsentsLapseRun({
 
 ## marketing-consents-sweep-run
 
-Read what the event bus does not deliver yet
+Catch up on announcements that did not arrive
 
 ```javascript
 const sdk = require('@revenexx/node');

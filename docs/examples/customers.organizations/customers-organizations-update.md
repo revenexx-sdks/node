@@ -10,9 +10,11 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsUpdate({
     id: '',
+    allowedPaymentMethods: ["novalnet","invoice"], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional
+    claimedCustomerNumber: '10042', // optional
     creditLimit: 5000, // optional
     creditLimitMode: sdk.CreditLimitMode.Limited, // optional
     customerNumber: 'K-10042', // optional

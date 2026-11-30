@@ -15,9 +15,12 @@ const result = await consentManagerRegistry.consentManagerPurposesCreate({
         "de": "Statistik",
         "en": "Statistics"
     },
+    createdAt: '', // optional
     description: {}, // optional
     googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
+    id: '', // optional
     isActive: true, // optional
-    position: 1 // optional
+    position: 1, // optional
+    updatedAt: '' // optional
 });
 ```

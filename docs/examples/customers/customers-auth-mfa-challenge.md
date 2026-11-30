@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthMfaChallenge({
-    userId: '',
+    sessionSecret: '',
     factor: sdk.Factor.Email // optional
 });
 ```

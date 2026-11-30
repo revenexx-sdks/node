@@ -10,6 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersPrincipalResolve({
     contactId: '', // optional
+    sessionId: '', // optional
     userId: '284392058374652910' // optional
 });
 ```

@@ -11,6 +11,7 @@ const paymentsMethods = new sdk.PaymentsMethods(client);
 const result = await paymentsMethods.paymentsMethodsEligible({
     amount: 49.9, // optional
     country: 'DE', // optional
-    currency: 'EUR' // optional
+    currency: 'EUR', // optional
+    organizationId: '' // optional
 });
 ```

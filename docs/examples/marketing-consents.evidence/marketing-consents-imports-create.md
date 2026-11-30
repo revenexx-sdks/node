@@ -13,7 +13,7 @@ const result = await marketingConsentsEvidence.marketingConsentsImportsCreate({
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
     fileRef: 'newsletter-export-2026-09.csv' // optional
 });
 ```
