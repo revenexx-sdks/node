@@ -10,7 +10,7 @@ const io = new sdk.Io(client);
 
 const result = await io.createProfile({
     app: '',
-    direction: sdk.Direction.Import,
+    direction: sdk.CreateProfileDirection.Import,
     entity: '',
     format: '',
     name: '',

@@ -8,7 +8,7 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsListReleases({
-    integrationId: ''
+const result = await integrations.integrationsGetTemplate({
+    slug: ''
 });
 ```

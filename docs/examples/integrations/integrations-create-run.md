@@ -8,10 +8,10 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsListDeployments({
-    integrationId: '',
-    queries: [], // optional
-    search: '', // optional
-    total: true // optional
+const result = await integrations.integrationsCreateRun({
+    workflowId: '',
+    mode: '', // optional
+    triggerHandle: '', // optional
+    triggerPayload: {} // optional
 });
 ```

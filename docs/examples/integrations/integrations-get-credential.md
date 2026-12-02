@@ -1,6 +1,5 @@
 ```javascript
 const sdk = require('@revenexx/node');
-const fs = require('fs');
 
 const client = new sdk.Client()
     .setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -9,10 +8,7 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsCreateDeployment({
-    integrationId: '',
-    code: InputFile.fromPath('/path/to/file', 'filename'),
-    activate: true, // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+const result = await integrations.integrationsGetCredential({
+    id: ''
 });
 ```

@@ -11,7 +11,7 @@ const io = new sdk.Io(client);
 const result = await io.updateProfile({
     id: '',
     app: '',
-    direction: sdk.Direction.Import,
+    direction: sdk.CreateProfileDirection.Import,
     entity: '',
     format: '',
     name: '',

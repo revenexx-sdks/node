@@ -8,9 +8,13 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsList({
-    queries: [], // optional
-    search: '', // optional
-    total: true // optional
+const result = await integrations.integrationsListDeadLetters({
+    status: [sdk.IntegrationsListDeadLettersStatus.Pending], // optional
+    workflowId: 1, // optional
+    since: '', // optional
+    until: '', // optional
+    page: 1, // optional
+    perPage: 1, // optional
+    search: '' // optional
 });
 ```

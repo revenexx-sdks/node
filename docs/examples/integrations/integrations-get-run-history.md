@@ -8,9 +8,10 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsAcceptRelease({
-    integrationId: '',
-    rc: 1, // optional
-    version: '' // optional
+const result = await integrations.integrationsGetRunHistory({
+    workflowId: '',
+    runId: '',
+    pageToken: '', // optional
+    pageSize: 1 // optional
 });
 ```

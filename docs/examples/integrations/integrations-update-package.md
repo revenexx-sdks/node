@@ -8,8 +8,8 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsCreate({
-    integrationId: '',
+const result = await integrations.integrationsUpdatePackage({
+    packageId: '',
     name: '',
     enabled: true, // optional
     installationId: '', // optional

@@ -8,8 +8,8 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsCreateVcsDeployment({
-    integrationId: '',
+const result = await integrations.integrationsCreatePackageVcsDeployment({
+    packageId: '',
     reference: '',
     type: sdk.CubesCreateVcsDeploymentType.Branch,
     activate: true // optional

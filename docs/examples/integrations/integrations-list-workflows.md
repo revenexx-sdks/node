@@ -8,8 +8,5 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsGetDeployment({
-    integrationId: '',
-    deploymentId: ''
-});
+const result = await integrations.integrationsListWorkflows();
 ```

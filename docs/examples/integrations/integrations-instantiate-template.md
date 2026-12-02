@@ -8,9 +8,9 @@ const client = new sdk.Client()
 
 const integrations = new sdk.Integrations(client);
 
-const result = await integrations.integrationsRebuildRelease({
-    integrationId: '',
-    version: '',
-    commit: '' // optional
+const result = await integrations.integrationsInstantiateTemplate({
+    slug: '',
+    credentialBindings: [], // optional
+    name: '' // optional
 });
 ```

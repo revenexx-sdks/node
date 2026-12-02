@@ -17,7 +17,7 @@ const reviewsProducts = new sdk.ReviewsProducts(client);
 const result = await reviewsProducts.reviewsProductsGet({
     productId: '',
     market: '', // optional
-    sort: sdk.Sort.Newest, // optional
+    sort: sdk.ReviewsProductsGetSort.Newest, // optional
     limit: 1, // optional
     offset: 1 // optional
 });

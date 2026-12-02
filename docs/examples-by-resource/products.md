@@ -50,7 +50,7 @@ const result = await products.productsList({
     deletedById: '283746592837465012', // optional
     trashBatch: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)' // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)' // optional
 });
 ```
 
@@ -129,7 +129,7 @@ const result = await products.productsCreate({
     name: 'Akku-Bohrschrauber 18V', // optional
     parentId: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     quantifiedAssociations: {
         "PRODUCT_SET": {
             "product_models": [],
@@ -614,7 +614,7 @@ const result = await products.productsUpdate({
     manufacturerId: '', // optional
     parentId: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     quantifiedAssociations: {
         "PRODUCT_SET": {
             "product_models": [],
