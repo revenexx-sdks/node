@@ -61,7 +61,7 @@ export class ReviewsProducts {
             throw new RevenexxException('Missing required parameter: "productId"');
         }
 
-        const apiPath = '/v1/reviews/products/{product_id}'.replace('{product_id}', productId);
+        const apiPath = '/v1/reviews/products/{product_id}'.replace('{product_id}', String(productId));
         const apiPayload: Payload = {};
         if (typeof market !== 'undefined') {
             apiPayload['market'] = market;

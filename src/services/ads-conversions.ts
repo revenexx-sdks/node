@@ -221,7 +221,7 @@ export class AdsConversions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/conversions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -283,7 +283,7 @@ export class AdsConversions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/conversions/{id}/result'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversions/{id}/result'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof error !== 'undefined') {
             apiPayload['error'] = error;
@@ -350,7 +350,7 @@ export class AdsConversions {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/ads/conversions/{id}/retry'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversions/{id}/retry'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);

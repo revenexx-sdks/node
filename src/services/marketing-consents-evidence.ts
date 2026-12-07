@@ -243,7 +243,7 @@ export class MarketingConsentsEvidence {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/marketing-consents/consent-events/{id}'.replace('{id}', id);
+        const apiPath = '/v1/marketing-consents/consent-events/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -294,7 +294,7 @@ export class MarketingConsentsEvidence {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/marketing-consents/contacts/{contact_id}'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/marketing-consents/contacts/{contact_id}'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -353,7 +353,7 @@ export class MarketingConsentsEvidence {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/marketing-consents/contacts/{contact_id}/erase'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/marketing-consents/contacts/{contact_id}/erase'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -408,7 +408,7 @@ export class MarketingConsentsEvidence {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/marketing-consents/contacts/{contact_id}/export'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/marketing-consents/contacts/{contact_id}/export'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -716,7 +716,7 @@ export class MarketingConsentsEvidence {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/marketing-consents/imports/{id}'.replace('{id}', id);
+        const apiPath = '/v1/marketing-consents/imports/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

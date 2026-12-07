@@ -362,7 +362,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -413,7 +413,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -547,7 +547,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof adapter !== 'undefined') {
             apiPayload['adapter'] = adapter;
@@ -664,7 +664,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployment'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployment'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof deploymentId !== 'undefined') {
             apiPayload['deploymentId'] = deploymentId;
@@ -732,7 +732,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployments'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof queries !== 'undefined') {
             apiPayload['queries'] = queries;
@@ -826,7 +826,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployments'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -905,7 +905,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/duplicate'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployments/duplicate'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof deploymentId !== 'undefined') {
             apiPayload['deploymentId'] = deploymentId;
@@ -1004,7 +1004,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/template'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployments/template'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1097,7 +1097,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/vcs'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/deployments/vcs'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1166,7 +1166,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}'.replace('{siteId}', siteId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}'.replace('{siteId}', String(siteId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1225,7 +1225,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}'.replace('{siteId}', siteId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}'.replace('{siteId}', String(siteId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1288,7 +1288,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}/download'.replace('{siteId}', siteId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}/download'.replace('{siteId}', String(siteId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         if (typeof type !== 'undefined') {
             apiPayload['type'] = type;
@@ -1350,7 +1350,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}/status'.replace('{siteId}', siteId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/sites/{siteId}/deployments/{deploymentId}/status'.replace('{siteId}', String(siteId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1410,7 +1410,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/logs'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/logs'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof queries !== 'undefined') {
             apiPayload['queries'] = queries;
@@ -1475,7 +1475,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "logId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/logs/{logId}'.replace('{siteId}', siteId).replace('{logId}', logId);
+        const apiPath = '/v1/sites/{siteId}/logs/{logId}'.replace('{siteId}', String(siteId)).replace('{logId}', String(logId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1534,7 +1534,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "logId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/logs/{logId}'.replace('{siteId}', siteId).replace('{logId}', logId);
+        const apiPath = '/v1/sites/{siteId}/logs/{logId}'.replace('{siteId}', String(siteId)).replace('{logId}', String(logId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1585,7 +1585,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/variables'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/variables'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1655,7 +1655,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "value"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/variables'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/variables'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof key !== 'undefined') {
             apiPayload['key'] = key;
@@ -1724,7 +1724,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "variableId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', siteId).replace('{variableId}', variableId);
+        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', String(siteId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1783,7 +1783,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "variableId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', siteId).replace('{variableId}', variableId);
+        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', String(siteId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1857,7 +1857,7 @@ export class Sites {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', siteId).replace('{variableId}', variableId);
+        const apiPath = '/v1/sites/{siteId}/variables/{variableId}'.replace('{siteId}', String(siteId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         if (typeof key !== 'undefined') {
             apiPayload['key'] = key;

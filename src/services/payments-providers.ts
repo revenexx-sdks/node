@@ -52,7 +52,7 @@ export class PaymentsProviders {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/payments/logos/{slug}'.replace('{slug}', slug);
+        const apiPath = '/v1/payments/logos/{slug}'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         if (typeof variant !== 'undefined') {
             apiPayload['variant'] = variant;
@@ -328,7 +328,7 @@ export class PaymentsProviders {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -379,7 +379,7 @@ export class PaymentsProviders {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -467,7 +467,7 @@ export class PaymentsProviders {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/payments/providers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof checkoutMode !== 'undefined') {
             apiPayload['checkout_mode'] = checkoutMode;
@@ -546,7 +546,7 @@ export class PaymentsProviders {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/payments/providers/{id}/check'.replace('{id}', id);
+        const apiPath = '/v1/payments/providers/{id}/check'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

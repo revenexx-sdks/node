@@ -351,7 +351,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -419,7 +419,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof baseTurnover !== 'undefined') {
             apiPayload['base_turnover'] = baseTurnover;
@@ -490,7 +490,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/approve'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/approve'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof checkedBy !== 'undefined') {
             apiPayload['checked_by'] = checkedBy;
@@ -556,7 +556,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/calculate'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/calculate'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -617,7 +617,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/forfeit'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/forfeit'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -681,7 +681,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/pay'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/pay'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof paidAmount !== 'undefined') {
             apiPayload['paid_amount'] = paidAmount;
@@ -739,7 +739,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/progress'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/progress'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -798,7 +798,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/rebuild'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/rebuild'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1049,7 +1049,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/turnover-entries/{id}'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/turnover-entries/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

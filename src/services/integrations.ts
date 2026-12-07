@@ -84,7 +84,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/credential-types/{slug}'.replace('{slug}', slug);
+        const apiPath = '/v1/integrations/credential-types/{slug}'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -364,7 +364,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -415,7 +415,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -491,7 +491,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof config !== 'undefined') {
             apiPayload['config'] = config;
@@ -613,7 +613,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}/test'.replace('{id}', id);
+        const apiPath = '/v1/integrations/credentials/{id}/test'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof config !== 'undefined') {
             apiPayload['config'] = config;
@@ -888,7 +888,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/dead-letters/{id}/discard'.replace('{id}', id);
+        const apiPath = '/v1/integrations/dead-letters/{id}/discard'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -941,7 +941,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/dead-letters/{id}/replay'.replace('{id}', id);
+        const apiPath = '/v1/integrations/dead-letters/{id}/replay'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1073,7 +1073,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/versions'.replace('{slug}', slug);
+        const apiPath = '/v1/integrations/nodes/{slug}/versions'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1140,7 +1140,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/{version}'.replace('{slug}', slug).replace('{version}', version);
+        const apiPath = '/v1/integrations/nodes/{slug}/{version}'.replace('{slug}', String(slug)).replace('{version}', String(version));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1203,7 +1203,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/{version}/usage'.replace('{slug}', slug).replace('{version}', version);
+        const apiPath = '/v1/integrations/nodes/{slug}/{version}/usage'.replace('{slug}', String(slug)).replace('{version}', String(version));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1449,7 +1449,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1500,7 +1500,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1595,7 +1595,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof enabled !== 'undefined') {
             apiPayload['enabled'] = enabled;
@@ -1690,7 +1690,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof queries !== 'undefined') {
             apiPayload['queries'] = queries;
@@ -1769,7 +1769,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1854,7 +1854,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments/vcs'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments/vcs'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1923,7 +1923,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'.replace('{packageId}', packageId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'.replace('{packageId}', String(packageId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1980,7 +1980,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/releases'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2048,7 +2048,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases/accept'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/releases/accept'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof rc !== 'undefined') {
             apiPayload['rc'] = rc;
@@ -2124,7 +2124,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases/rebuild'.replace('{packageId}', packageId);
+        const apiPath = '/v1/integrations/packages/{packageId}/releases/rebuild'.replace('{packageId}', String(packageId));
         const apiPayload: Payload = {};
         if (typeof commit !== 'undefined') {
             apiPayload['commit'] = commit;
@@ -2676,7 +2676,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', key);
+        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2739,7 +2739,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "value"');
         }
 
-        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', key);
+        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         if (typeof value !== 'undefined') {
             apiPayload['value'] = value;
@@ -2896,7 +2896,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}'.replace('{slug}', slug);
+        const apiPath = '/v1/integrations/templates/{slug}'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2962,7 +2962,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}/instantiate'.replace('{slug}', slug);
+        const apiPath = '/v1/integrations/templates/{slug}/instantiate'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         if (typeof credentialBindings !== 'undefined') {
             apiPayload['credential_bindings'] = credentialBindings;
@@ -3026,7 +3026,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}/requirements'.replace('{slug}', slug);
+        const apiPath = '/v1/integrations/templates/{slug}/requirements'.replace('{slug}', String(slug));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3207,7 +3207,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3258,7 +3258,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3356,7 +3356,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', id);
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -3440,7 +3440,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/dead-letters'.replace('{workflowId}', workflowId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/dead-letters'.replace('{workflowId}', String(workflowId));
         const apiPayload: Payload = {};
         if (typeof page !== 'undefined') {
             apiPayload['page'] = page;
@@ -3550,7 +3550,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', workflowId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', String(workflowId));
         const apiPayload: Payload = {};
         if (typeof page !== 'undefined') {
             apiPayload['page'] = page;
@@ -3658,7 +3658,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', workflowId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', String(workflowId));
         const apiPayload: Payload = {};
         if (typeof mode !== 'undefined') {
             apiPayload['mode'] = mode;
@@ -3729,7 +3729,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3798,7 +3798,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -3871,7 +3871,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3950,7 +3950,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         if (typeof pageToken !== 'undefined') {
             apiPayload['page_token'] = pageToken;
@@ -4025,7 +4025,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -4096,7 +4096,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4167,7 +4167,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4284,7 +4284,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         if (typeof includePayloads !== 'undefined') {
             apiPayload['include_payloads'] = includePayloads;
@@ -4352,7 +4352,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'.replace('{workflowId}', workflowId).replace('{runId}', runId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -4412,7 +4412,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', workflowId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', String(workflowId));
         const apiPayload: Payload = {};
         if (typeof nextFireCount !== 'undefined') {
             apiPayload['next_fire_count'] = nextFireCount;
@@ -4493,7 +4493,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', workflowId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', String(workflowId));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -4572,7 +4572,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "triggerHandle"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'.replace('{workflowId}', workflowId).replace('{triggerHandle}', triggerHandle);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'.replace('{workflowId}', String(workflowId)).replace('{triggerHandle}', String(triggerHandle));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4631,7 +4631,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "triggerId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', workflowId).replace('{triggerId}', triggerId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', String(workflowId)).replace('{triggerId}', String(triggerId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4712,7 +4712,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', workflowId).replace('{triggerId}', triggerId);
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', String(workflowId)).replace('{triggerId}', String(triggerId));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;

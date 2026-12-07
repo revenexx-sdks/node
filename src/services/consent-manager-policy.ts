@@ -176,7 +176,7 @@ export class ConsentManagerPolicy {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/banner/{id}'.replace('{id}', id);
+        const apiPath = '/v1/consent-manager/banner/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof createdAt !== 'undefined') {
             apiPayload['created_at'] = createdAt;
@@ -388,7 +388,7 @@ export class ConsentManagerPolicy {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/policy-versions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/consent-manager/policy-versions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

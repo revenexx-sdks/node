@@ -22,7 +22,7 @@ const result = await salesRepsRoster.salesRepsRepsList({
     phone: '+49 921 897 214', // optional
     territory: 'Nordbayern', // optional
     active: true, // optional
-    mayActForBuyers: true, // optional
+    teamCode: 'NORD', // optional
     showsEmail: true, // optional
     showsPhone: true, // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
@@ -63,12 +63,12 @@ const result = await salesRepsRoster.salesRepsRepsCreate({
         "business-central": "BC-SALESPERSON-0007",
         "crm": "CRM-88214"
     }, // optional
-    mayActForBuyers: true, // optional
     metadata: {
         "cost_center": "VT-NORD"
     }, // optional
     phone: '+49 921 897 214', // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
+    roles: ["field_sales"], // optional
     showsEmail: false, // optional
     showsPhone: false, // optional
     sourceData: {
@@ -79,6 +79,7 @@ const result = await salesRepsRoster.salesRepsRepsCreate({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
+    teamCode: 'NORD', // optional
     territory: 'Nordbayern' // optional
 });
 ```
@@ -162,13 +163,13 @@ const result = await salesRepsRoster.salesRepsRepsUpdate({
         "business-central": "BC-SALESPERSON-0007",
         "crm": "CRM-88214"
     }, // optional
-    mayActForBuyers: true, // optional
     metadata: {
         "cost_center": "VT-NORD"
     }, // optional
     name: 'Sabine Vogt', // optional
     phone: '+49 921 897 214', // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
+    roles: ["field_sales"], // optional
     showsEmail: false, // optional
     showsPhone: false, // optional
     sourceData: {
@@ -179,6 +180,7 @@ const result = await salesRepsRoster.salesRepsRepsUpdate({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
+    teamCode: 'NORD', // optional
     territory: 'Nordbayern' // optional
 });
 ```

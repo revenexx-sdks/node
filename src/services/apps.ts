@@ -658,7 +658,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "templateId"');
         }
 
-        const apiPath = '/v1/apps/templates/{templateId}'.replace('{templateId}', templateId);
+        const apiPath = '/v1/apps/templates/{templateId}'.replace('{templateId}', String(templateId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -760,7 +760,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -811,7 +811,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -942,7 +942,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof commands !== 'undefined') {
             apiPayload['commands'] = commands;
@@ -1059,7 +1059,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployment'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployment'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof deploymentId !== 'undefined') {
             apiPayload['deploymentId'] = deploymentId;
@@ -1127,7 +1127,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployments'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof queries !== 'undefined') {
             apiPayload['queries'] = queries;
@@ -1223,7 +1223,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployments'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1303,7 +1303,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/duplicate'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployments/duplicate'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof buildId !== 'undefined') {
             apiPayload['buildId'] = buildId;
@@ -1401,7 +1401,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/template'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployments/template'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1490,7 +1490,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/vcs'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/deployments/vcs'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1559,7 +1559,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}'.replace('{functionId}', functionId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}'.replace('{functionId}', String(functionId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1618,7 +1618,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}'.replace('{functionId}', functionId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}'.replace('{functionId}', String(functionId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1681,7 +1681,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}/download'.replace('{functionId}', functionId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}/download'.replace('{functionId}', String(functionId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         if (typeof type !== 'undefined') {
             apiPayload['type'] = type;
@@ -1743,7 +1743,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}/status'.replace('{functionId}', functionId).replace('{deploymentId}', deploymentId);
+        const apiPath = '/v1/apps/{functionId}/deployments/{deploymentId}/status'.replace('{functionId}', String(functionId)).replace('{deploymentId}', String(deploymentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1803,7 +1803,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/executions'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/executions'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof queries !== 'undefined') {
             apiPayload['queries'] = queries;
@@ -1885,7 +1885,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/executions'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/executions'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof async !== 'undefined') {
             apiPayload['async'] = async;
@@ -1963,7 +1963,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "executionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/executions/{executionId}'.replace('{functionId}', functionId).replace('{executionId}', executionId);
+        const apiPath = '/v1/apps/{functionId}/executions/{executionId}'.replace('{functionId}', String(functionId)).replace('{executionId}', String(executionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2022,7 +2022,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "executionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/executions/{executionId}'.replace('{functionId}', functionId).replace('{executionId}', executionId);
+        const apiPath = '/v1/apps/{functionId}/executions/{executionId}'.replace('{functionId}', String(functionId)).replace('{executionId}', String(executionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2073,7 +2073,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/marketplace-status'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/marketplace-status'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2124,7 +2124,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/publish'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/publish'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2181,7 +2181,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/publish'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/publish'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2238,7 +2238,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/releases'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/releases'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2306,7 +2306,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/releases/accept'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/releases/accept'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof rc !== 'undefined') {
             apiPayload['rc'] = rc;
@@ -2369,7 +2369,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/usage'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/usage'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof range !== 'undefined') {
             apiPayload['range'] = range;
@@ -2423,7 +2423,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "functionId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/variables'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/variables'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2493,7 +2493,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "value"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/variables'.replace('{functionId}', functionId);
+        const apiPath = '/v1/apps/{functionId}/variables'.replace('{functionId}', String(functionId));
         const apiPayload: Payload = {};
         if (typeof key !== 'undefined') {
             apiPayload['key'] = key;
@@ -2562,7 +2562,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "variableId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', functionId).replace('{variableId}', variableId);
+        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', String(functionId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2621,7 +2621,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "variableId"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', functionId).replace('{variableId}', variableId);
+        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', String(functionId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2695,7 +2695,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', functionId).replace('{variableId}', variableId);
+        const apiPath = '/v1/apps/{functionId}/variables/{variableId}'.replace('{functionId}', String(functionId)).replace('{variableId}', String(variableId));
         const apiPayload: Payload = {};
         if (typeof key !== 'undefined') {
             apiPayload['key'] = key;
@@ -2760,7 +2760,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/publish'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/publish'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2817,7 +2817,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/publish'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/publish'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2874,7 +2874,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/releases'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/releases'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2942,7 +2942,7 @@ export class Apps {
             throw new RevenexxException('Missing required parameter: "siteId"');
         }
 
-        const apiPath = '/v1/sites/{siteId}/releases/accept'.replace('{siteId}', siteId);
+        const apiPath = '/v1/sites/{siteId}/releases/accept'.replace('{siteId}', String(siteId));
         const apiPayload: Payload = {};
         if (typeof rc !== 'undefined') {
             apiPayload['rc'] = rc;

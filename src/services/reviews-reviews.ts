@@ -538,7 +538,7 @@ export class ReviewsReviews {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/reviews/reviews/{id}'.replace('{id}', id);
+        const apiPath = '/v1/reviews/reviews/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -587,7 +587,7 @@ export class ReviewsReviews {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/reviews/reviews/{id}'.replace('{id}', id);
+        const apiPath = '/v1/reviews/reviews/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -638,7 +638,7 @@ export class ReviewsReviews {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/reviews/reviews/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/reviews/reviews/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

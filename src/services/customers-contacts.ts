@@ -205,7 +205,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -221,7 +221,7 @@ export class CustomersContacts {
     }
 
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address.
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. A SALES USER is answered only the contacts of the organizations in their data scope for `revenexx.customers.contacts.read`: any other contact is absent from a list and its total, and a 404 at its address.
      *
      * @param {string} params.id - Filter to exactly one person.
      * @param {string} params.organizationId - Filter to one company's people. The company address book.
@@ -237,8 +237,8 @@ export class CustomersContacts {
      * @param {ShopAccess} params.shopAccess - Filter to rows whose `shop_access` is exactly this value. Whether this person can buy in the shop, in one word: 'can_order', 'invited' (the invitation went out), 'pending' (an application nobody decided), 'blocked' (access revoked) or 'none' (never invited, or rejected). Derived from `status`, `registration_status` and `invited_at`, never written.
      * @param {string} params.invitedAt - Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the last shop invitation was sent. Set by POST …/invite and …/reinvite; null while none went out.
      * @param {string} params.accessBlockedReason - Filter to rows whose `access_blocked_reason` is exactly this value. Why this person's shop access was revoked, in the tenant's default language. Set by POST …/revoke-access, cleared by …/restore-access.
-     * @param {OrderApprovalMode} params.orderApprovalMode - Filter to rows whose `order_approval_mode` is exactly this value. How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount.
-     * @param {number} params.orderApprovalLimit - Filter to rows whose `order_approval_limit` is exactly this value. Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount.
+     * @param {OrderApprovalMode} params.orderApprovalMode - Filter to rows whose `order_approval_mode` is exactly this value. How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount.
+     * @param {number} params.orderApprovalLimit - Filter to rows whose `order_approval_limit` is exactly this value. Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount.
      * @param {RegistrationStatus} params.registrationStatus - Filter by registration state. `pending` IS the approval inbox — there is no second entity for it.
      * @param {string} params.registrationDecidedAt - Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When a merchant approved or rejected the application. Null while nobody has decided.
      * @param {string} params.registrationDecidedBy - Filter to rows whose `registration_decided_by` is exactly this value. Who decided — free text as the deciding client supplied it (an operator id or an email address), not a resolvable user reference.
@@ -273,7 +273,7 @@ export class CustomersContacts {
      */
     customersContactsList(params?: { id?: string, organizationId?: string, email?: string, username?: string, firstName?: string, lastName?: string, phone?: string, jobTitle?: string, salutation?: string, role?: string, status?: CustomersContactsListStatus, shopAccess?: ShopAccess, invitedAt?: string, accessBlockedReason?: string, orderApprovalMode?: OrderApprovalMode, orderApprovalLimit?: number, registrationStatus?: RegistrationStatus, registrationDecidedAt?: string, registrationDecidedBy?: string, registrationReason?: string, locale?: string, consentMarketing?: boolean, lifecycleStage?: string, lifecycleChangedAt?: string, leadSource?: LeadSource, leadSourceRef?: string, ownerId?: string, leadScore?: number, consentMarketingSyncedAt?: string, isPrimary?: boolean, externalUserId?: string, externalId?: string, sourceSyncedAt?: string, deletedAt?: string, deletedBy?: string, deletedById?: string, trashBatch?: string, purgeAt?: string, purgeBlockedReason?: string, createdAt?: string, updatedAt?: string, trashed?: Trashed, limit?: number, offset?: number, order?: string }): Promise<{}>;
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address.
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. A SALES USER is answered only the contacts of the organizations in their data scope for `revenexx.customers.contacts.read`: any other contact is absent from a list and its total, and a 404 at its address.
      *
      * @param {string} id - Filter to exactly one person.
      * @param {string} organizationId - Filter to one company's people. The company address book.
@@ -289,8 +289,8 @@ export class CustomersContacts {
      * @param {ShopAccess} shopAccess - Filter to rows whose `shop_access` is exactly this value. Whether this person can buy in the shop, in one word: 'can_order', 'invited' (the invitation went out), 'pending' (an application nobody decided), 'blocked' (access revoked) or 'none' (never invited, or rejected). Derived from `status`, `registration_status` and `invited_at`, never written.
      * @param {string} invitedAt - Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the last shop invitation was sent. Set by POST …/invite and …/reinvite; null while none went out.
      * @param {string} accessBlockedReason - Filter to rows whose `access_blocked_reason` is exactly this value. Why this person's shop access was revoked, in the tenant's default language. Set by POST …/revoke-access, cleared by …/restore-access.
-     * @param {OrderApprovalMode} orderApprovalMode - Filter to rows whose `order_approval_mode` is exactly this value. How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount.
-     * @param {number} orderApprovalLimit - Filter to rows whose `order_approval_limit` is exactly this value. Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount.
+     * @param {OrderApprovalMode} orderApprovalMode - Filter to rows whose `order_approval_mode` is exactly this value. How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount.
+     * @param {number} orderApprovalLimit - Filter to rows whose `order_approval_limit` is exactly this value. Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount.
      * @param {RegistrationStatus} registrationStatus - Filter by registration state. `pending` IS the approval inbox — there is no second entity for it.
      * @param {string} registrationDecidedAt - Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When a merchant approved or rejected the application. Null while nobody has decided.
      * @param {string} registrationDecidedBy - Filter to rows whose `registration_decided_by` is exactly this value. Who decided — free text as the deciding client supplied it (an operator id or an email address), not a resolvable user reference.
@@ -591,8 +591,8 @@ export class CustomersContacts {
      * @param {string} params.jobTitle - What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced.
      * @param {string} params.lastName - Family name. Optional for the same reason.
      * @param {string} params.locale - The language this person is written to in — BCP 47, and one of the store's configured locales. Null falls back to the store default.
-     * @param {number} params.orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
-     * @param {OrderApprovalMode} params.orderApprovalMode - How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
+     * @param {number} params.orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
+     * @param {OrderApprovalMode} params.orderApprovalMode - How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
      * @param {string} params.organizationId - The company this person belongs to. NULL is a legitimate state, not a defect: a standalone buyer with no company behind them. Deleting the organization sets this null and keeps the person. Membership is mirrored to the platform team.
      * @param {string} params.phone - Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send.
      * @param {CustomersContactsCreateRegistrationStatus} params.registrationStatus - Where this person's own application stands: 'approved' (the default, and what an open store creates), 'pending' while a merchant has yet to decide, 'rejected' once they declined. Only the approve/reject routes move it; it is ignored on an ordinary update. On CREATE only, and only to file the contact as an application: 'pending' creates the platform user disabled and routes the contact through approve/reject.
@@ -614,8 +614,8 @@ export class CustomersContacts {
      * @param {string} jobTitle - What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced.
      * @param {string} lastName - Family name. Optional for the same reason.
      * @param {string} locale - The language this person is written to in — BCP 47, and one of the store's configured locales. Null falls back to the store default.
-     * @param {number} orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
-     * @param {OrderApprovalMode} orderApprovalMode - How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
+     * @param {number} orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
+     * @param {OrderApprovalMode} orderApprovalMode - How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
      * @param {string} organizationId - The company this person belongs to. NULL is a legitimate state, not a defect: a standalone buyer with no company behind them. Deleting the organization sets this null and keeps the person. Membership is mirrored to the platform team.
      * @param {string} phone - Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send.
      * @param {CustomersContactsCreateRegistrationStatus} registrationStatus - Where this person's own application stands: 'approved' (the default, and what an open store creates), 'pending' while a merchant has yet to decide, 'rejected' once they declined. Only the approve/reject routes move it; it is ignored on an ordinary update. On CREATE only, and only to file the contact as an application: 'pending' creates the platform user disabled and routes the contact through approve/reject.
@@ -832,7 +832,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "subject"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/events'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/events'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -910,7 +910,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/identity'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/identity'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof createdBy !== 'undefined') {
             apiPayload['created_by'] = createdBy;
@@ -974,7 +974,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/invite'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/invite'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof invitedBy !== 'undefined') {
             apiPayload['invited_by'] = invitedBy;
@@ -1032,7 +1032,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/permissions'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/permissions'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1088,7 +1088,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/registration/approve'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/registration/approve'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof decidedBy !== 'undefined') {
             apiPayload['decided_by'] = decidedBy;
@@ -1155,7 +1155,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/registration/reject'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/registration/reject'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof decidedBy !== 'undefined') {
             apiPayload['decided_by'] = decidedBy;
@@ -1218,7 +1218,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/reinvite'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/reinvite'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof url !== 'undefined') {
             apiPayload['url'] = url;
@@ -1278,7 +1278,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/restore-access'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/restore-access'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1349,7 +1349,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/revoke-access'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/customers/contacts/{contact_id}/revoke-access'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1410,7 +1410,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1426,7 +1426,7 @@ export class CustomersContacts {
     }
 
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address.
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. A SALES USER is answered only the contacts of the organizations in their data scope for `revenexx.customers.contacts.read`: any other contact is absent from a list and its total, and a 404 at its address.
      *
      * @param {string} params.id - The contact to read.
      * @throws {RevenexxException}
@@ -1434,7 +1434,7 @@ export class CustomersContacts {
      */
     customersContactsGet(params: { id: string }): Promise<Models.Contact>;
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address.
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. A SALES USER is answered only the contacts of the organizations in their data scope for `revenexx.customers.contacts.read`: any other contact is absent from a list and its total, and a 404 at its address.
      *
      * @param {string} id - The contact to read.
      * @throws {RevenexxException}
@@ -1461,7 +1461,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1487,8 +1487,8 @@ export class CustomersContacts {
      * @param {string} params.jobTitle - What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced.
      * @param {string} params.lastName - Family name. Optional for the same reason.
      * @param {string} params.locale - The language this person is written to in — BCP 47, and one of the store's configured locales. Null falls back to the store default.
-     * @param {number} params.orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
-     * @param {OrderApprovalMode} params.orderApprovalMode - How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
+     * @param {number} params.orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
+     * @param {OrderApprovalMode} params.orderApprovalMode - How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
      * @param {string} params.organizationId - The company this person belongs to. NULL is a legitimate state, not a defect: a standalone buyer with no company behind them. Deleting the organization sets this null and keeps the person. Membership is mirrored to the platform team.
      * @param {string} params.phone - Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send.
      * @param {string} params.role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
@@ -1509,8 +1509,8 @@ export class CustomersContacts {
      * @param {string} jobTitle - What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced.
      * @param {string} lastName - Family name. Optional for the same reason.
      * @param {string} locale - The language this person is written to in — BCP 47, and one of the store's configured locales. Null falls back to the store default.
-     * @param {number} orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
-     * @param {OrderApprovalMode} orderApprovalMode - How far `orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
+     * @param {number} orderApprovalLimit - Amount ceiling for this person, in the market's currency: with the `revenexx.orders.approve` permission it is the most they are meant to sign off. Set exactly when `order_approval_mode` is 'limited', and then above 0; null otherwise. An amount, never a grant — the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Required with `order_approval_mode` 'limited' and refused with any other mode (400 `limited_mode_requires_limit` / `limit_requires_limited_mode`).
+     * @param {OrderApprovalMode} orderApprovalMode - How far `revenexx.orders.approve` is meant to reach for this person: 'none' (the default), 'limited' (up to `order_approval_limit`) or 'unlimited'. Meaningful only with a role that grants `revenexx.orders.approve`; the grant comes from the role. Recorded for the merchant and for procurement's tiered sign-off; the orders app does not read it — whoever holds revenexx.orders.approve approves or rejects a colleague's order of any amount. Default 'none'. Leaving 'limited' without sending `order_approval_limit` clears the amount.
      * @param {string} organizationId - The company this person belongs to. NULL is a legitimate state, not a defect: a standalone buyer with no company behind them. Deleting the organization sets this null and keeps the person. Membership is mirrored to the platform team.
      * @param {string} phone - Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send.
      * @param {string} role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
@@ -1569,7 +1569,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof email !== 'undefined') {
             apiPayload['email'] = email;
@@ -1663,7 +1663,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}/erase'.replace('{id}', id);
+        const apiPath = '/v1/customers/contacts/{id}/erase'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1714,7 +1714,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/customers/contacts/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1804,7 +1804,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "subject"');
         }
 
-        const apiPath = '/v1/customers/organizations/{organization_id}/events'.replace('{organization_id}', organizationId);
+        const apiPath = '/v1/customers/organizations/{organization_id}/events'.replace('{organization_id}', String(organizationId));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;

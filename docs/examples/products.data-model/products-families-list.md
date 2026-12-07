@@ -17,6 +17,7 @@ const result = await productsDataModel.productsFamiliesList({
     labelAttribute: 'name', // optional
     imageAttribute: 'main_image', // optional
     labels: '{}', // optional
+    highlightAttributes: '[]', // optional
     active: true, // optional
     externalId: 'EC001234', // optional
     externalRefs: '{}', // optional

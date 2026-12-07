@@ -562,7 +562,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/items/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/items/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -694,7 +694,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/items/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/items/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof categorySlug !== 'undefined') {
             apiPayload['category_slug'] = categorySlug;
@@ -987,7 +987,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1038,7 +1038,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1122,7 +1122,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1206,7 +1206,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/orderlists/kinds/{id}/make-default'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/kinds/{id}/make-default'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1261,7 +1261,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/orderlists/preferences/{contact_id}'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/orderlists/preferences/{contact_id}'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1320,7 +1320,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "promotionAlerts"');
         }
 
-        const apiPath = '/v1/orderlists/preferences/{contact_id}'.replace('{contact_id}', contactId);
+        const apiPath = '/v1/orderlists/preferences/{contact_id}'.replace('{contact_id}', String(contactId));
         const apiPayload: Payload = {};
         if (typeof promotionAlerts !== 'undefined') {
             apiPayload['promotion_alerts'] = promotionAlerts;
@@ -1453,7 +1453,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/orderlists/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/orderlists/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1504,7 +1504,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1555,7 +1555,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1647,7 +1647,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof externalId !== 'undefined') {
             apiPayload['external_id'] = externalId;
@@ -1746,7 +1746,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{id}/cart'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/{id}/cart'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof cartId !== 'undefined') {
             apiPayload['cart_id'] = cartId;
@@ -1818,7 +1818,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "ownerId"');
         }
 
-        const apiPath = '/v1/orderlists/{id}/transfer-owner'.replace('{id}', id);
+        const apiPath = '/v1/orderlists/{id}/transfer-owner'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof ownerId !== 'undefined') {
             apiPayload['owner_id'] = ownerId;
@@ -1978,7 +1978,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "listId"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', listId);
+        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -2191,7 +2191,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', listId);
+        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof categorySlug !== 'undefined') {
             apiPayload['category_slug'] = categorySlug;
@@ -2311,7 +2311,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "items"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', listId);
+        const apiPath = '/v1/orderlists/{list_id}/items'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof items !== 'undefined') {
             apiPayload['items'] = items;
@@ -2374,7 +2374,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2433,7 +2433,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2572,7 +2572,7 @@ export class Orderlists {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/orderlists/{list_id}/items/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof categorySlug !== 'undefined') {
             apiPayload['category_slug'] = categorySlug;

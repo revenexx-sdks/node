@@ -412,7 +412,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/entries/{id}'.replace('{id}', id);
+        const apiPath = '/v1/prices/entries/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -528,7 +528,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/entries/{id}'.replace('{id}', id);
+        const apiPath = '/v1/prices/entries/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof description !== 'undefined') {
             apiPayload['description'] = description;
@@ -1151,7 +1151,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1202,7 +1202,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1338,7 +1338,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof channelId !== 'undefined') {
             apiPayload['channel_id'] = channelId;
@@ -1459,7 +1459,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/prices/lists/{id}/copy'.replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{id}/copy'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -1525,7 +1525,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/prices/lists/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1669,7 +1669,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "listId"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -1852,7 +1852,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "listId"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof description !== 'undefined') {
             apiPayload['description'] = description;
@@ -1962,7 +1962,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "entries"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof entries !== 'undefined') {
             apiPayload['entries'] = entries;
@@ -2042,7 +2042,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "listId"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/adjust'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/adjust'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof amount !== 'undefined') {
             apiPayload['amount'] = amount;
@@ -2125,7 +2125,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "entries"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/bulk'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/bulk'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof entries !== 'undefined') {
             apiPayload['entries'] = entries;
@@ -2219,7 +2219,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "basePrice"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/ladder'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/ladder'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof basePrice !== 'undefined') {
             apiPayload['base_price'] = basePrice;
@@ -2311,7 +2311,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2370,7 +2370,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2493,7 +2493,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', listId).replace('{id}', id);
+        const apiPath = '/v1/prices/lists/{list_id}/entries/{id}'.replace('{list_id}', String(listId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof description !== 'undefined') {
             apiPayload['description'] = description;
@@ -2599,7 +2599,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/prices/lists/{list_id}/make-default'.replace('{list_id}', listId);
+        const apiPath = '/v1/prices/lists/{list_id}/make-default'.replace('{list_id}', String(listId));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -2639,7 +2639,7 @@ export class Prices {
      * 
      * An item that cannot be priced never fails the call: it comes back on_request with its reason, so one bad line in a cart does not cost the other lines their prices.
      * 
-     * One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. A SALES REP (a caller the rep portal asserts) prices for one of the organizations they cover in sales-reps, named in `organization_id`, or with none for the prices anyone may see. An organization the rep does not cover is answered 404 `organization_not_found` and never priced; a rep names no `contact_id` and no `segment_codes` (400).
+     * One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. A SALES USER (subject `sales_user`) needs `revenexx.prices.read` (403 `permission_missing` without it) and prices for one of the organizations in the scope the gateway states for that key, named in `organization_id`, or with none for the prices anyone may see. An organization outside the scope is answered 404 `organization_not_found` and never priced; a sales user names no `contact_id` and no `segment_codes` (400). A buyer is not asked for the key.
      *
      * @param {Models.PriceResolveItem[]} params.items - Items to price, at most 200 per call — a whole cart or a whole product listing in one round trip. The answer holds one entry per item, in this order.
      * @param {string} params.at - The instant every validity window — list and entry — is evaluated at (ISO 8601). Default now. This is how a promo price is previewed before it starts, and it is echoed as `basis.evaluated_at`.
@@ -2674,7 +2674,7 @@ export class Prices {
      * 
      * An item that cannot be priced never fails the call: it comes back on_request with its reason, so one bad line in a cart does not cost the other lines their prices.
      * 
-     * One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. A SALES REP (a caller the rep portal asserts) prices for one of the organizations they cover in sales-reps, named in `organization_id`, or with none for the prices anyone may see. An organization the rep does not cover is answered 404 `organization_not_found` and never priced; a rep names no `contact_id` and no `segment_codes` (400).
+     * One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. A SALES USER (subject `sales_user`) needs `revenexx.prices.read` (403 `permission_missing` without it) and prices for one of the organizations in the scope the gateway states for that key, named in `organization_id`, or with none for the prices anyone may see. An organization outside the scope is answered 404 `organization_not_found` and never priced; a sales user names no `contact_id` and no `segment_codes` (400). A buyer is not asked for the key.
      *
      * @param {Models.PriceResolveItem[]} items - Items to price, at most 200 per call — a whole cart or a whole product listing in one round trip. The answer holds one entry per item, in this order.
      * @param {string} at - The instant every validity window — list and entry — is evaluated at (ISO 8601). Default now. This is how a promo price is previewed before it starts, and it is echoed as `basis.evaluated_at`.
@@ -2822,7 +2822,7 @@ export class Prices {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/prices/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/prices/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

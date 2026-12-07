@@ -79,7 +79,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "country"');
         }
 
-        const apiPath = '/v1/customers/address-format/{country}'.replace('{country}', country);
+        const apiPath = '/v1/customers/address-format/{country}'.replace('{country}', String(country));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -95,7 +95,7 @@ export class CustomersOrganizations {
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). Every address this tenant holds, filterable by owner (`organization_id`, `contact_id`), by `type` and by any other column. It is how the addresses tab of a company or a person is filled; the page is `limit`/`offset`/`order`. A SALES REP is answered only the addresses of the organizations they cover (`organization_id`): an address held by a contact alone, or by an uncovered organization, is absent from a list and a 404 at its address.
+     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). Every address this tenant holds, filterable by owner (`organization_id`, `contact_id`), by `type` and by any other column. It is how the addresses tab of a company or a person is filled; the page is `limit`/`offset`/`order`. A SALES USER is answered only the addresses of the organizations in their data scope for `revenexx.customers.organizations.read` (`organization_id`): an address held by a contact alone, or by an organization out of scope, is absent from a list and a 404 at its address.
      *
      * @param {string} params.id - Filter to rows whose `id` is exactly this value. Primary key of the address.
      * @param {string} params.organizationId - Filter to one owning company.
@@ -139,7 +139,7 @@ export class CustomersOrganizations {
      */
     customersAddressesList(params?: { id?: string, organizationId?: string, contactId?: string, type?: string, company?: string, name?: string, name2?: string, street?: string, street2?: string, zip?: string, city?: string, region?: string, country?: string, phone?: string, email?: string, addressLine3?: string, dependentLocality?: string, administrativeAreaCode?: string, sortingCode?: string, streetName?: string, houseNumber?: string, houseNumberAddition?: string, deliveryPointType?: DeliveryPointType, deliveryPointId?: string, languageCode?: string, script?: string, validationStatus?: ValidationStatus, validatedAt?: string, validationSource?: string, isDefault?: boolean, externalId?: string, sourceSyncedAt?: string, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string }): Promise<{}>;
     /**
-     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). Every address this tenant holds, filterable by owner (`organization_id`, `contact_id`), by `type` and by any other column. It is how the addresses tab of a company or a person is filled; the page is `limit`/`offset`/`order`. A SALES REP is answered only the addresses of the organizations they cover (`organization_id`): an address held by a contact alone, or by an uncovered organization, is absent from a list and a 404 at its address.
+     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). Every address this tenant holds, filterable by owner (`organization_id`, `contact_id`), by `type` and by any other column. It is how the addresses tab of a company or a person is filled; the page is `limit`/`offset`/`order`. A SALES USER is answered only the addresses of the organizations in their data scope for `revenexx.customers.organizations.read` (`organization_id`): an address held by a contact alone, or by an organization out of scope, is absent from a list and a 404 at its address.
      *
      * @param {string} id - Filter to rows whose `id` is exactly this value. Primary key of the address.
      * @param {string} organizationId - Filter to one owning company.
@@ -767,7 +767,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -783,7 +783,7 @@ export class CustomersOrganizations {
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). One address by id, whichever of the two owners it hangs off. A SALES REP is answered only the addresses of the organizations they cover (`organization_id`): an address held by a contact alone, or by an uncovered organization, is absent from a list and a 404 at its address.
+     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). One address by id, whichever of the two owners it hangs off. A SALES USER is answered only the addresses of the organizations in their data scope for `revenexx.customers.organizations.read` (`organization_id`): an address held by a contact alone, or by an organization out of scope, is absent from a list and a 404 at its address.
      *
      * @param {string} params.id - The address to read.
      * @throws {RevenexxException}
@@ -791,7 +791,7 @@ export class CustomersOrganizations {
      */
     customersAddressesGet(params: { id: string }): Promise<Models.Address>;
     /**
-     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). One address by id, whichever of the two owners it hangs off. A SALES REP is answered only the addresses of the organizations they cover (`organization_id`): an address held by a contact alone, or by an uncovered organization, is absent from a list and a 404 at its address.
+     * A postal address used for billing or for shipping, owned by an organization (the company address everyone in it may use), a contact (a private one only that person uses), or both: a person's address inside their company. Both owner columns are nullable and at least one is set. Sending neither is refused (`address_owner_required`), and so is sending both when the contact belongs to another organization (`contact_not_in_organization`). One address by id, whichever of the two owners it hangs off. A SALES USER is answered only the addresses of the organizations in their data scope for `revenexx.customers.organizations.read` (`organization_id`): an address held by a contact alone, or by an organization out of scope, is absent from a list and a 404 at its address.
      *
      * @param {string} id - The address to read.
      * @throws {RevenexxException}
@@ -818,7 +818,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1030,7 +1030,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/addresses/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof addressLine1 !== 'undefined') {
             apiPayload['address_line1'] = addressLine1;
@@ -1467,7 +1467,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1518,7 +1518,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1602,7 +1602,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_points/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof addressId !== 'undefined') {
             apiPayload['address_id'] = addressId;
@@ -1997,7 +1997,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organization_metrics/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/organization_metrics/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2013,7 +2013,7 @@ export class CustomersOrganizations {
     }
 
     /**
-     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. The company list a sales or service desk works from, and the read a segment rule is written against. Every column of the table is a filter and the page is `limit`/`offset`/`order` — including the two that are constantly confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is the sales PIPELINE, so filtering the wrong one answers with the wrong companies rather than with an error. A SALES REP (a caller the rep portal asserts) is answered only the organizations they cover in sales-reps: an uncovered one is absent from a list and its total, and a 404 at its address.
+     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. The company list a sales or service desk works from, and the read a segment rule is written against. Every column of the table is a filter and the page is `limit`/`offset`/`order` — including the two that are constantly confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is the sales PIPELINE, so filtering the wrong one answers with the wrong companies rather than with an error. A SALES USER is answered only the organizations in their data scope for `revenexx.customers.organizations.read` (own customers, the team's, or all, as their roles say): any other one is absent from a list and its total, and a 404 at its address. Without `revenexx.customers.credit.read` the payment terms, credit limit and mode, balances, credit figures and blocks are left out of each organization.
      *
      * @param {string} params.id - Filter to exactly one company. `GET /customers/organizations/{id}` is the direct form; this exists because the list honours it too.
      * @param {string} params.name - Filter by the EXACT company name — this is an equality, not a search. There is no substring or fuzzy match on this API.
@@ -2067,7 +2067,7 @@ export class CustomersOrganizations {
      */
     customersOrganizationsList(params?: { id?: string, name?: string, vatId?: string, branche?: string, customerNumber?: string, claimedCustomerNumber?: string, status?: CustomersOrganizationsListStatus, blockReason?: string, blockNote?: string, blockedAt?: string, blockedBy?: string, lifecycleStage?: string, paymentTerms?: string, creditLimitMode?: CreditLimitMode, creditLimit?: number, balance?: number, balanceDue?: number, creditAvailable?: number, creditUtilisation?: number, priceList?: string, shippingAdvice?: ShippingAdvice, locationCode?: string, deliveryBlock?: boolean, deliveryBlockReason?: string, deliveryBlockedAt?: string, deliveryBlockedBy?: string, primaryContactId?: string, parentOrganizationId?: string, city?: string, accountManagerName?: string, revenue365d?: number, lastOrderAt?: string, externalTeamId?: string, externalId?: string, sourceSyncedAt?: string, deletedAt?: string, deletedBy?: string, deletedById?: string, trashBatch?: string, purgeAt?: string, purgeBlockedReason?: string, createdAt?: string, updatedAt?: string, trashed?: Trashed, limit?: number, offset?: number, order?: string }): Promise<{}>;
     /**
-     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. The company list a sales or service desk works from, and the read a segment rule is written against. Every column of the table is a filter and the page is `limit`/`offset`/`order` — including the two that are constantly confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is the sales PIPELINE, so filtering the wrong one answers with the wrong companies rather than with an error. A SALES REP (a caller the rep portal asserts) is answered only the organizations they cover in sales-reps: an uncovered one is absent from a list and its total, and a 404 at its address.
+     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. The company list a sales or service desk works from, and the read a segment rule is written against. Every column of the table is a filter and the page is `limit`/`offset`/`order` — including the two that are constantly confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is the sales PIPELINE, so filtering the wrong one answers with the wrong companies rather than with an error. A SALES USER is answered only the organizations in their data scope for `revenexx.customers.organizations.read` (own customers, the team's, or all, as their roles say): any other one is absent from a list and its total, and a 404 at its address. Without `revenexx.customers.credit.read` the payment terms, credit limit and mode, balances, credit figures and blocks are left out of each organization.
      *
      * @param {string} id - Filter to exactly one company. `GET /customers/organizations/{id}` is the direct form; this exists because the list honours it too.
      * @param {string} name - Filter by the EXACT company name — this is an equality, not a search. There is no substring or fuzzy match on this API.
@@ -2809,7 +2809,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2825,7 +2825,7 @@ export class CustomersOrganizations {
     }
 
     /**
-     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. One company by id, with its commercial terms as stored. What it has BOUGHT is not in here — that is the `organization_metrics` row for the same id, refreshed on its own schedule. A SALES REP (a caller the rep portal asserts) is answered only the organizations they cover in sales-reps: an uncovered one is absent from a list and its total, and a 404 at its address.
+     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. One company by id, with its commercial terms as stored. What it has BOUGHT is not in here — that is the `organization_metrics` row for the same id, refreshed on its own schedule. A SALES USER is answered only the organizations in their data scope for `revenexx.customers.organizations.read` (own customers, the team's, or all, as their roles say): any other one is absent from a list and its total, and a 404 at its address. Without `revenexx.customers.credit.read` the payment terms, credit limit and mode, balances, credit figures and blocks are left out of each organization.
      *
      * @param {string} params.id - The organization to read.
      * @throws {RevenexxException}
@@ -2833,7 +2833,7 @@ export class CustomersOrganizations {
      */
     customersOrganizationsGet(params: { id: string }): Promise<Models.Organization>;
     /**
-     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. One company by id, with its commercial terms as stored. What it has BOUGHT is not in here — that is the `organization_metrics` row for the same id, refreshed on its own schedule. A SALES REP (a caller the rep portal asserts) is answered only the organizations they cover in sales-reps: an uncovered one is absent from a list and its total, and a 404 at its address.
+     * An organization is a buying COMPANY — the unit a contract, a credit limit, a price list and a payment term belong to, and the unit an order is placed on behalf of. It is not a household and not a person: the people are `contacts`, and a company with no contacts yet is a perfectly normal row. Every organization is mirrored into platform auth as a team, so a name written here is the name storefront authentication shows. One company by id, with its commercial terms as stored. What it has BOUGHT is not in here — that is the `organization_metrics` row for the same id, refreshed on its own schedule. A SALES USER is answered only the organizations in their data scope for `revenexx.customers.organizations.read` (own customers, the team's, or all, as their roles say): any other one is absent from a list and its total, and a 404 at its address. Without `revenexx.customers.credit.read` the payment terms, credit limit and mode, balances, credit figures and blocks are left out of each organization.
      *
      * @param {string} id - The organization to read.
      * @throws {RevenexxException}
@@ -2860,7 +2860,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2984,7 +2984,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof allowedPaymentMethods !== 'undefined') {
             apiPayload['allowed_payment_methods'] = allowedPaymentMethods;
@@ -3110,7 +3110,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/block'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/block'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -3174,7 +3174,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/care'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/care'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3245,7 +3245,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/change-credit'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/change-credit'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof creditLimit !== 'undefined') {
             apiPayload['credit_limit'] = creditLimit;
@@ -3309,7 +3309,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3368,7 +3368,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "repCode"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/set-account-manager'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/set-account-manager'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof repCode !== 'undefined') {
             apiPayload['rep_code'] = repCode;
@@ -3431,7 +3431,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/set-primary-contact'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/set-primary-contact'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof contactId !== 'undefined') {
             apiPayload['contact_id'] = contactId;
@@ -3494,7 +3494,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "note"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/unblock-delivery'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/unblock-delivery'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;
@@ -3557,7 +3557,7 @@ export class CustomersOrganizations {
             throw new RevenexxException('Missing required parameter: "note"');
         }
 
-        const apiPath = '/v1/customers/organizations/{id}/unblock-order'.replace('{id}', id);
+        const apiPath = '/v1/customers/organizations/{id}/unblock-order'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;

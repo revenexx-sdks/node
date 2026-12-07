@@ -678,7 +678,7 @@ Which attributes an asset of this family has comes from `attributes` rows with `
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/assets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/products/assets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -741,7 +741,7 @@ Which attributes an asset of this family has comes from `attributes` rows with `
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/assets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/products/assets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -951,7 +951,7 @@ Which attributes an asset of this family has comes from `attributes` rows with `
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/assets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/products/assets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof assetFamilyId !== 'undefined') {
             apiPayload['asset_family_id'] = assetFamilyId;
@@ -1088,7 +1088,7 @@ Which attributes an asset of this family has comes from `attributes` rows with `
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/assets/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/products/assets/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1139,7 +1139,7 @@ Which attributes an asset of this family has comes from `attributes` rows with `
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/assets/{id}/usage'.replace('{id}', id);
+        const apiPath = '/v1/products/assets/{id}/usage'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

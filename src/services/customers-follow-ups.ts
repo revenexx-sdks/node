@@ -58,7 +58,7 @@ export class CustomersFollowUps {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof assignee !== 'undefined') {
             apiPayload['assignee'] = assignee;
@@ -119,7 +119,7 @@ export class CustomersFollowUps {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_events/{id}/done'.replace('{id}', id);
+        const apiPath = '/v1/customers/contact_events/{id}/done'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

@@ -361,7 +361,7 @@ export class DocumentsKinds {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -412,7 +412,7 @@ export class DocumentsKinds {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -500,7 +500,7 @@ export class DocumentsKinds {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', id);
+        const apiPath = '/v1/documents/kinds/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -579,7 +579,7 @@ export class DocumentsKinds {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/documents/kinds/{id}/make-default'.replace('{id}', id);
+        const apiPath = '/v1/documents/kinds/{id}/make-default'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -653,7 +653,7 @@ export class DocumentsKinds {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/documents/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/documents/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

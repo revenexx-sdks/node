@@ -123,7 +123,7 @@ const result = await salesRepsSignIn.salesRepsAuthMe({
 
 ## sales-reps-auth-mfa-challenge-request
 
-Mail the second-factor code again
+Mail the second-factor code again, or ask for the authenticator's
 
 ```javascript
 const sdk = require('@revenexx/node');
@@ -136,7 +136,8 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaChallengeRequest({
-    sessionSecret: ''
+    sessionSecret: '',
+    factor: sdk.RepMfaFactor.Email // optional
 });
 ```
 

@@ -129,7 +129,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/library/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/library/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -180,7 +180,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/library/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/library/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -252,7 +252,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/library/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/library/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -465,7 +465,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -516,7 +516,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -620,7 +620,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/menus/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -1095,7 +1095,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1146,7 +1146,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1282,7 +1282,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -1410,7 +1410,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}/duplicate'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}/duplicate'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -1476,7 +1476,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}/purge'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}/purge'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -1531,7 +1531,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1611,7 +1611,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/pages/{id}/revisions'.replace('{id}', id);
+        const apiPath = '/v1/pages/pages/{id}/revisions'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof limit !== 'undefined') {
             apiPayload['limit'] = limit;
@@ -1872,7 +1872,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/popups/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/popups/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -2053,7 +2053,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', key);
+        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2104,7 +2104,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', key);
+        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2167,7 +2167,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "value"');
         }
 
-        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', key);
+        const apiPath = '/v1/pages/settings/site/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -2313,7 +2313,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "resourceId"');
         }
 
-        const apiPath = '/v1/pages/template-assignments/{resource_type}/{resource_id}'.replace('{resource_type}', resourceType).replace('{resource_id}', resourceId);
+        const apiPath = '/v1/pages/template-assignments/{resource_type}/{resource_id}'.replace('{resource_type}', String(resourceType)).replace('{resource_id}', String(resourceId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2383,7 +2383,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "pageSlug"');
         }
 
-        const apiPath = '/v1/pages/template-assignments/{resource_type}/{resource_id}'.replace('{resource_type}', resourceType).replace('{resource_id}', resourceId);
+        const apiPath = '/v1/pages/template-assignments/{resource_type}/{resource_id}'.replace('{resource_type}', String(resourceType)).replace('{resource_id}', String(resourceId));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -2577,7 +2577,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2628,7 +2628,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2712,7 +2712,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -2821,7 +2821,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/pages/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['_actor'] = actor;
@@ -2920,7 +2920,7 @@ export class Pages {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/pages/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/pages/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

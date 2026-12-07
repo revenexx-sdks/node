@@ -309,7 +309,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -358,7 +358,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -436,7 +436,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -518,7 +518,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}/members'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}/members'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof cursor !== 'undefined') {
             apiPayload['cursor'] = cursor;
@@ -583,7 +583,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}/request'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}/request'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -665,7 +665,7 @@ export class AdsSyncs {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/audience-syncs/{id}/result'.replace('{id}', id);
+        const apiPath = '/v1/ads/audience-syncs/{id}/result'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof error !== 'undefined') {
             apiPayload['error'] = error;

@@ -13,6 +13,7 @@ const result = await io.createImport({
     entity: '',
     objectKey: '',
     vendor: '',
+    dryRun: true, // optional
     format: sdk.Format.Csv, // optional
     keys: [], // optional
     maxRejects: 1, // optional

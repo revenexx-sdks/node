@@ -258,7 +258,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -307,7 +307,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -409,7 +409,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/approval-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -562,7 +562,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/budget-releases/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/budget-releases/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -611,7 +611,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/budget-releases/{id}/retry'.replace('{id}', id);
+        const apiPath = '/v1/procurement/budget-releases/{id}/retry'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -668,7 +668,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "note"');
         }
 
-        const apiPath = '/v1/procurement/budget-releases/{id}/settle'.replace('{id}', id);
+        const apiPath = '/v1/procurement/budget-releases/{id}/settle'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;
@@ -785,7 +785,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/direct-orders/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/direct-orders/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -834,7 +834,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/direct-orders/{id}/commit'.replace('{id}', id);
+        const apiPath = '/v1/procurement/direct-orders/{id}/commit'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -891,7 +891,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "note"');
         }
 
-        const apiPath = '/v1/procurement/direct-orders/{id}/settle'.replace('{id}', id);
+        const apiPath = '/v1/procurement/direct-orders/{id}/settle'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;
@@ -1084,7 +1084,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/pending-approvals/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/pending-approvals/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1138,7 +1138,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/pending-approvals/{id}/approve'.replace('{id}', id);
+        const apiPath = '/v1/procurement/pending-approvals/{id}/approve'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -1196,7 +1196,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/pending-approvals/{id}/decline'.replace('{id}', id);
+        const apiPath = '/v1/procurement/pending-approvals/{id}/decline'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -1313,7 +1313,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-request-events/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-request-events/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1640,7 +1640,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1689,7 +1689,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1827,7 +1827,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-request-items/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof configuration !== 'undefined') {
             apiPayload['configuration'] = configuration;
@@ -2086,7 +2086,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2135,7 +2135,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2301,7 +2301,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof billingAddress !== 'undefined') {
             apiPayload['billing_address'] = billingAddress;
@@ -2443,7 +2443,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}/approve'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}/approve'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -2501,7 +2501,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}/cancel'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}/cancel'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -2554,7 +2554,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/procurement/purchase-requests/{id}/order'.replace('{id}', id);
+        const apiPath = '/v1/procurement/purchase-requests/{id}/order'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2905,7 +2905,7 @@ export class Procurement {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/procurement/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/procurement/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

@@ -10,6 +10,7 @@ const io = new sdk.Io(client);
 
 const result = await io.runProfile({
     id: '',
+    dryRun: true, // optional
     markets: [], // optional
     objectKey: '' // optional
 });

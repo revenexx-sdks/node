@@ -112,7 +112,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/budget-changes/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/budget-changes/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -402,7 +402,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/budgets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/budgets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -492,7 +492,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/budgets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/budgets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -596,7 +596,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "actor"');
         }
 
-        const apiPath = '/v1/cost-centers/budgets/{id}/adjust'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/budgets/{id}/adjust'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -670,7 +670,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/budgets/{id}/discard'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/budgets/{id}/discard'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1036,7 +1036,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1085,7 +1085,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1151,7 +1151,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/contact-limits/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof contactId !== 'undefined') {
             apiPayload['contact_id'] = contactId;
@@ -1428,7 +1428,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1477,7 +1477,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1575,7 +1575,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/cost-centers/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof accountableContactId !== 'undefined') {
             apiPayload['accountable_contact_id'] = accountableContactId;
@@ -1661,7 +1661,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/cost-centers/{id}/archive'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/cost-centers/{id}/archive'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1738,7 +1738,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "amount"');
         }
 
-        const apiPath = '/v1/cost-centers/cost-centers/{id}/consume'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/cost-centers/{id}/consume'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -2306,7 +2306,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2355,7 +2355,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2421,7 +2421,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/cost-centers/restrictions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2590,7 +2590,7 @@ export class CostCenters {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/cost-centers/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/cost-centers/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

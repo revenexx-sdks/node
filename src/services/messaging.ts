@@ -317,7 +317,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -370,7 +370,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -466,7 +466,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof channel !== 'undefined') {
             apiPayload['channel'] = channel;
@@ -584,7 +584,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof channel !== 'undefined') {
             apiPayload['channel'] = channel;
@@ -811,7 +811,7 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', channel);
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
         const apiPayload: Payload = {};
         if (typeof market !== 'undefined') {
             apiPayload['market'] = market;
@@ -930,7 +930,7 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', channel);
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
         const apiPayload: Payload = {};
         if (typeof market !== 'undefined') {
             apiPayload['market'] = market;
@@ -1053,7 +1053,7 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', channel);
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
         const apiPayload: Payload = {};
         if (typeof market !== 'undefined') {
             apiPayload['market'] = market;
@@ -1154,7 +1154,7 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}/verify'.replace('{channel}', channel);
+        const apiPath = '/v1/messaging/channel-credentials/{channel}/verify'.replace('{channel}', String(channel));
         const apiPayload: Payload = {};
         if (typeof market !== 'undefined') {
             apiPayload['market'] = market;
@@ -1636,7 +1636,7 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1691,7 +1691,7 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1774,7 +1774,7 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1961,7 +1961,7 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/messages/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/messages/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3000,7 +3000,7 @@ claiming a month nobody has lived through.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3055,7 +3055,7 @@ claiming a month nobody has lived through.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3448,7 +3448,7 @@ unset one means is decided on read (Template::whatsappCategory).
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3509,7 +3509,7 @@ unset one means is decided on read (Template::whatsappCategory).
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3671,7 +3671,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof bodyHtml !== 'undefined') {
             apiPayload['body_html'] = bodyHtml;
@@ -3882,7 +3882,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', id);
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof bodyHtml !== 'undefined') {
             apiPayload['body_html'] = bodyHtml;
@@ -3991,7 +3991,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "templateId"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/publish'.replace('{templateId}', templateId);
+        const apiPath = '/v1/messaging/templates/{templateId}/publish'.replace('{templateId}', String(templateId));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;
@@ -4066,7 +4066,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "templateId"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions'.replace('{templateId}', templateId);
+        const apiPath = '/v1/messaging/templates/{templateId}/versions'.replace('{templateId}', String(templateId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4137,7 +4137,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}'.replace('{templateId}', templateId).replace('{version}', version);
+        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}'.replace('{templateId}', String(templateId)).replace('{version}', String(version));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -4204,7 +4204,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}/restore'.replace('{templateId}', templateId).replace('{version}', version);
+        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}/restore'.replace('{templateId}', String(templateId)).replace('{version}', String(version));
         const apiPayload: Payload = {};
         if (typeof publish !== 'undefined') {
             apiPayload['publish'] = publish;

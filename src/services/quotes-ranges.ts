@@ -347,7 +347,7 @@ export class QuotesRanges {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', id);
+        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -398,7 +398,7 @@ export class QuotesRanges {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', id);
+        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -506,7 +506,7 @@ export class QuotesRanges {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', id);
+        const apiPath = '/v1/quotes/number-ranges/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;

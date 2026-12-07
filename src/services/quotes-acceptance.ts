@@ -50,7 +50,7 @@ export class QuotesAcceptance {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/quotes/quotes/{id}/accept'.replace('{id}', id);
+        const apiPath = '/v1/quotes/quotes/{id}/accept'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof items !== 'undefined') {
             apiPayload['items'] = items;
@@ -110,7 +110,7 @@ export class QuotesAcceptance {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/quotes/quotes/{id}/decline'.replace('{id}', id);
+        const apiPath = '/v1/quotes/quotes/{id}/decline'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -177,7 +177,7 @@ export class QuotesAcceptance {
             throw new RevenexxException('Missing required parameter: "orderId"');
         }
 
-        const apiPath = '/v1/quotes/quotes/{id}/ordered'.replace('{id}', id);
+        const apiPath = '/v1/quotes/quotes/{id}/ordered'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof itemIds !== 'undefined') {
             apiPayload['item_ids'] = itemIds;
@@ -200,7 +200,7 @@ export class QuotesAcceptance {
     }
 
     /**
-     * The merchant will not make an offer — not deliverable, not a customer they serve, a quantity they cannot do. The reason is required: a refusal the buyer cannot read is not a refusal.
+     * The merchant will not make an offer — not deliverable, not a customer they serve, a quantity they cannot do. The reason is required: a refusal the buyer cannot read is not a refusal. A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`.
      *
      * @param {string} params.id - The quote.
      * @param {string} params.reason - Why the merchant will not quote.
@@ -209,7 +209,7 @@ export class QuotesAcceptance {
      */
     quotesAcceptanceReject(params: { id: string, reason: string }): Promise<Models.Quote>;
     /**
-     * The merchant will not make an offer — not deliverable, not a customer they serve, a quantity they cannot do. The reason is required: a refusal the buyer cannot read is not a refusal.
+     * The merchant will not make an offer — not deliverable, not a customer they serve, a quantity they cannot do. The reason is required: a refusal the buyer cannot read is not a refusal. A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`.
      *
      * @param {string} id - The quote.
      * @param {string} reason - Why the merchant will not quote.
@@ -243,7 +243,7 @@ export class QuotesAcceptance {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/quotes/quotes/{id}/reject'.replace('{id}', id);
+        const apiPath = '/v1/quotes/quotes/{id}/reject'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;

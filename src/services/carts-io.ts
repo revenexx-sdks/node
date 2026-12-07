@@ -610,7 +610,7 @@ export class CartsIo {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -661,7 +661,7 @@ export class CartsIo {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -749,7 +749,7 @@ export class CartsIo {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/carts/io/profiles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -840,7 +840,7 @@ export class CartsIo {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/carts/io/profiles/{id}/copy'.replace('{id}', id);
+        const apiPath = '/v1/carts/io/profiles/{id}/copy'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof name !== 'undefined') {
             apiPayload['name'] = name;
@@ -911,7 +911,7 @@ export class CartsIo {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/{id}/export'.replace('{id}', id);
+        const apiPath = '/v1/carts/{id}/export'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;

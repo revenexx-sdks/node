@@ -47,7 +47,7 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/accounts/{id}/figures'.replace('{id}', id);
+        const apiPath = '/v1/ads/accounts/{id}/figures'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -172,7 +172,7 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "campaignId"');
         }
 
-        const apiPath = '/v1/ads/campaigns/{campaign_id}/roas'.replace('{campaign_id}', campaignId);
+        const apiPath = '/v1/ads/campaigns/{campaign_id}/roas'.replace('{campaign_id}', String(campaignId));
         const apiPayload: Payload = {};
         if (typeof model !== 'undefined') {
             apiPayload['model'] = model;
@@ -235,7 +235,7 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "campaignId"');
         }
 
-        const apiPath = '/v1/ads/campaigns/{campaign_id}/spend'.replace('{campaign_id}', campaignId);
+        const apiPath = '/v1/ads/campaigns/{campaign_id}/spend'.replace('{campaign_id}', String(campaignId));
         const apiPayload: Payload = {};
         if (typeof from !== 'undefined') {
             apiPayload['from'] = from;
@@ -495,7 +495,7 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/spend/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/spend/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

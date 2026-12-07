@@ -283,7 +283,7 @@ export class AdsRules {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -332,7 +332,7 @@ export class AdsRules {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -418,7 +418,7 @@ export class AdsRules {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', id);
+        const apiPath = '/v1/ads/conversion-rules/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;

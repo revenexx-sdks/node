@@ -438,7 +438,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/markets/vocabularies/{name}'.replace('{name}', name);
+        const apiPath = '/v1/markets/vocabularies/{name}'.replace('{name}', String(name));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -489,7 +489,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -540,7 +540,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -628,7 +628,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -715,7 +715,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/activate'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/activate'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -790,7 +790,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "source"');
         }
 
-        const apiPath = '/v1/markets/{id}/backfill'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/backfill'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof currencies !== 'undefined') {
             apiPayload['currencies'] = currencies;
@@ -890,7 +890,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{id}/clone'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/clone'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -974,7 +974,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/confirm-ship-from'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/confirm-ship-from'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1029,7 +1029,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}/context'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/context'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1088,7 +1088,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/make-default'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/make-default'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1143,7 +1143,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}/readiness'.replace('{id}', id);
+        const apiPath = '/v1/markets/{id}/readiness'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1235,7 +1235,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -1336,7 +1336,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1408,7 +1408,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1467,7 +1467,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1542,7 +1542,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1655,7 +1655,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -1770,7 +1770,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -1848,7 +1848,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1907,7 +1907,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1990,7 +1990,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -2113,7 +2113,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -2238,7 +2238,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', marketId);
+        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', String(marketId));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2319,7 +2319,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2378,7 +2378,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2465,7 +2465,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', marketId).replace('{id}', id);
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;

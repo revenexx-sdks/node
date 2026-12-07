@@ -292,7 +292,7 @@ export class CustomersRoles {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/customers/roles/{key}'.replace('{key}', key);
+        const apiPath = '/v1/customers/roles/{key}'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -384,7 +384,7 @@ export class CustomersRoles {
             throw new RevenexxException('Missing required parameter: "title"');
         }
 
-        const apiPath = '/v1/customers/roles/{key}/copy'.replace('{key}', key);
+        const apiPath = '/v1/customers/roles/{key}/copy'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         if (typeof description !== 'undefined') {
             apiPayload['description'] = description;
@@ -453,7 +453,7 @@ export class CustomersRoles {
             throw new RevenexxException('Missing required parameter: "permissions"');
         }
 
-        const apiPath = '/v1/customers/roles/{key}/permissions'.replace('{key}', key);
+        const apiPath = '/v1/customers/roles/{key}/permissions'.replace('{key}', String(key));
         const apiPayload: Payload = {};
         if (typeof permissions !== 'undefined') {
             apiPayload['permissions'] = permissions;

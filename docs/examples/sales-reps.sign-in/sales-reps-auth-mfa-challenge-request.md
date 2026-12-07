@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaChallengeRequest({
-    sessionSecret: ''
+    sessionSecret: '',
+    factor: sdk.RepMfaFactor.Email // optional
 });
 ```

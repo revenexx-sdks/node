@@ -260,7 +260,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -309,7 +309,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -383,7 +383,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/bundles/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof allocation !== 'undefined') {
             apiPayload['allocation'] = allocation;
@@ -755,7 +755,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -804,7 +804,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -906,7 +906,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/conditions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof addend !== 'undefined') {
             apiPayload['addend'] = addend;
@@ -1192,7 +1192,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1241,7 +1241,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1319,7 +1319,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/custom-effect-types/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1727,7 +1727,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1776,7 +1776,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1906,7 +1906,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/effects/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof amount !== 'undefined') {
             apiPayload['amount'] = amount;
@@ -2237,7 +2237,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2286,7 +2286,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -2368,7 +2368,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/groups/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -3046,7 +3046,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3095,7 +3095,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3321,7 +3321,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof audienceChannels !== 'undefined') {
             apiPayload['audience_channels'] = audienceChannels;
@@ -3505,7 +3505,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/conditions'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/conditions'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3556,7 +3556,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/conditions/check'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/conditions/check'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3619,7 +3619,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/copy'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/copy'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -3690,7 +3690,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/end'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/end'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof at !== 'undefined') {
             apiPayload['at'] = at;
@@ -3751,7 +3751,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/overlaps'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/overlaps'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3802,7 +3802,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/overview'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/overview'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3853,7 +3853,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/restore'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/restore'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3904,7 +3904,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/state'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/state'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3955,7 +3955,7 @@ export class PromotionsPromotions {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/promotions/promotions/{id}/timeline'.replace('{id}', id);
+        const apiPath = '/v1/promotions/promotions/{id}/timeline'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

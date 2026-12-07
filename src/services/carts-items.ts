@@ -115,7 +115,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "cartId"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', cartId);
+        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', String(cartId));
         const apiPayload: Payload = {};
         if (typeof id !== 'undefined') {
             apiPayload['id'] = id;
@@ -274,7 +274,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "cartId"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', cartId);
+        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', String(cartId));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;
@@ -380,7 +380,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "items"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', cartId);
+        const apiPath = '/v1/carts/{cart_id}/items'.replace('{cart_id}', String(cartId));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;
@@ -463,7 +463,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "cartId"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items/priced'.replace('{cart_id}', cartId);
+        const apiPath = '/v1/carts/{cart_id}/items/priced'.replace('{cart_id}', String(cartId));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;
@@ -545,7 +545,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', cartId).replace('{id}', id);
+        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', String(cartId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;
@@ -611,7 +611,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', cartId).replace('{id}', id);
+        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', String(cartId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;
@@ -729,7 +729,7 @@ export class CartsItems {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', cartId).replace('{id}', id);
+        const apiPath = '/v1/carts/{cart_id}/items/{id}'.replace('{cart_id}', String(cartId)).replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof sessionKey !== 'undefined') {
             apiPayload['session_key'] = sessionKey;

@@ -15,6 +15,9 @@ const result = await productsDataModel.productsAttributeSchema({
     entityRef: 'brand', // optional
     locale: 'de', // optional
     channel: 'b2b', // optional
-    kind: sdk.ProductsListKind.Simple // optional
+    kind: sdk.ProductsListKind.Simple, // optional
+    system: 'ETIM', // optional
+    classCode: 'EC000062', // optional
+    release: '10.0' // optional
 });
 ```

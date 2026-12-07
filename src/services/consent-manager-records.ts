@@ -349,7 +349,7 @@ export class ConsentManagerRecords {
             throw new RevenexxException('Missing required parameter: "consentId"');
         }
 
-        const apiPath = '/v1/consent-manager/records/by-consent/{consent_id}'.replace('{consent_id}', consentId);
+        const apiPath = '/v1/consent-manager/records/by-consent/{consent_id}'.replace('{consent_id}', String(consentId));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -653,7 +653,7 @@ export class ConsentManagerRecords {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/records/{id}'.replace('{id}', id);
+        const apiPath = '/v1/consent-manager/records/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 

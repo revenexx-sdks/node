@@ -151,7 +151,7 @@ export class LoyaltyReferrals {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/referral-codes/{id}'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/referral-codes/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -208,7 +208,7 @@ export class LoyaltyReferrals {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/referral-codes/{id}/deactivate'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/referral-codes/{id}/deactivate'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -463,7 +463,7 @@ export class LoyaltyReferrals {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/referrals/{id}'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/referrals/{id}'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -520,7 +520,7 @@ export class LoyaltyReferrals {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/loyalty/referrals/{id}/reject'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/referrals/{id}/reject'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -583,7 +583,7 @@ export class LoyaltyReferrals {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/referrals/{id}/reward'.replace('{id}', id);
+        const apiPath = '/v1/loyalty/referrals/{id}/reward'.replace('{id}', String(id));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
