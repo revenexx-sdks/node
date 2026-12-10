@@ -61,6 +61,9 @@ const result = await productsCategories.productsCategoriesCreate({
     trashBatch: '', // optional
     values: {
         "image": "categories\/cordless-drills.jpg",
+        "intro": {
+            "de": "Akku-Bohrschrauber f\u00fcr Werkstatt und Baustelle."
+        },
         "seo_title": "Cordless drills"
     } // optional
 });

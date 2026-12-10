@@ -24,6 +24,7 @@ const result = await productsCategories.productsCategoriesList({
     ruleMatch: sdk.RuleMatch.All, // optional
     rulesComputedAt: '2026-01-01T12:00:00Z', // optional
     pathLabel: 'Werkzeug › Elektrowerkzeug › Akku-Bohrschrauber', // optional
+    earlierCodes: '{}', // optional
     membersDirect: 1, // optional
     membersTotal: 1, // optional
     countsComputedAt: '2026-01-01T12:00:00Z', // optional

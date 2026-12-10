@@ -16,11 +16,9 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsConfirm({
     token: '',
-    purchaseRequestId: '',
-    allocations: [], // optional
-    currency: '', // optional
-    note: '', // optional
-    orderId: '' // optional
+    ip: '203.0.113.7', // optional
+    pageUrl: '', // optional
+    userAgent: '' // optional
 });
 ```
 
@@ -316,10 +314,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsWithdraw({
     id: '',
-    purchaseRequestId: '',
-    allocations: [], // optional
-    currency: '', // optional
-    note: '' // optional
+    reason: 'Telefonischer Widerruf am 18.10.' // optional
 });
 ```
 

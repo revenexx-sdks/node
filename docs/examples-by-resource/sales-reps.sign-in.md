@@ -1,5 +1,63 @@
 # sales-reps.sign-in
 
+## sales-reps-auth-approvals-read
+
+The sign-ins waiting for the rep's phone
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthApprovalsRead();
+```
+
+## sales-reps-auth-approvals-answer
+
+Approve or deny a sign-in on the phone
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthApprovalsAnswer({
+    id: '',
+    decision: sdk.RepSignInDecision.Approve,
+    code: '492018', // optional
+    number: 47 // optional
+});
+```
+
+## sales-reps-auth-enrol
+
+Sign the authenticator app in with the QR code
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthEnrol({
+    enrolment: ''
+});
+```
+
 ## sales-reps-auth-invitation-accept
 
 Take an invitation up and set the password
@@ -118,6 +176,108 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthMe({
     sessionId: 'ses_5f2a91c3d7',
     userId: 'usr_7c19f4a2e0'
+});
+```
+
+## sales-reps-auth-mfa-approval-request
+
+Ask the phone to confirm a sign-in
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthMfaApprovalRequest({
+    sessionSecret: '',
+    ip: '', // optional
+    userAgent: '' // optional
+});
+```
+
+## sales-reps-auth-mfa-approval-confirm
+
+Ask how the phone answered
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthMfaApprovalConfirm({
+    requestId: '',
+    sessionSecret: ''
+});
+```
+
+## sales-reps-auth-mfa-authenticator-delete
+
+Remove the authenticator and sign out its phone
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorDelete({
+    challengeId: 'chl_19e0c4b7aa', // optional
+    code: '492018' // optional
+});
+```
+
+## sales-reps-auth-mfa-authenticator-create
+
+Set up an authenticator and answer its QR link
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorCreate({
+    challengeId: 'chl_19e0c4b7aa', // optional
+    code: '492018', // optional
+    sessionSecret: '' // optional
+});
+```
+
+## sales-reps-auth-mfa-authenticator-confirm
+
+Confirm the authenticator with a code it shows
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
+
+const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorConfirm({
+    code: '492 018',
+    sessionSecret: '' // optional
 });
 ```
 

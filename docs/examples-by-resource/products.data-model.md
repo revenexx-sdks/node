@@ -321,6 +321,7 @@ const result = await productsDataModel.productsAttributeGroupsList({
     position: 1, // optional
     labels: '{}', // optional
     active: true, // optional
+    storefrontVisible: true, // optional
     externalId: 'GRP-TECHNICAL', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -369,7 +370,8 @@ const result = await productsDataModel.productsAttributeGroupsCreate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    storefrontVisible: true // optional
 });
 ```
 
@@ -450,7 +452,8 @@ const result = await productsDataModel.productsAttributeGroupsUpdate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    storefrontVisible: true // optional
 });
 ```
 
@@ -655,6 +658,7 @@ const result = await productsDataModel.productsAttributesList({
     labels: '{}', // optional
     position: 1, // optional
     active: true, // optional
+    storefrontVisible: true, // optional
     externalId: 'EF000123', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -716,6 +720,7 @@ const result = await productsDataModel.productsAttributesCreate({
         "system": "pim"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    storefrontVisible: true, // optional
     usableInGrid: true, // optional
     validation: {
         "max_length": 64,
@@ -813,12 +818,122 @@ const result = await productsDataModel.productsAttributesUpdate({
         "system": "pim"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    storefrontVisible: true, // optional
     type: 'select', // optional
     usableInGrid: true, // optional
     validation: {
         "max_length": 64,
         "min_length": 3
     } // optional
+});
+```
+
+## products-class-family-rules-list
+
+List class family rules
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsClassFamilyRulesList({
+    limit: 1, // optional
+    offset: 1, // optional
+    order: 'created_at.desc', // optional
+    id: '', // optional
+    system: 'ETIM', // optional
+    classCode: 'EC000062', // optional
+    classLabel: '{}', // optional
+    familyId: '', // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    updatedAt: '2026-01-01T12:00:00Z' // optional
+});
+```
+
+## products-class-family-rules-create
+
+Create class family rule
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsClassFamilyRulesCreate({
+    classCode: 'EC000062',
+    familyId: '',
+    system: 'ETIM'
+});
+```
+
+## products-class-family-rules-delete
+
+Delete class family rule
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsClassFamilyRulesDelete({
+    id: ''
+});
+```
+
+## products-class-family-rules-get
+
+Get class family rule
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsClassFamilyRulesGet({
+    id: ''
+});
+```
+
+## products-class-family-rules-update
+
+Update class family rule
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsClassFamilyRulesUpdate({
+    id: '',
+    classCode: 'EC000062', // optional
+    familyId: '', // optional
+    system: 'ETIM' // optional
 });
 ```
 
@@ -1028,6 +1143,65 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 const result = await productsDataModel.productsFamiliesCompleteness({
     id: '',
     cursor: '' // optional
+});
+```
+
+## products-families-group-suggestions
+
+Suggest display groups for a family
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsFamiliesGroupSuggestions({
+    id: '',
+    locale: 'de' // optional
+});
+```
+
+## products-families-group-suggestions-apply
+
+Accept display group suggestions
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsFamiliesGroupSuggestionsApply({
+    id: '',
+    familyAttributes: [] // optional
+});
+```
+
+## products-families-highlight-options
+
+What a family's highlights can be picked from
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const productsDataModel = new sdk.ProductsDataModel(client);
+
+const result = await productsDataModel.productsFamiliesHighlightOptions({
+    id: ''
 });
 ```
 

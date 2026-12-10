@@ -9,11 +9,6 @@ const client = new sdk.Client()
 const quotesRanges = new sdk.QuotesRanges(client);
 
 const result = await quotesRanges.quotesRangesDefaults({
-    actor: {}, // optional
-    library: [], // optional
-    menus: [], // optional
-    mode: sdk.PagesSeedMode.Fill, // optional
-    pages: [], // optional
-    settings: {} // optional
+    data: {}
 });
 ```
