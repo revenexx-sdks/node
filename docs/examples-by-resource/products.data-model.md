@@ -57,7 +57,8 @@ const result = await productsDataModel.productsAssetFamiliesCreate({
         "pattern": "{sku}_{index}",
         "source": "sku",
         "target_attribute": "images"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -76,7 +77,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsAssetFamiliesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -129,7 +131,8 @@ const result = await productsDataModel.productsAssetFamiliesUpdate({
         "pattern": "{sku}_{index}",
         "source": "sku",
         "target_attribute": "images"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -184,7 +187,8 @@ const result = await productsDataModel.productsAssociationTypesCreate({
     labels: {
         "de": "Querverkauf",
         "en": "Cross-sell"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -203,7 +207,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsAssociationTypesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -249,7 +254,8 @@ const result = await productsDataModel.productsAssociationTypesUpdate({
     labels: {
         "de": "Querverkauf",
         "en": "Cross-sell"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -371,7 +377,8 @@ const result = await productsDataModel.productsAttributeGroupsCreate({
         "system": "pim"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    storefrontVisible: true // optional
+    storefrontVisible: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -390,7 +397,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsAttributeGroupsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -453,7 +461,8 @@ const result = await productsDataModel.productsAttributeGroupsUpdate({
         "system": "pim"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    storefrontVisible: true // optional
+    storefrontVisible: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -534,7 +543,8 @@ const result = await productsDataModel.productsAttributeOptionsCreate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     swatch: {
         "hex": "#c0c0c0"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -553,7 +563,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsAttributeOptionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -619,7 +630,8 @@ const result = await productsDataModel.productsAttributeOptionsUpdate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     swatch: {
         "hex": "#c0c0c0"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -725,7 +737,8 @@ const result = await productsDataModel.productsAttributesCreate({
     validation: {
         "max_length": 64,
         "min_length": 3
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -744,7 +757,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsAttributesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -824,7 +838,8 @@ const result = await productsDataModel.productsAttributesUpdate({
     validation: {
         "max_length": 64,
         "min_length": 3
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -873,7 +888,8 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 const result = await productsDataModel.productsClassFamilyRulesCreate({
     classCode: 'EC000062',
     familyId: '',
-    system: 'ETIM'
+    system: 'ETIM',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -892,7 +908,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsClassFamilyRulesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -933,7 +950,8 @@ const result = await productsDataModel.productsClassFamilyRulesUpdate({
     id: '',
     classCode: 'EC000062', // optional
     familyId: '', // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -952,7 +970,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsDefaultsRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1035,7 +1054,8 @@ const result = await productsDataModel.productsFamiliesCreate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1054,7 +1074,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamiliesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1122,7 +1143,8 @@ const result = await productsDataModel.productsFamiliesUpdate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1142,7 +1164,8 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamiliesCompleteness({
     id: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1182,7 +1205,8 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamiliesGroupSuggestionsApply({
     id: '',
-    familyAttributes: [] // optional
+    familyAttributes: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1258,7 +1282,8 @@ const result = await productsDataModel.productsFamilyAttributesCreate({
     requiredChannels: [
         "shop",
         "b2b"
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1277,7 +1302,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamilyAttributesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1324,7 +1350,8 @@ const result = await productsDataModel.productsFamilyAttributesUpdate({
     requiredChannels: [
         "shop",
         "b2b"
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1404,7 +1431,8 @@ const result = await productsDataModel.productsFamilyVariantsCreate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1423,7 +1451,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamilyVariantsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1489,7 +1518,8 @@ const result = await productsDataModel.productsFamilyVariantsUpdate({
         },
         "system": "pim"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1555,7 +1585,8 @@ const result = await productsDataModel.productsMeasurementFamiliesCreate({
             "convert_factor": 0.001,
             "symbol": "g"
         }
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1574,7 +1605,8 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsMeasurementFamiliesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1631,6 +1663,7 @@ const result = await productsDataModel.productsMeasurementFamiliesUpdate({
             "convert_factor": 0.001,
             "symbol": "g"
         }
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 });
 ```

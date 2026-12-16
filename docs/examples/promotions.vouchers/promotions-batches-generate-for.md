@@ -10,6 +10,7 @@ const promotionsVouchers = new sdk.PromotionsVouchers(client);
 
 const result = await promotionsVouchers.promotionsBatchesGenerateFor({
     id: '',
-    recipients: []
+    recipients: [],
+    idempotencyKey: '' // optional
 });
 ```

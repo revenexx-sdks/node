@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const carts = new sdk.Carts(client);
 
 const result = await carts.cartsMaintenanceRun({
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

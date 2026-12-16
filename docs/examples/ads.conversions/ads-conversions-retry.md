@@ -10,6 +10,7 @@ const adsConversions = new sdk.AdsConversions(client);
 
 const result = await adsConversions.adsConversionsRetry({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

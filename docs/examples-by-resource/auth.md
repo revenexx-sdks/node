@@ -60,6 +60,47 @@ const result = await auth.authLogout({
 });
 ```
 
+## auth-list-sales-user-connections
+
+List a sales user's connected assistants
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const auth = new sdk.Auth(client);
+
+const result = await auth.authListSalesUserConnections({
+    xRevenexxSalesUserId: '6650f0c2a1b2c3d4e5f6', // optional
+    xRevenexxSalesSessionId: '6650f0d9a1b2c3d4e5f7' // optional
+});
+```
+
+## auth-end-sales-user-connection
+
+End one of a sales user's connected assistants
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const auth = new sdk.Auth(client);
+
+const result = await auth.authEndSalesUserConnection({
+    id: 'Zt3m0Qx9hV2kL8pRa1cB4w',
+    xRevenexxSalesUserId: '6650f0c2a1b2c3d4e5f6', // optional
+    xRevenexxSalesSessionId: '6650f0d9a1b2c3d4e5f7' // optional
+});
+```
+
 ## auth-get-session
 
 Read the signed-in person

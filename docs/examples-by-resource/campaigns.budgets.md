@@ -48,7 +48,8 @@ const result = await campaignsBudgets.campaignsBudgetsCreate({
     currency: '', // optional
     notes: '', // optional
     planned: 9.99, // optional
-    spent: 9.99 // optional
+    spent: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -67,7 +68,8 @@ const client = new sdk.Client()
 const campaignsBudgets = new sdk.CampaignsBudgets(client);
 
 const result = await campaignsBudgets.campaignsBudgetsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -111,6 +113,7 @@ const result = await campaignsBudgets.campaignsBudgetsUpdate({
     line: '', // optional
     notes: '', // optional
     planned: 9.99, // optional
-    spent: 9.99 // optional
+    spent: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

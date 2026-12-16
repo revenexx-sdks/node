@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
-const result = await loyaltyPrograms.loyaltyProgramsEmptyTrash();
+const result = await loyaltyPrograms.loyaltyProgramsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```

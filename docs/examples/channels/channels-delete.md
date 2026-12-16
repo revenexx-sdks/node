@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const channels = new sdk.Channels(client);
 
 const result = await channels.channelsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

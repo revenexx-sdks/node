@@ -16,6 +16,7 @@ const result = await paymentsLedger.paymentsConfirm({
         "status": "SUCCESS",
         "tid": "14500000000000001",
         "txn_secret": "\u2026"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```

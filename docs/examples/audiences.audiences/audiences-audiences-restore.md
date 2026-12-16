@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

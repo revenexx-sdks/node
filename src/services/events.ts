@@ -44,12 +44,11 @@ export class Events {
 
         const apiPath = '/v1/events/catalog';
         const apiPayload: Payload = {};
-        if (typeof fields !== 'undefined') {
-            apiPayload['fields'] = fields;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "fields", fields);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

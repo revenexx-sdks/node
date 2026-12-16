@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
-const result = await promotionsPromotions.promotionsPromotionsPurge();
+const result = await promotionsPromotions.promotionsPromotionsPurge({
+    idempotencyKey: '' // optional
+});
 ```

@@ -11,6 +11,7 @@ const productsBadges = new sdk.ProductsBadges(client);
 const result = await productsBadges.productsBadgesResolve({
     locale: 'de', // optional
     productIds: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

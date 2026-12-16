@@ -14,6 +14,7 @@ const result = await costCenters.costCentersRelease({
     allocations: [], // optional
     contactId: '', // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -22,6 +22,7 @@ const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesCr
     similarGoodsNote: {
         "de": "Ersatzteile und Zubeh\u00f6r zu gekauften Ger\u00e4ten.",
         "en": "Spare parts and accessories for purchased devices."
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const paymentsMethods = new sdk.PaymentsMethods(client);
 
-const result = await paymentsMethods.paymentsMethodsDefaults();
+const result = await paymentsMethods.paymentsMethodsDefaults({
+    idempotencyKey: '' // optional
+});
 ```

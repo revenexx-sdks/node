@@ -10,6 +10,7 @@ const promotionsEvaluation = new sdk.PromotionsEvaluation(client);
 
 const result = await promotionsEvaluation.promotionsEvaluationCheckCode({
     code: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

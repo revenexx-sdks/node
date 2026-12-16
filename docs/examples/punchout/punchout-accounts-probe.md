@@ -10,6 +10,7 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsProbe({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

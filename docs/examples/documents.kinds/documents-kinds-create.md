@@ -23,6 +23,7 @@ const result = await documentsKinds.documentsKindsCreate({
         "en": "Invoice"
     }, // optional
     position: 0, // optional
-    tone: sdk.DocumentKindTone.Info // optional
+    tone: sdk.DocumentKindTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -51,7 +51,8 @@ const result = await forms.formsCreate({
     metadata: {}, // optional
     settings: {}, // optional
     slug: 'price-request', // optional
-    status: sdk.FormStatus.Draft // optional
+    status: sdk.FormStatus.Draft, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -88,7 +89,9 @@ const client = new sdk.Client()
 
 const forms = new sdk.Forms(client);
 
-const result = await forms.formsDefaults();
+const result = await forms.formsDefaults({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## forms-submissions-list
@@ -153,7 +156,8 @@ const result = await forms.formsSubmissionsCreate({
     pageUrl: 'https://example.com/kontakt', // optional
     previewToken: '', // optional
     source: '/contact', // optional
-    userAgent: 'Mozilla/5.0' // optional
+    userAgent: 'Mozilla/5.0', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -176,7 +180,8 @@ const result = await forms.formsSubmissionsPrune({
     formSlug: 'contact', // optional
     isPreview: true, // optional
     olderThanDays: 1, // optional
-    status: sdk.FormsSubmissionsPruneStatus.New // optional
+    status: sdk.FormsSubmissionsPruneStatus.New, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -195,7 +200,8 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsSubmissionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -243,7 +249,8 @@ const result = await forms.formsSubmissionsUpdate({
     formSlug: 'contact', // optional
     metadata: {}, // optional
     source: '/contact', // optional
-    status: sdk.FormSubmissionStatus.New // optional
+    status: sdk.FormSubmissionStatus.New, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -319,7 +326,8 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -365,7 +373,8 @@ const result = await forms.formsUpdate({
     name: 'Price request', // optional
     settings: {}, // optional
     slug: 'price-request', // optional
-    status: sdk.FormStatus.Draft // optional
+    status: sdk.FormStatus.Draft, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -384,7 +393,8 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsAfterSubmit({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```
 
@@ -403,7 +413,8 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsChecklist({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```
 
@@ -422,7 +433,8 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsFigures({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```
 
@@ -442,7 +454,8 @@ const forms = new sdk.Forms(client);
 
 const result = await forms.formsPreviewGrant({
     id: '',
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -481,7 +494,8 @@ const forms = new sdk.Forms(client);
 
 const result = await forms.formsPreviewGrantsRevoke({
     id: '',
-    grantId: ''
+    grantId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -500,6 +514,7 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsShare({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```

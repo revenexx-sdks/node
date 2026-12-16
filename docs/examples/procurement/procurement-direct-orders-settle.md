@@ -10,6 +10,7 @@ const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementDirectOrdersSettle({
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 });
 ```

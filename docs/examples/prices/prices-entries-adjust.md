@@ -14,6 +14,7 @@ const result = await prices.pricesEntriesAdjust({
     dryRun: true, // optional
     percent: 9.99, // optional
     rounding: sdk.PriceEndingRule.Exact, // optional
-    skuPrefix: 'BOLT-' // optional
+    skuPrefix: 'BOLT-', // optional
+    idempotencyKey: '' // optional
 });
 ```

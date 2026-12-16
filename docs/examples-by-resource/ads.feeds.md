@@ -49,7 +49,8 @@ const result = await adsFeeds.adsFeedsCreate({
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -68,7 +69,8 @@ const client = new sdk.Client()
 const adsFeeds = new sdk.AdsFeeds(client);
 
 const result = await adsFeeds.adsFeedsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -113,6 +115,7 @@ const result = await adsFeeds.adsFeedsUpdate({
     feedUrl: '', // optional
     label: '', // optional
     market: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -27,6 +27,7 @@ const result = await productsDataModel.productsMeasurementFamiliesCreate({
             "convert_factor": 0.001,
             "symbol": "g"
         }
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 });
 ```

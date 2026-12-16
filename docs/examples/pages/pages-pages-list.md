@@ -15,6 +15,7 @@ const result = await pages.pagesPagesList({
     bundle: 'standard', // optional
     status: sdk.PageStatus.Draft, // optional
     q: 'contact', // optional
-    deleted: sdk.Deleted.Only // optional
+    deleted: sdk.Deleted.Only, // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```

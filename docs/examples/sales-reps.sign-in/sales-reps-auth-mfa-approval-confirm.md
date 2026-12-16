@@ -10,6 +10,7 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaApprovalConfirm({
     requestId: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -65,27 +65,16 @@ export class MailingsAnalysis {
 
         const apiPath = '/v1/mailings/clicks';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof mailingId !== 'undefined') {
-            apiPayload['mailing_id'] = mailingId;
-        }
-        if (typeof url !== 'undefined') {
-            apiPayload['url'] = url;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "mailing_id", mailingId);
+        Client.appendQuery(uri, "url", url);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -130,11 +119,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/clicks/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/clicks/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -217,39 +207,20 @@ export class MailingsAnalysis {
 
         const apiPath = '/v1/mailings/engagements';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof mailingId !== 'undefined') {
-            apiPayload['mailing_id'] = mailingId;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof email !== 'undefined') {
-            apiPayload['email'] = email;
-        }
-        if (typeof contactId !== 'undefined') {
-            apiPayload['contact_id'] = contactId;
-        }
-        if (typeof messageId !== 'undefined') {
-            apiPayload['message_id'] = messageId;
-        }
-        if (typeof isMachine !== 'undefined') {
-            apiPayload['is_machine'] = isMachine;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "mailing_id", mailingId);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "email", email);
+        Client.appendQuery(uri, "contact_id", contactId);
+        Client.appendQuery(uri, "message_id", messageId);
+        Client.appendQuery(uri, "is_machine", isMachine);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -294,11 +265,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/engagements/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/engagements/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -345,11 +317,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/mailings/{id}/clicks'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/mailings/{id}/clicks'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -396,11 +369,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/mailings/{id}/stats'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/mailings/{id}/stats'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -447,11 +421,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/mailings/{id}/timeline'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/mailings/{id}/timeline'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -514,24 +489,15 @@ export class MailingsAnalysis {
 
         const apiPath = '/v1/mailings/stats';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof mailingId !== 'undefined') {
-            apiPayload['mailing_id'] = mailingId;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "mailing_id", mailingId);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -546,33 +512,46 @@ export class MailingsAnalysis {
      * The hourly schedule, callable by hand: recomputes revenue from the campaigns ledger and lifts delivered and clicked figures to what the sequencer messages say.
      *
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MailingStatsSweepResult>}
      */
-    mailingsAnalysisSweep(params: { data: object }): Promise<Models.MailingStatsSweepResult>;
+    mailingsAnalysisSweep(params: { data: object, idempotencyKey?: string }): Promise<Models.MailingStatsSweepResult>;
     /**
      * The hourly schedule, callable by hand: recomputes revenue from the campaigns ledger and lifts delivered and clicked figures to what the sequencer messages say.
      *
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MailingStatsSweepResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    mailingsAnalysisSweep(data: object): Promise<Models.MailingStatsSweepResult>;
+    mailingsAnalysisSweep(data: object, idempotencyKey?: string): Promise<Models.MailingStatsSweepResult>;
     mailingsAnalysisSweep(
-        paramsOrFirst: { data: object } | object    
+        paramsOrFirst: { data: object, idempotencyKey?: string } | object,
+        ...rest: [(string)?]    
     ): Promise<Models.MailingStatsSweepResult> {
-        let params: { data: object };
+        let params: { data: object, idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { data: object };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { data: object, idempotencyKey?: string };
         } else {
             params = {
-                data: paramsOrFirst as object            
+                data: paramsOrFirst as object,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof data === 'undefined') {
             throw new RevenexxException('Missing required parameter: "data"');
@@ -586,7 +565,11 @@ export class MailingsAnalysis {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -631,11 +614,12 @@ export class MailingsAnalysis {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/mailings/stats/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/mailings/stats/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

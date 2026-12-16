@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const adsSyncs = new sdk.AdsSyncs(client);
 
 const result = await adsSyncs.adsSyncsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

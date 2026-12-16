@@ -10,6 +10,7 @@ const customersRoles = new sdk.CustomersRoles(client);
 
 const result = await customersRoles.customersRolesPermissionsReplace({
     key: 'buyer',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 });
 ```

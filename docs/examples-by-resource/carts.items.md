@@ -74,7 +74,8 @@ const result = await cartsItems.cartsItemsCreate({
     taxRate: 19, // optional
     type: sdk.CartItemType.Product, // optional
     unit: 'pcs', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -95,7 +96,8 @@ const cartsItems = new sdk.CartsItems(client);
 const result = await cartsItems.cartsItemsReplace({
     cartId: '',
     items: [],
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -120,7 +122,8 @@ const result = await cartsItems.cartsItemsPriced({
     quantity: 9.99, // optional
     sku: 'BOLT-M8-30', // optional
     taxRate: 19, // optional
-    unitPrice: 12.5 // optional
+    unitPrice: 12.5, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -141,7 +144,8 @@ const cartsItems = new sdk.CartsItems(client);
 const result = await cartsItems.cartsItemsDelete({
     cartId: '',
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -205,6 +209,7 @@ const result = await cartsItems.cartsItemsUpdate({
     taxRate: 19, // optional
     type: sdk.CartItemType.Product, // optional
     unit: 'pcs', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

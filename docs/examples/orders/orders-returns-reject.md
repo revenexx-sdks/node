@@ -12,6 +12,7 @@ const result = await orders.ordersReturnsReject({
     id: '',
     rid: '',
     reason: 'Returned outside the agreed window', // optional
-    resolution: sdk.OrderReturnRefusal.WearAndTear // optional
+    resolution: sdk.OrderReturnRefusal.WearAndTear, // optional
+    idempotencyKey: '' // optional
 });
 ```

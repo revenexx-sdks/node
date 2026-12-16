@@ -62,7 +62,8 @@ const result = await loyaltyBonus.loyaltyBonusCreate({
     baseTurnover: 9.99, // optional
     contactId: '', // optional
     documentRef: '', // optional
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -104,7 +105,8 @@ const result = await loyaltyBonus.loyaltyBonusUpdate({
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
     metadata: null, // optional
-    turnoverSource: sdk.TurnoverSource.Orders // optional
+    turnoverSource: sdk.TurnoverSource.Orders, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -125,7 +127,8 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 const result = await loyaltyBonus.loyaltyBonusApprove({
     id: '',
     checkedBy: '', // optional
-    receivablesCleared: true // optional
+    receivablesCleared: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -145,7 +148,8 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusCalculate({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -165,7 +169,8 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusForfeit({
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -186,7 +191,8 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 const result = await loyaltyBonus.loyaltyBonusPay({
     id: '',
     paidAmount: 9.99, // optional
-    payoutRef: '' // optional
+    payoutRef: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -225,7 +231,8 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusRebuild({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -275,7 +282,8 @@ const result = await loyaltyBonus.loyaltyBonusEntriesCorrect({
     amount: 9.99,
     ref: '',
     at: '2026-01-01T12:00:00Z', // optional
-    key: '' // optional
+    key: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -313,6 +321,7 @@ const client = new sdk.Client()
 const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusImport({
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 });
 ```

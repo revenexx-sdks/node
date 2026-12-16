@@ -64,6 +64,7 @@ const campaignsAssets = new sdk.CampaignsAssets(client);
 
 const result = await campaignsAssets.campaignsAssetsDetach({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const pagesDelivery = new sdk.PagesDelivery(client);
 
-const result = await pagesDelivery.pagesDeliverySiteSettings();
+const result = await pagesDelivery.pagesDeliverySiteSettings({
+    site: sdk.PageSite.Shop // optional
+});
 ```

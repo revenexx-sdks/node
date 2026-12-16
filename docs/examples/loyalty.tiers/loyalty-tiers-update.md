@@ -24,6 +24,7 @@ const result = await loyaltyTiers.loyaltyTiersUpdate({
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: sdk.ThresholdKind.Absolute, // optional
-    thresholdValue: 9.99 // optional
+    thresholdValue: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -10,6 +10,7 @@ const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingWeightUnitsMakeBase({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

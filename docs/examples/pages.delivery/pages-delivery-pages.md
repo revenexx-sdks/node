@@ -13,6 +13,7 @@ const result = await pagesDelivery.pagesDeliveryPages({
     offset: 1, // optional
     order: 'created_at.desc', // optional
     bundle: 'standard', // optional
-    updatedSince: '2026-11-18T00:00:00Z' // optional
+    updatedSince: '2026-11-18T00:00:00Z', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```

@@ -12,6 +12,7 @@ const result = await customersSegments.customersSegmentMembersUpdate({
     id: '',
     organizationId: '', // optional
     segmentId: '', // optional
-    source: sdk.SegmentMemberSource.Manual // optional
+    source: sdk.SegmentMemberSource.Manual, // optional
+    idempotencyKey: '' // optional
 });
 ```

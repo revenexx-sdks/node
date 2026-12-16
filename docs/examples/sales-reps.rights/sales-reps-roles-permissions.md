@@ -10,6 +10,7 @@ const salesRepsRights = new sdk.SalesRepsRights(client);
 
 const result = await salesRepsRights.salesRepsRolesPermissions({
     id: '',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 });
 ```

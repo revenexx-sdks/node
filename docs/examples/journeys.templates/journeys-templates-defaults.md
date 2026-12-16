@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const journeysTemplates = new sdk.JourneysTemplates(client);
 
 const result = await journeysTemplates.journeysTemplatesDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

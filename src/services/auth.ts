@@ -79,7 +79,8 @@ export class Auth {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -134,7 +135,8 @@ export class Auth {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -189,11 +191,138 @@ export class Auth {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
             'post',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * The assistant software the sales user connected in this tenant and that still stands, newest first, and nobody else's. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404.
+     *
+     * @param {string} params.xRevenexxSalesUserId - With the Site router's token only: the user id of the sales user's sign-in at the Sales Portal, as sent to the session check.
+     * @param {string} params.xRevenexxSalesSessionId - With the Site router's token only: the session id of that sign-in.
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     */
+    authListSalesUserConnections(params?: { xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string }): Promise<{}>;
+    /**
+     * The assistant software the sales user connected in this tenant and that still stands, newest first, and nobody else's. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404.
+     *
+     * @param {string} xRevenexxSalesUserId - With the Site router's token only: the user id of the sales user's sign-in at the Sales Portal, as sent to the session check.
+     * @param {string} xRevenexxSalesSessionId - With the Site router's token only: the session id of that sign-in.
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    authListSalesUserConnections(xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string): Promise<{}>;
+    authListSalesUserConnections(
+        paramsOrFirst?: { xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string } | string,
+        ...rest: [(string)?]    
+    ): Promise<{}> {
+        let params: { xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string };
+        
+        if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string };
+        } else {
+            params = {
+                xRevenexxSalesUserId: paramsOrFirst as string,
+                xRevenexxSalesSessionId: rest[0] as string            
+            };
+        }
+        
+        const xRevenexxSalesUserId = params.xRevenexxSalesUserId;
+        const xRevenexxSalesSessionId = params.xRevenexxSalesSessionId;
+
+
+        const apiPath = '/v1/auth/oauth/sales/connections';
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof xRevenexxSalesUserId !== 'undefined') {
+            apiHeaders["X-Revenexx-Sales-User-Id"] = Client.simpleValue(xRevenexxSalesUserId, false, false);
+        }
+        if (typeof xRevenexxSalesSessionId !== 'undefined') {
+            apiHeaders["X-Revenexx-Sales-Session-Id"] = Client.simpleValue(xRevenexxSalesSessionId, false, false);
+        }
+
+        return this.client.call(
+            'get',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * Ends the connection at once: the software's tokens stop working, and the sign-in it held at the Sales Portal is ended. Another person's connection, or one in another tenant, answers 404. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404.
+     *
+     * @param {string} params.id - The connection's id, as the list answers it.
+     * @param {string} params.xRevenexxSalesUserId - With the Site router's token only: the user id of the sales user's sign-in at the Sales Portal, as sent to the session check.
+     * @param {string} params.xRevenexxSalesSessionId - With the Site router's token only: the session id of that sign-in.
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     */
+    authEndSalesUserConnection(params: { id: string, xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string }): Promise<{}>;
+    /**
+     * Ends the connection at once: the software's tokens stop working, and the sign-in it held at the Sales Portal is ended. Another person's connection, or one in another tenant, answers 404. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404.
+     *
+     * @param {string} id - The connection's id, as the list answers it.
+     * @param {string} xRevenexxSalesUserId - With the Site router's token only: the user id of the sales user's sign-in at the Sales Portal, as sent to the session check.
+     * @param {string} xRevenexxSalesSessionId - With the Site router's token only: the session id of that sign-in.
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    authEndSalesUserConnection(id: string, xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string): Promise<{}>;
+    authEndSalesUserConnection(
+        paramsOrFirst: { id: string, xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string } | string,
+        ...rest: [(string)?, (string)?]    
+    ): Promise<{}> {
+        let params: { id: string, xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string };
+        
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { id: string, xRevenexxSalesUserId?: string, xRevenexxSalesSessionId?: string };
+        } else {
+            params = {
+                id: paramsOrFirst as string,
+                xRevenexxSalesUserId: rest[0] as string,
+                xRevenexxSalesSessionId: rest[1] as string            
+            };
+        }
+        
+        const id = params.id;
+        const xRevenexxSalesUserId = params.xRevenexxSalesUserId;
+        const xRevenexxSalesSessionId = params.xRevenexxSalesSessionId;
+
+        if (typeof id === 'undefined') {
+            throw new RevenexxException('Missing required parameter: "id"');
+        }
+
+        const apiPath = '/v1/auth/oauth/sales/connections/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+        }
+        if (typeof xRevenexxSalesUserId !== 'undefined') {
+            apiHeaders["X-Revenexx-Sales-User-Id"] = Client.simpleValue(xRevenexxSalesUserId, false, false);
+        }
+        if (typeof xRevenexxSalesSessionId !== 'undefined') {
+            apiHeaders["X-Revenexx-Sales-Session-Id"] = Client.simpleValue(xRevenexxSalesSessionId, false, false);
+        }
+
+        return this.client.call(
+            'delete',
             uri,
             apiHeaders,
             apiPayload,
@@ -213,6 +342,7 @@ export class Auth {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -224,7 +354,7 @@ export class Auth {
     }
 
     /**
-     * Name and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP.
+     * Name, brand and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP.
      *
      * @param {string} params.slug - The tenant's slug.
      * @throws {RevenexxException}
@@ -232,7 +362,7 @@ export class Auth {
      */
     authGetTenant(params: { slug: string }): Promise<{}>;
     /**
-     * Name and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP.
+     * Name, brand and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP.
      *
      * @param {string} slug - The tenant's slug.
      * @throws {RevenexxException}
@@ -259,11 +389,12 @@ export class Auth {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/auth/tenants/{slug}'.replace('{slug}', String(slug));
+        const apiPath = '/v1/auth/tenants/{slug}'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -318,7 +449,8 @@ export class Auth {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(

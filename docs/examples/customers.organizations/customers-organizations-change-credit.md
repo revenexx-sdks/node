@@ -13,6 +13,7 @@ const result = await customersOrganizations.customersOrganizationsChangeCredit({
     reason: sdk.CustomersOrganizationsChangeCreditReason.RatingChanged,
     creditLimit: 9.99, // optional
     creditLimitMode: sdk.CreditLimitMode.Unset, // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(client);
 
 const result = await marketingConsentsSubscriptions.marketingConsentsContactsLinkRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

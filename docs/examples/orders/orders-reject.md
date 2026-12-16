@@ -10,6 +10,7 @@ const orders = new sdk.Orders(client);
 
 const result = await orders.ordersReject({
     id: '',
-    reason: 'Over the quarterly budget for this cost centre'
+    reason: 'Over the quarterly budget for this cost centre',
+    idempotencyKey: '' // optional
 });
 ```

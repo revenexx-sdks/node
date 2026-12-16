@@ -35,7 +35,8 @@ const result = await salesRepsSignIn.salesRepsAuthApprovalsAnswer({
     id: '',
     decision: sdk.RepSignInDecision.Approve,
     code: '492018', // optional
-    number: 47 // optional
+    number: 47, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -54,7 +55,8 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthEnrol({
-    enrolment: ''
+    enrolment: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -75,7 +77,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthInvitationAccept({
     secret: '',
     userId: 'usr_7c19f4a2e0',
-    password: '' // optional
+    password: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -95,7 +98,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthLogin({
     email: 'jana.berger@example.com',
-    password: ''
+    password: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -115,7 +119,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthLogout({
     sessionId: 'ses_5f2a91c3d7',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -135,7 +140,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMagicLinkRequest({
     email: 'jana.berger@example.com',
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -155,7 +161,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMagicLinkConfirm({
     secret: '',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -175,7 +182,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMe({
     sessionId: 'ses_5f2a91c3d7',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -196,7 +204,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthMfaApprovalRequest({
     sessionSecret: '',
     ip: '', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -216,7 +225,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaApprovalConfirm({
     requestId: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -236,7 +246,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorDelete({
     challengeId: 'chl_19e0c4b7aa', // optional
-    code: '492018' // optional
+    code: '492018', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -257,7 +268,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorCreate({
     challengeId: 'chl_19e0c4b7aa', // optional
     code: '492018', // optional
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -277,7 +289,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorConfirm({
     code: '492 018',
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -297,7 +310,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaChallengeRequest({
     sessionSecret: '',
-    factor: sdk.RepMfaFactor.Email // optional
+    factor: sdk.RepMfaFactor.Email, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -318,7 +332,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthMfaChallengeConfirm({
     challengeId: 'chl_19e0c4b7aa',
     code: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -337,7 +352,8 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthOtpRequest({
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -357,7 +373,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthOtpConfirm({
     code: '',
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -377,7 +394,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthRecoveryRequest({
     email: 'jana.berger@example.com',
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -398,7 +416,8 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 const result = await salesRepsSignIn.salesRepsAuthRecoveryConfirm({
     password: '',
     secret: '',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -417,7 +436,8 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsRepsIdentity({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -439,6 +459,7 @@ const result = await salesRepsSignIn.salesRepsRepsInvite({
     id: '',
     inviter: 'Jana Berger', // optional
     team: 'Außendienst Süd', // optional
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 });
 ```

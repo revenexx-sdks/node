@@ -11,6 +11,7 @@ const paymentsMethods = new sdk.PaymentsMethods(client);
 const result = await paymentsMethods.paymentsMethodsCleanup({
     after: '', // optional
     apply: true, // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 });
 ```

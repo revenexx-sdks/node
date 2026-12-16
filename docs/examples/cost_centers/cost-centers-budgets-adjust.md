@@ -14,6 +14,7 @@ const result = await costCenters.costCentersBudgetsAdjust({
     amount: 9.99, // optional
     currency: '', // optional
     note: '', // optional
-    target: 9.99 // optional
+    target: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

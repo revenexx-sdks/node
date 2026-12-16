@@ -11,6 +11,7 @@ const products = new sdk.Products(client);
 const result = await products.productsFamilyAssign({
     id: '',
     familyCode: '', // optional
-    familyId: '' // optional
+    familyId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

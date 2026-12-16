@@ -11,6 +11,7 @@ const customers = new sdk.Customers(client);
 const result = await customers.customersAuthLogin({
     password: '',
     email: 'einkauf@example.com', // optional
-    identifier: 'einkauf@example.com' // optional
+    identifier: 'einkauf@example.com', // optional
+    idempotencyKey: '' // optional
 });
 ```

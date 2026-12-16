@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const orderlists = new sdk.Orderlists(client);
 
 const result = await orderlists.orderlistsKindsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

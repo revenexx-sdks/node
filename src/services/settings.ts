@@ -50,14 +50,37 @@ export class Settings {
             throw new RevenexxException('Missing required parameter: "app"');
         }
 
-        const apiPath = '/v1/settings/apps/{app}'.replace('{app}', String(app));
+        const apiPath = '/v1/settings/apps/{app}'.replace('{app}', encodeURIComponent(Client.simpleValue(app)));
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
+        const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
+
+        const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
+
+        return this.client.call(
+            'get',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * The domains the tenant bound to a Sales Portal theme in Experience Studio, with the pages a sign-in, new-password and invitation link on each opens. A sales rep's mailed links point at these. Never among the storefronts.
+     *
+     * @throws {RevenexxException}
+     * @returns {Promise<{}>}
+     */
+    settingsListPortals(): Promise<{}> {
+
+        const apiPath = '/v1/settings/portals';
+        const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -81,6 +104,7 @@ export class Settings {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -104,6 +128,7 @@ export class Settings {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

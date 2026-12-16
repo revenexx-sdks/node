@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

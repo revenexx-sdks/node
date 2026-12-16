@@ -36,6 +36,7 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -84,11 +85,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/credential-types/{slug}'.replace('{slug}', String(slug));
+        const apiPath = '/v1/integrations/credential-types/{slug}'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -136,12 +138,11 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/credentials';
         const apiPayload: Payload = {};
-        if (typeof type !== 'undefined') {
-            apiPayload['type'] = type;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "type", type);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -238,7 +239,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -317,7 +319,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -333,21 +336,21 @@ export class Integrations {
      *
      * @param {string} params.id - The ID of the credential.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      */
-    integrationsDeleteCredential(params: { id: string }): Promise<{}>;
+    integrationsDeleteCredential(params: { id: string }): Promise<string>;
     /**
      * Delete a credential
      *
      * @param {string} id - The ID of the credential.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsDeleteCredential(id: string): Promise<{}>;
+    integrationsDeleteCredential(id: string): Promise<string>;
     integrationsDeleteCredential(
         paramsOrFirst: { id: string } | string    
-    ): Promise<{}> {
+    ): Promise<string> {
         let params: { id: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
@@ -364,11 +367,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "text/plain",
         }
 
         return this.client.call(
@@ -376,6 +380,7 @@ export class Integrations {
             uri,
             apiHeaders,
             apiPayload,
+            'text'
         );
     }
 
@@ -415,11 +420,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -491,7 +497,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/credentials/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof config !== 'undefined') {
             apiPayload['config'] = config;
@@ -505,7 +511,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -613,7 +620,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/credentials/{id}/test'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/credentials/{id}/test'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof config !== 'undefined') {
             apiPayload['config'] = config;
@@ -621,7 +628,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -712,30 +720,17 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/dead-letters';
         const apiPayload: Payload = {};
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof workflowId !== 'undefined') {
-            apiPayload['workflow_id'] = workflowId;
-        }
-        if (typeof since !== 'undefined') {
-            apiPayload['since'] = since;
-        }
-        if (typeof until !== 'undefined') {
-            apiPayload['until'] = until;
-        }
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "workflow_id", workflowId);
+        Client.appendQuery(uri, "since", since);
+        Client.appendQuery(uri, "until", until);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
+        Client.appendQuery(uri, "search", search);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -818,30 +813,17 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/dead-letters/summary';
         const apiPayload: Payload = {};
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof workflowId !== 'undefined') {
-            apiPayload['workflow_id'] = workflowId;
-        }
-        if (typeof since !== 'undefined') {
-            apiPayload['since'] = since;
-        }
-        if (typeof until !== 'undefined') {
-            apiPayload['until'] = until;
-        }
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "workflow_id", workflowId);
+        Client.appendQuery(uri, "since", since);
+        Client.appendQuery(uri, "until", until);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
+        Client.appendQuery(uri, "search", search);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -888,11 +870,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/dead-letters/{id}/discard'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/dead-letters/{id}/discard'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -941,11 +924,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/dead-letters/{id}/replay'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/dead-letters/{id}/replay'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1004,19 +988,16 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/nodes';
         const apiPayload: Payload = {};
-        if (typeof namespace !== 'undefined') {
-            apiPayload['namespace'] = namespace;
-        }
-        if (typeof fields !== 'undefined') {
-            apiPayload['fields'] = fields;
-        }
         if (typeof fieldsBody !== 'undefined') {
             apiPayload['fields'] = fieldsBody;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "namespace", namespace);
+        Client.appendQuery(uri, "fields", fields);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1073,11 +1054,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/versions'.replace('{slug}', String(slug));
+        const apiPath = '/v1/integrations/nodes/{slug}/versions'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1140,11 +1122,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/{version}'.replace('{slug}', String(slug)).replace('{version}', String(version));
+        const apiPath = '/v1/integrations/nodes/{slug}/{version}'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug))).replace('{version}', encodeURIComponent(Client.simpleValue(version)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1203,11 +1186,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/nodes/{slug}/{version}/usage'.replace('{slug}', String(slug)).replace('{version}', String(version));
+        const apiPath = '/v1/integrations/nodes/{slug}/{version}/usage'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug))).replace('{version}', encodeURIComponent(Client.simpleValue(version)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1262,18 +1246,13 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/packages';
         const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "queries", queries);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "total", total);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1402,7 +1381,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1449,7 +1429,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1500,11 +1480,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1595,7 +1576,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         if (typeof enabled !== 'undefined') {
             apiPayload['enabled'] = enabled;
@@ -1630,7 +1611,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1690,20 +1672,15 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "queries", queries);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "total", total);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1746,7 +1723,7 @@ export class Integrations {
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
             params = (paramsOrFirst || {}) as { packageId: string, code: File, activate?: boolean, releaseMode?: ReleaseMode };
-            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void }).onProgress as ((progress: UploadProgress) => void);
+            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void } | undefined)?.onProgress as ((progress: UploadProgress) => void);
         } else {
             params = {
                 packageId: paramsOrFirst as string,
@@ -1769,7 +1746,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1783,7 +1760,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'multipart/form-data',
+            "content-type": "multipart/form-data",
+            "accept": "application/json",
         }
 
         return this.client.chunkedUpload(
@@ -1854,7 +1832,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments/vcs'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments/vcs'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -1868,7 +1846,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1923,11 +1902,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'.replace('{packageId}', String(packageId)).replace('{deploymentId}', String(deploymentId));
+        const apiPath = '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId))).replace('{deploymentId}', encodeURIComponent(Client.simpleValue(deploymentId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1980,11 +1960,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/releases'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2048,7 +2029,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "packageId"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases/accept'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/releases/accept'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         if (typeof rc !== 'undefined') {
             apiPayload['rc'] = rc;
@@ -2059,7 +2040,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2124,7 +2106,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/integrations/packages/{packageId}/releases/rebuild'.replace('{packageId}', String(packageId));
+        const apiPath = '/v1/integrations/packages/{packageId}/releases/rebuild'.replace('{packageId}', encodeURIComponent(Client.simpleValue(packageId)));
         const apiPayload: Payload = {};
         if (typeof commit !== 'undefined') {
             apiPayload['commit'] = commit;
@@ -2135,7 +2117,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2242,39 +2225,20 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/runs';
         const apiPayload: Payload = {};
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof workflowId !== 'undefined') {
-            apiPayload['workflow_id'] = workflowId;
-        }
-        if (typeof since !== 'undefined') {
-            apiPayload['since'] = since;
-        }
-        if (typeof until !== 'undefined') {
-            apiPayload['until'] = until;
-        }
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
-        if (typeof triggerType !== 'undefined') {
-            apiPayload['trigger_type'] = triggerType;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof sort !== 'undefined') {
-            apiPayload['sort'] = sort;
-        }
-        if (typeof direction !== 'undefined') {
-            apiPayload['direction'] = direction;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "workflow_id", workflowId);
+        Client.appendQuery(uri, "since", since);
+        Client.appendQuery(uri, "until", until);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
+        Client.appendQuery(uri, "trigger_type", triggerType);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "sort", sort);
+        Client.appendQuery(uri, "direction", direction);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2310,6 +2274,7 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2414,39 +2379,20 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/runs/summary';
         const apiPayload: Payload = {};
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof workflowId !== 'undefined') {
-            apiPayload['workflow_id'] = workflowId;
-        }
-        if (typeof since !== 'undefined') {
-            apiPayload['since'] = since;
-        }
-        if (typeof until !== 'undefined') {
-            apiPayload['until'] = until;
-        }
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
-        if (typeof triggerType !== 'undefined') {
-            apiPayload['trigger_type'] = triggerType;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof sort !== 'undefined') {
-            apiPayload['sort'] = sort;
-        }
-        if (typeof direction !== 'undefined') {
-            apiPayload['direction'] = direction;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "workflow_id", workflowId);
+        Client.appendQuery(uri, "since", since);
+        Client.appendQuery(uri, "until", until);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
+        Client.appendQuery(uri, "trigger_type", triggerType);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "sort", sort);
+        Client.appendQuery(uri, "direction", direction);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2515,18 +2461,13 @@ export class Integrations {
 
         const apiPath = '/v1/integrations/schedules';
         const apiPayload: Payload = {};
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof timezone !== 'undefined') {
-            apiPayload['timezone'] = timezone;
-        }
-        if (typeof nextFireCount !== 'undefined') {
-            apiPayload['next_fire_count'] = nextFireCount;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "timezone", timezone);
+        Client.appendQuery(uri, "next_fire_count", nextFireCount);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2556,6 +2497,7 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2623,7 +2565,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2642,9 +2585,9 @@ export class Integrations {
      *
      * @param {string} params.key - The secret key to update.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      */
-    integrationsDeleteSecret(params: { key: string }): Promise<{}>;
+    integrationsDeleteSecret(params: { key: string }): Promise<string>;
     /**
      * Removes the secret identified by `{key}` for the current tenant. The
      * lookup is explicitly scoped to the current tenant, so a key belonging
@@ -2653,13 +2596,13 @@ export class Integrations {
      *
      * @param {string} key - The secret key to update.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsDeleteSecret(key: string): Promise<{}>;
+    integrationsDeleteSecret(key: string): Promise<string>;
     integrationsDeleteSecret(
         paramsOrFirst: { key: string } | string    
-    ): Promise<{}> {
+    ): Promise<string> {
         let params: { key: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
@@ -2676,11 +2619,12 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "key"');
         }
 
-        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', String(key));
+        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', encodeURIComponent(Client.simpleValue(key)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "text/plain",
         }
 
         return this.client.call(
@@ -2688,6 +2632,7 @@ export class Integrations {
             uri,
             apiHeaders,
             apiPayload,
+            'text'
         );
     }
 
@@ -2739,7 +2684,7 @@ export class Integrations {
             throw new RevenexxException('Missing required parameter: "value"');
         }
 
-        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', String(key));
+        const apiPath = '/v1/integrations/secrets/{key}'.replace('{key}', encodeURIComponent(Client.simpleValue(key)));
         const apiPayload: Payload = {};
         if (typeof value !== 'undefined') {
             apiPayload['value'] = value;
@@ -2747,7 +2692,8 @@ export class Integrations {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2830,12 +2776,6 @@ gallery — asks for nothing and gets an empty list, not a 422.
 
         const apiPath = '/v1/integrations/templates';
         const apiPayload: Payload = {};
-        if (typeof include !== 'undefined') {
-            apiPayload['include'] = include;
-        }
-        if (typeof slugs !== 'undefined') {
-            apiPayload['slugs'] = slugs;
-        }
         if (typeof includeBody !== 'undefined') {
             apiPayload['include'] = includeBody;
         }
@@ -2843,9 +2783,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             apiPayload['slugs'] = slugsBody;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "include", include);
+        Client.appendQuery(uri, "slugs", slugs);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2896,11 +2839,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}'.replace('{slug}', String(slug));
+        const apiPath = '/v1/integrations/templates/{slug}'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2962,7 +2906,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}/instantiate'.replace('{slug}', String(slug));
+        const apiPath = '/v1/integrations/templates/{slug}/instantiate'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         if (typeof credentialBindings !== 'undefined') {
             apiPayload['credential_bindings'] = credentialBindings;
@@ -2973,7 +2917,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3026,11 +2971,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "slug"');
         }
 
-        const apiPath = '/v1/integrations/templates/{slug}/requirements'.replace('{slug}', String(slug));
+        const apiPath = '/v1/integrations/templates/{slug}/requirements'.replace('{slug}', encodeURIComponent(Client.simpleValue(slug)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3054,6 +3000,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3075,11 +3022,11 @@ gallery — asks for nothing and gets an empty list, not a 422.
      * @param {object} params.blob - The workflow definition payload. Must match the schema for the supplied version.
      * @param {string} params.description - Optional free-text description.
      * @param {ExecutionMode} params.executionMode - Execution policy for run mode resolution. One of: async_only, sync_only, caller_decides. Defaults to async_only.
-     * @param {object[]} params.triggers - Optional set of trigger rows to sync alongside the workflow.
+     * @param {({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]} params.triggers - Optional set of trigger rows to sync alongside the workflow.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    integrationsCreateWorkflow(params: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: object[] }): Promise<{}>;
+    integrationsCreateWorkflow(params: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] }): Promise<{}>;
     /**
      * Persists a new workflow under the current tenant. The `name` must be
      * unique within the tenant. The `blob` is validated against the schema
@@ -3091,20 +3038,20 @@ gallery — asks for nothing and gets an empty list, not a 422.
      * @param {object} blob - The workflow definition payload. Must match the schema for the supplied version.
      * @param {string} description - Optional free-text description.
      * @param {ExecutionMode} executionMode - Execution policy for run mode resolution. One of: async_only, sync_only, caller_decides. Defaults to async_only.
-     * @param {object[]} triggers - Optional set of trigger rows to sync alongside the workflow.
+     * @param {({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]} triggers - Optional set of trigger rows to sync alongside the workflow.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsCreateWorkflow(blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: object[]): Promise<{}>;
+    integrationsCreateWorkflow(blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]): Promise<{}>;
     integrationsCreateWorkflow(
-        paramsOrFirst: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: object[] } | BlobDefinitionVersion,
-        ...rest: [(string)?, (boolean)?, (object)?, (string)?, (ExecutionMode)?, (object[])?]    
+        paramsOrFirst: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] } | BlobDefinitionVersion,
+        ...rest: [(string)?, (boolean)?, (object)?, (string)?, (ExecutionMode)?, (({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[])?]    
     ): Promise<{}> {
-        let params: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: object[] };
+        let params: { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('blobDefinitionVersion' in paramsOrFirst || 'name' in paramsOrFirst || 'active' in paramsOrFirst || 'blob' in paramsOrFirst || 'description' in paramsOrFirst || 'executionMode' in paramsOrFirst || 'triggers' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: object[] };
+            params = (paramsOrFirst || {}) as { blobDefinitionVersion: BlobDefinitionVersion, name: string, active?: boolean, blob?: object, description?: string, executionMode?: ExecutionMode, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] };
         } else {
             params = {
                 blobDefinitionVersion: paramsOrFirst as BlobDefinitionVersion,
@@ -3113,7 +3060,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
                 blob: rest[2] as object,
                 description: rest[3] as string,
                 executionMode: rest[4] as ExecutionMode,
-                triggers: rest[5] as object[]            
+                triggers: rest[5] as ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]            
             };
         }
         
@@ -3158,7 +3105,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3175,22 +3123,22 @@ gallery — asks for nothing and gets an empty list, not a 422.
      *
      * @param {string} params.id - The workflow id.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      */
-    integrationsDeleteWorkflow(params: { id: string }): Promise<{}>;
+    integrationsDeleteWorkflow(params: { id: string }): Promise<string>;
     /**
      * Removes the workflow identified by `{id}` for the current tenant.
      * Associated history rows are removed via cascade.
      *
      * @param {string} id - The workflow id.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsDeleteWorkflow(id: string): Promise<{}>;
+    integrationsDeleteWorkflow(id: string): Promise<string>;
     integrationsDeleteWorkflow(
         paramsOrFirst: { id: string } | string    
-    ): Promise<{}> {
+    ): Promise<string> {
         let params: { id: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
@@ -3207,11 +3155,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "text/plain",
         }
 
         return this.client.call(
@@ -3219,6 +3168,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             uri,
             apiHeaders,
             apiPayload,
+            'text'
         );
     }
 
@@ -3258,11 +3208,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3286,11 +3237,11 @@ gallery — asks for nothing and gets an empty list, not a 422.
      * @param {string} params.name - Human-readable workflow name (unique per tenant). Must not be greater than 255 characters.
      * @param {object} params.blob - The workflow definition payload. Must match the schema for the supplied version.
      * @param {string} params.description - Optional free-text description.
-     * @param {object[]} params.triggers - Optional set of trigger rows to sync alongside the workflow.
+     * @param {({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]} params.triggers - Optional set of trigger rows to sync alongside the workflow.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    integrationsUpdateWorkflow(params: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: object[] }): Promise<{}>;
+    integrationsUpdateWorkflow(params: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] }): Promise<{}>;
     /**
      * Performs a full-replace update of the workflow with the given id. All
      * domain fields are required. The `revision` counter is incremented
@@ -3304,20 +3255,20 @@ gallery — asks for nothing and gets an empty list, not a 422.
      * @param {string} name - Human-readable workflow name (unique per tenant). Must not be greater than 255 characters.
      * @param {object} blob - The workflow definition payload. Must match the schema for the supplied version.
      * @param {string} description - Optional free-text description.
-     * @param {object[]} triggers - Optional set of trigger rows to sync alongside the workflow.
+     * @param {({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]} triggers - Optional set of trigger rows to sync alongside the workflow.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsUpdateWorkflow(id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: object[]): Promise<{}>;
+    integrationsUpdateWorkflow(id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]): Promise<{}>;
     integrationsUpdateWorkflow(
-        paramsOrFirst: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: object[] } | string,
-        ...rest: [(boolean)?, (BlobDefinitionVersion)?, (ExecutionMode)?, (string)?, (object)?, (string)?, (object[])?]    
+        paramsOrFirst: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] } | string,
+        ...rest: [(boolean)?, (BlobDefinitionVersion)?, (ExecutionMode)?, (string)?, (object)?, (string)?, (({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[])?]    
     ): Promise<{}> {
-        let params: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: object[] };
+        let params: { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: object[] };
+            params = (paramsOrFirst || {}) as { id: string, active: boolean, blobDefinitionVersion: BlobDefinitionVersion, executionMode: ExecutionMode, name: string, blob?: object, description?: string, triggers?: ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[] };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -3327,7 +3278,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
                 name: rest[3] as string,
                 blob: rest[4] as object,
                 description: rest[5] as string,
-                triggers: rest[6] as object[]            
+                triggers: rest[6] as ({ active?: boolean; config?: object | null; handle?: string; name?: string | null; type?: 'manual' | 'schedule' | 'webhook' | 'event' })[]            
             };
         }
         
@@ -3356,7 +3307,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/integrations/workflows/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -3382,7 +3333,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3440,17 +3392,14 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/dead-letters'.replace('{workflowId}', String(workflowId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/dead-letters'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId)));
         const apiPayload: Payload = {};
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3550,41 +3499,22 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', String(workflowId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId)));
         const apiPayload: Payload = {};
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
-        if (typeof perPage !== 'undefined') {
-            apiPayload['per_page'] = perPage;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof triggerType !== 'undefined') {
-            apiPayload['trigger_type'] = triggerType;
-        }
-        if (typeof sort !== 'undefined') {
-            apiPayload['sort'] = sort;
-        }
-        if (typeof direction !== 'undefined') {
-            apiPayload['direction'] = direction;
-        }
-        if (typeof workflowIdQuery !== 'undefined') {
-            apiPayload['workflow_id'] = workflowIdQuery;
-        }
-        if (typeof since !== 'undefined') {
-            apiPayload['since'] = since;
-        }
-        if (typeof until !== 'undefined') {
-            apiPayload['until'] = until;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "page", page);
+        Client.appendQuery(uri, "per_page", perPage);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "trigger_type", triggerType);
+        Client.appendQuery(uri, "sort", sort);
+        Client.appendQuery(uri, "direction", direction);
+        Client.appendQuery(uri, "workflow_id", workflowIdQuery);
+        Client.appendQuery(uri, "since", since);
+        Client.appendQuery(uri, "until", until);
+        Client.appendQuery(uri, "search", search);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3658,7 +3588,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', String(workflowId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId)));
         const apiPayload: Payload = {};
         if (typeof mode !== 'undefined') {
             apiPayload['mode'] = mode;
@@ -3672,7 +3602,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3729,11 +3660,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3798,7 +3730,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -3806,7 +3738,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3871,11 +3804,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3950,17 +3884,14 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
-        if (typeof pageToken !== 'undefined') {
-            apiPayload['page_token'] = pageToken;
-        }
-        if (typeof pageSize !== 'undefined') {
-            apiPayload['page_size'] = pageSize;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "page_token", pageToken);
+        Client.appendQuery(uri, "page_size", pageSize);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4025,7 +3956,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -4033,7 +3964,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4096,11 +4028,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4167,11 +4100,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4284,14 +4218,13 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
-        if (typeof includePayloads !== 'undefined') {
-            apiPayload['include_payloads'] = includePayloads;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "include_payloads", includePayloads);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4352,7 +4285,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'.replace('{workflowId}', String(workflowId)).replace('{runId}', String(runId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -4360,7 +4293,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4412,14 +4346,13 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "workflowId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', String(workflowId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId)));
         const apiPayload: Payload = {};
-        if (typeof nextFireCount !== 'undefined') {
-            apiPayload['next_fire_count'] = nextFireCount;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "next_fire_count", nextFireCount);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4493,7 +4426,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', String(workflowId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -4513,7 +4446,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4572,11 +4506,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "triggerHandle"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'.replace('{workflowId}', String(workflowId)).replace('{triggerHandle}', String(triggerHandle));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{triggerHandle}', encodeURIComponent(Client.simpleValue(triggerHandle)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4593,23 +4528,23 @@ gallery — asks for nothing and gets an empty list, not a 422.
      * @param {string} params.workflowId - The workflow id.
      * @param {string} params.triggerId - The trigger id.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      */
-    integrationsDeleteTrigger(params: { workflowId: string, triggerId: string }): Promise<{}>;
+    integrationsDeleteTrigger(params: { workflowId: string, triggerId: string }): Promise<string>;
     /**
      * Delete a trigger
      *
      * @param {string} workflowId - The workflow id.
      * @param {string} triggerId - The trigger id.
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    integrationsDeleteTrigger(workflowId: string, triggerId: string): Promise<{}>;
+    integrationsDeleteTrigger(workflowId: string, triggerId: string): Promise<string>;
     integrationsDeleteTrigger(
         paramsOrFirst: { workflowId: string, triggerId: string } | string,
         ...rest: [(string)?]    
-    ): Promise<{}> {
+    ): Promise<string> {
         let params: { workflowId: string, triggerId: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
@@ -4631,11 +4566,12 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "triggerId"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', String(workflowId)).replace('{triggerId}', String(triggerId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{triggerId}', encodeURIComponent(Client.simpleValue(triggerId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "text/plain",
         }
 
         return this.client.call(
@@ -4643,6 +4579,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             uri,
             apiHeaders,
             apiPayload,
+            'text'
         );
     }
 
@@ -4712,7 +4649,7 @@ gallery — asks for nothing and gets an empty list, not a 422.
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', String(workflowId)).replace('{triggerId}', String(triggerId));
+        const apiPath = '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'.replace('{workflowId}', encodeURIComponent(Client.simpleValue(workflowId))).replace('{triggerId}', encodeURIComponent(Client.simpleValue(triggerId)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -4729,7 +4666,8 @@ gallery — asks for nothing and gets an empty list, not a 422.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(

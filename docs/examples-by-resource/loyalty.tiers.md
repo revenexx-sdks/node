@@ -62,7 +62,8 @@ const result = await loyaltyTiers.loyaltyTiersCreate({
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: sdk.ThresholdKind.Absolute, // optional
-    thresholdValue: 9.99 // optional
+    thresholdValue: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -80,7 +81,9 @@ const client = new sdk.Client()
 
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
-const result = await loyaltyTiers.loyaltyTiersEmptyTrash();
+const result = await loyaltyTiers.loyaltyTiersEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-tiers-purge
@@ -97,7 +100,9 @@ const client = new sdk.Client()
 
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
-const result = await loyaltyTiers.loyaltyTiersPurge();
+const result = await loyaltyTiers.loyaltyTiersPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-tiers-delete
@@ -115,7 +120,8 @@ const client = new sdk.Client()
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
 const result = await loyaltyTiers.loyaltyTiersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -168,7 +174,8 @@ const result = await loyaltyTiers.loyaltyTiersUpdate({
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: sdk.ThresholdKind.Absolute, // optional
-    thresholdValue: 9.99 // optional
+    thresholdValue: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -187,6 +194,7 @@ const client = new sdk.Client()
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
 const result = await loyaltyTiers.loyaltyTiersRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

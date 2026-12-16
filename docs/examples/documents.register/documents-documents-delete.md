@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const documentsRegister = new sdk.DocumentsRegister(client);
 
 const result = await documentsRegister.documentsDocumentsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

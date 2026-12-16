@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsSweepRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

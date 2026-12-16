@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersValueLists = new sdk.CustomersValueLists(client);
 
 const result = await customersValueLists.customersAddressTypesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

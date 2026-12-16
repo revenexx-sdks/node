@@ -60,7 +60,8 @@ const result = await audiencesRules.audiencesRulesCreate({
     subject: '', // optional
     value: null, // optional
     valueTo: null, // optional
-    windowDays: 1 // optional
+    windowDays: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -79,7 +80,8 @@ const client = new sdk.Client()
 const audiencesRules = new sdk.AudiencesRules(client);
 
 const result = await audiencesRules.audiencesRulesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -130,6 +132,7 @@ const result = await audiencesRules.audiencesRulesUpdate({
     subject: '', // optional
     value: null, // optional
     valueTo: null, // optional
-    windowDays: 1 // optional
+    windowDays: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

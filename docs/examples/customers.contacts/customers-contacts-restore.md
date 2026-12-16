@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -13,6 +13,7 @@ const result = await paymentsLedger.paymentsWebhooksIngest({
     id: null, // optional
     receivedAt: null, // optional
     request: {}, // optional
-    verified: null // optional
+    verified: null, // optional
+    idempotencyKey: '' // optional
 });
 ```

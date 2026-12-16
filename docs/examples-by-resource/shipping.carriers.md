@@ -71,7 +71,8 @@ const result = await shippingCarriers.shippingCarriersCreate({
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.ShippingCarrierStatus.Active, // optional
-    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}' // optional
+    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -106,7 +107,9 @@ const client = new sdk.Client()
 
 const shippingCarriers = new sdk.ShippingCarriers(client);
 
-const result = await shippingCarriers.shippingCarriersDefaults();
+const result = await shippingCarriers.shippingCarriersDefaults({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## shipping-carriers-delete
@@ -124,7 +127,8 @@ const client = new sdk.Client()
 const shippingCarriers = new sdk.ShippingCarriers(client);
 
 const result = await shippingCarriers.shippingCarriersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -194,7 +198,8 @@ const result = await shippingCarriers.shippingCarriersUpdate({
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.ShippingCarrierStatus.Active, // optional
-    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}' // optional
+    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -216,6 +221,7 @@ const result = await shippingCarriers.shippingTracking({
     carrier: 'acme-parcel',
     country: 'DE', // optional
     postalCode: '12345', // optional
-    trackingCode: 'ACME000000001DE' // optional
+    trackingCode: 'ACME000000001DE', // optional
+    idempotencyKey: '' // optional
 });
 ```

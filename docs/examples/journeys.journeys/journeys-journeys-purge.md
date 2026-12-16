@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
-const result = await journeysJourneys.journeysJourneysPurge();
+const result = await journeysJourneys.journeysJourneysPurge({
+    idempotencyKey: '' // optional
+});
 ```

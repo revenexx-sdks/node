@@ -53,6 +53,7 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

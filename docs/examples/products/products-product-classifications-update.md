@@ -15,6 +15,7 @@ const result = await products.productsProductClassificationsUpdate({
     productId: '', // optional
     release: '10.0', // optional
     source: sdk.ProductClassificationsSource.Import, // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 });
 ```

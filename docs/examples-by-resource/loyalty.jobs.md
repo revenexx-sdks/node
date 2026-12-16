@@ -15,6 +15,7 @@ const client = new sdk.Client()
 const loyaltyJobs = new sdk.LoyaltyJobs(client);
 
 const result = await loyaltyJobs.loyaltyJobsRecalculate({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

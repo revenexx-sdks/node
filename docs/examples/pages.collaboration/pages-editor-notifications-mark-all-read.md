@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const pagesCollaboration = new sdk.PagesCollaboration(client);
 
-const result = await pagesCollaboration.pagesEditorNotificationsMarkAllRead();
+const result = await pagesCollaboration.pagesEditorNotificationsMarkAllRead({
+    idempotencyKey: '' // optional
+});
 ```

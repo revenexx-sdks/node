@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const customersLeads = new sdk.CustomersLeads(client);
 
-const result = await customersLeads.customersConsentMirrorRun();
+const result = await customersLeads.customersConsentMirrorRun({
+    idempotencyKey: '' // optional
+});
 ```

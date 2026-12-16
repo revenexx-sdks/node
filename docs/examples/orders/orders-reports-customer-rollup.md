@@ -13,6 +13,7 @@ const result = await orders.ordersReportsCustomerRollup({
     contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
-    statuses: [sdk.OrderStatus.Pending] // optional
+    statuses: [sdk.OrderStatus.Pending], // optional
+    idempotencyKey: '' // optional
 });
 ```

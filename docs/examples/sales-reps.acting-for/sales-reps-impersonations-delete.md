@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsActingFor = new sdk.SalesRepsActingFor(client);
 
 const result = await salesRepsActingFor.salesRepsImpersonationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

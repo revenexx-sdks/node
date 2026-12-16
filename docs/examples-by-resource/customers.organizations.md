@@ -148,7 +148,8 @@ const result = await customersOrganizations.customersAddressesCreate({
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     validationStatus: sdk.ValidationStatus.Unchecked, // optional
-    zip: '10115' // optional
+    zip: '10115', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -167,7 +168,8 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersAddressesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -247,7 +249,8 @@ const result = await customersOrganizations.customersAddressesUpdate({
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     validationStatus: sdk.ValidationStatus.Unchecked, // optional
-    zip: '10115' // optional
+    zip: '10115', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -307,7 +310,8 @@ const result = await customersOrganizations.customersContactPointsCreate({
     externalId: 'DSP-000047', // optional
     isPrimary: true, // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -326,7 +330,8 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersContactPointsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -372,7 +377,8 @@ const result = await customersOrganizations.customersContactPointsUpdate({
     kind: 'invoice', // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -390,7 +396,9 @@ const client = new sdk.Client()
 
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
-const result = await customersOrganizations.customersDerivedRefresh();
+const result = await customersOrganizations.customersDerivedRefresh({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## customers-organization-metrics-list
@@ -468,7 +476,8 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 const result = await customersOrganizations.customersOrganizationMetricsRefresh({
     asOf: '2026-01-01T12:00:00Z', // optional
     cursor: '', // optional
-    organizationIds: [] // optional
+    organizationIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -552,7 +561,9 @@ const result = await customersOrganizations.customersOrganizationsList({
     trashed: sdk.Trashed.Exclude, // optional
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh' // optional
 });
 ```
 
@@ -572,7 +583,10 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsCreate({
     name: 'Beispiel Industrietechnik GmbH',
-    allowedPaymentMethods: ["novalnet","invoice"], // optional
+    allowedPaymentMethods: [
+        "novalnet",
+        "invoice"
+    ], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional
@@ -593,7 +607,10 @@ const result = await customersOrganizations.customersOrganizationsCreate({
     }, // optional
     shippingAdvice: sdk.ShippingAdvice.Partial, // optional
     status: sdk.OrganizationStatus.Active, // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -630,7 +647,20 @@ const result = await customersOrganizations.customersOrganizationsOnboard({
     paymentTerms: '', // optional
     sendInvite: true, // optional
     url: 'https://example.com', // optional
-    vatId: '' // optional
+    vatId: '', // optional
+    billingEmail: '', // optional
+    billingPhone: '', // optional
+    contactLeadSource: '', // optional
+    contactLifecycleStage: '', // optional
+    contactSalutation: '', // optional
+    customerGroup: '', // optional
+    legalForm: '', // optional
+    note: '', // optional
+    shippingCity: '', // optional
+    shippingCountry: '', // optional
+    shippingStreet: '', // optional
+    shippingZip: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -648,7 +678,9 @@ const client = new sdk.Client()
 
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
-const result = await customersOrganizations.customersOrganizationsTrashEmpty();
+const result = await customersOrganizations.customersOrganizationsTrashEmpty({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## customers-organizations-delete
@@ -666,7 +698,8 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -705,7 +738,10 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsUpdate({
     id: '',
-    allowedPaymentMethods: ["novalnet","invoice"], // optional
+    allowedPaymentMethods: [
+        "novalnet",
+        "invoice"
+    ], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional
@@ -726,7 +762,10 @@ const result = await customersOrganizations.customersOrganizationsUpdate({
     }, // optional
     shippingAdvice: sdk.ShippingAdvice.Partial, // optional
     status: sdk.OrganizationStatus.Active, // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -749,7 +788,8 @@ const result = await customersOrganizations.customersOrganizationsBlock({
     reason: sdk.CustomersOrganizationsBlockReason.PaymentOverdue,
     actor: '', // optional
     kind: sdk.CustomersOrganizationsBlockKind.Order, // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -791,7 +831,8 @@ const result = await customersOrganizations.customersOrganizationsChangeCredit({
     reason: sdk.CustomersOrganizationsChangeCreditReason.RatingChanged,
     creditLimit: 9.99, // optional
     creditLimitMode: sdk.CreditLimitMode.Unset, // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -810,7 +851,8 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -830,7 +872,8 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsSetAccountManager({
     id: '',
-    repCode: ''
+    repCode: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -850,7 +893,8 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsSetPrimaryContact({
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -870,7 +914,8 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsUnblockDelivery({
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -890,6 +935,7 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsUnblockOrder({
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 });
 ```

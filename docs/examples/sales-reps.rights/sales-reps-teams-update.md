@@ -12,6 +12,7 @@ const result = await salesRepsRights.salesRepsTeamsUpdate({
     id: '',
     code: 'NORD', // optional
     description: 'Field and inside sales for the northern postcodes.', // optional
-    name: 'Sales North' // optional
+    name: 'Sales North', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersBudgetsRollover({
-    today: '' // optional
+    today: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

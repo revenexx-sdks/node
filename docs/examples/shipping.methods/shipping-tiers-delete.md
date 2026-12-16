@@ -10,6 +10,7 @@ const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingTiersDelete({
     methodId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

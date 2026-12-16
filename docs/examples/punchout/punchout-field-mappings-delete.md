@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutFieldMappingsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

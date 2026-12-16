@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementPurchaseRequestItemsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

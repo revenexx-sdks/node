@@ -10,6 +10,7 @@ const productsCategories = new sdk.ProductsCategories(client);
 
 const result = await productsCategories.productsCategoriesRulesRecompute({
     categoryId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -21,6 +21,7 @@ const result = await punchout.punchoutFieldMappingsUpdate({
     source: '', // optional
     sourceConfig: {}, // optional
     target: '', // optional
-    targetKind: '' // optional
+    targetKind: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

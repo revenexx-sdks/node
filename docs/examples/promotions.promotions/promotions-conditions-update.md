@@ -22,6 +22,7 @@ const result = await promotionsPromotions.promotionsConditionsUpdate({
     position: 1, // optional
     promotionId: '', // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

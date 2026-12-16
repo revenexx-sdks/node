@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const adsRules = new sdk.AdsRules(client);
 
 const result = await adsRules.adsRulesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

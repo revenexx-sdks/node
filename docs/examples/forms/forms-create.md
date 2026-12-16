@@ -16,6 +16,7 @@ const result = await forms.formsCreate({
     metadata: {}, // optional
     settings: {}, // optional
     slug: 'price-request', // optional
-    status: sdk.FormStatus.Draft // optional
+    status: sdk.FormStatus.Draft, // optional
+    idempotencyKey: '' // optional
 });
 ```

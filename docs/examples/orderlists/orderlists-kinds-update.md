@@ -23,6 +23,7 @@ const result = await orderlists.orderlistsKindsUpdate({
     }, // optional
     position: 2, // optional
     title: 'Reagent list', // optional
-    tone: sdk.OrderListKindTone.Neutral // optional
+    tone: sdk.OrderListKindTone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

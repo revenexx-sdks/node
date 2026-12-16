@@ -17,6 +17,7 @@ const result = await customersOrganizations.customersContactPointsCreate({
     externalId: 'DSP-000047', // optional
     isPrimary: true, // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

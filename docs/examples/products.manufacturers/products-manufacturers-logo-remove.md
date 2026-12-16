@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsManufacturers = new sdk.ProductsManufacturers(client);
 
 const result = await productsManufacturers.productsManufacturersLogoRemove({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

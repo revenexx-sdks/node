@@ -11,6 +11,7 @@ const journeysTemplates = new sdk.JourneysTemplates(client);
 const result = await journeysTemplates.journeysTemplatesCopy({
     code: '',
     campaignRef: '', // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

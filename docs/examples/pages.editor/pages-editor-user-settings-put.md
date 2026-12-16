@@ -10,6 +10,7 @@ const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorUserSettingsPut({
     actor: {}, // optional
-    settings: {} // optional
+    settings: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

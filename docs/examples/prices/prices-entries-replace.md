@@ -10,6 +10,7 @@ const prices = new sdk.Prices(client);
 
 const result = await prices.pricesEntriesReplace({
     listId: '',
-    entries: []
+    entries: [],
+    idempotencyKey: '' // optional
 });
 ```

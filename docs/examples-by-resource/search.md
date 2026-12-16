@@ -143,7 +143,8 @@ const result = await search.searchEvents({
     position: 1, // optional
     q: '', // optional
     queryId: '', // optional
-    userToken: '' // optional
+    userToken: '', // optional
+    xRevenexxLocale: '' // optional
 });
 ```
 
@@ -207,7 +208,9 @@ const result = await search.searchQuery({
     perPage: 1, // optional
     q: '', // optional
     sort: '', // optional
-    view: '' // optional
+    view: '', // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 });
 ```
 
@@ -228,6 +231,8 @@ const search = new sdk.Search(client);
 const result = await search.searchSuggest({
     q: '',
     collections: [], // optional
-    perPage: 1 // optional
+    perPage: 1, // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 });
 ```

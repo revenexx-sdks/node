@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const journeysWatches = new sdk.JourneysWatches(client);
 
 const result = await journeysWatches.journeysWatchesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

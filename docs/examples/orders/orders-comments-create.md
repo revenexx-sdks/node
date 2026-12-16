@@ -12,6 +12,7 @@ const result = await orders.ordersCommentsCreate({
     id: '',
     body: 'Called the customer, delivery agreed for next week.',
     author: 'service-desk', // optional
-    visibility: sdk.OrderCommentVisibility.Internal // optional
+    visibility: sdk.OrderCommentVisibility.Internal, // optional
+    idempotencyKey: '' // optional
 });
 ```

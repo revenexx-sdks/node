@@ -10,6 +10,7 @@ const salesRepsCoverage = new sdk.SalesRepsCoverage(client);
 
 const result = await salesRepsCoverage.salesRepsAssignmentsUpdate({
     id: '',
-    role: 'field_sales' // optional
+    role: 'field_sales', // optional
+    idempotencyKey: '' // optional
 });
 ```

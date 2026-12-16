@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const journeysJobs = new sdk.JourneysJobs(client);
 
 const result = await journeysJobs.journeysJobsSteps({
-    budgetMs: 1 // optional
+    budgetMs: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

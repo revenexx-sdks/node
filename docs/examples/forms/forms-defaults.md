@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const forms = new sdk.Forms(client);
 
-const result = await forms.formsDefaults();
+const result = await forms.formsDefaults({
+    idempotencyKey: '' // optional
+});
 ```

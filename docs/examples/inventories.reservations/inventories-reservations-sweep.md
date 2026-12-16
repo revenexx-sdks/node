@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const inventoriesReservations = new sdk.InventoriesReservations(client);
 
 const result = await inventoriesReservations.inventoriesReservationsSweep({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

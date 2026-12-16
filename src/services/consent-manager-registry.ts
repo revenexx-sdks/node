@@ -49,12 +49,11 @@ export class ConsentManagerRegistry {
 
         const apiPath = '/v1/consent-manager/catalog';
         const apiPayload: Payload = {};
-        if (typeof category !== 'undefined') {
-            apiPayload['category'] = category;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "category", category);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -71,40 +70,52 @@ export class ConsentManagerRegistry {
      * @param {string} params.key - The catalogue key.
      * @param {string[]} params.purposes - Purpose codes to file the vendor under instead of the catalogue's.
      * @param {boolean} params.refresh - Take the current catalogue entry for a vendor already adopted.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      */
-    consentManagerCatalogAdopt(params: { key: string, purposes?: string[], refresh?: boolean }): Promise<Models.Vendor>;
+    consentManagerCatalogAdopt(params: { key: string, purposes?: string[], refresh?: boolean, idempotencyKey?: string }): Promise<Models.Vendor>;
     /**
      * Creates a vendor from a catalogue entry — its fields, its cookies and its purpose links — and records the catalogue key and version it came from. The copy is the tenant's: nothing re-reads the catalogue. Adopting an entry already adopted is refused unless `refresh: true` is sent, which takes the catalogue's current fields and replaces the cookies. A `legal_basis_hint` that differs from the purposes' basis becomes the vendor's `legal_basis_override`.
      *
      * @param {string} key - The catalogue key.
      * @param {string[]} purposes - Purpose codes to file the vendor under instead of the catalogue's.
      * @param {boolean} refresh - Take the current catalogue entry for a vendor already adopted.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerCatalogAdopt(key: string, purposes?: string[], refresh?: boolean): Promise<Models.Vendor>;
+    consentManagerCatalogAdopt(key: string, purposes?: string[], refresh?: boolean, idempotencyKey?: string): Promise<Models.Vendor>;
     consentManagerCatalogAdopt(
-        paramsOrFirst: { key: string, purposes?: string[], refresh?: boolean } | string,
-        ...rest: [(string[])?, (boolean)?]    
+        paramsOrFirst: { key: string, purposes?: string[], refresh?: boolean, idempotencyKey?: string } | string,
+        ...rest: [(string[])?, (boolean)?, (string)?]    
     ): Promise<Models.Vendor> {
-        let params: { key: string, purposes?: string[], refresh?: boolean };
+        let params: { key: string, purposes?: string[], refresh?: boolean, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { key: string, purposes?: string[], refresh?: boolean };
+            params = (paramsOrFirst || {}) as { key: string, purposes?: string[], refresh?: boolean, idempotencyKey?: string };
         } else {
             params = {
                 key: paramsOrFirst as string,
                 purposes: rest[0] as string[],
-                refresh: rest[1] as boolean            
+                refresh: rest[1] as boolean,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const key = params.key;
         const purposes = params.purposes;
         const refresh = params.refresh;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof key === 'undefined') {
             throw new RevenexxException('Missing required parameter: "key"');
@@ -124,7 +135,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -211,42 +226,21 @@ export class ConsentManagerRegistry {
 
         const apiPath = '/v1/consent-manager/cookies';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof vendorId !== 'undefined') {
-            apiPayload['vendor_id'] = vendorId;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof host !== 'undefined') {
-            apiPayload['host'] = host;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "vendor_id", vendorId);
+        Client.appendQuery(uri, "name", name);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "host", host);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -263,55 +257,66 @@ export class ConsentManagerRegistry {
      * @param {string} params.name - The cookie or storage key as the browser shows it.
      * @param {string} params.vendorId - The vendor that sets this cookie. It has to be a vendor this tenant keeps.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - What the cookie is for, as the banner shows it.
-     * @param {object} params.duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - What the cookie is for, as the banner shows it.
+     * @param {Record<string, string> | string} params.duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} params.host - Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host.
      * @param {string} params.id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {ConsentManagerCookiesListKind} params.kind - Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default.
      * @param {number} params.position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Cookie>}
      */
-    consentManagerCookiesCreate(params: { name: string, vendorId: string, createdAt?: string, description?: object, duration?: object, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string }): Promise<Models.Cookie>;
+    consentManagerCookiesCreate(params: { name: string, vendorId: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string, idempotencyKey?: string }): Promise<Models.Cookie>;
     /**
      * Declare one cookie or storage entry of a vendor this tenant keeps.
      *
      * @param {string} name - The cookie or storage key as the browser shows it.
      * @param {string} vendorId - The vendor that sets this cookie. It has to be a vendor this tenant keeps.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - What the cookie is for, as the banner shows it.
-     * @param {object} duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - What the cookie is for, as the banner shows it.
+     * @param {Record<string, string> | string} duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} host - Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host.
      * @param {string} id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {ConsentManagerCookiesListKind} kind - Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default.
      * @param {number} position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Cookie>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerCookiesCreate(name: string, vendorId: string, createdAt?: string, description?: object, duration?: object, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string): Promise<Models.Cookie>;
+    consentManagerCookiesCreate(name: string, vendorId: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string, idempotencyKey?: string): Promise<Models.Cookie>;
     consentManagerCookiesCreate(
-        paramsOrFirst: { name: string, vendorId: string, createdAt?: string, description?: object, duration?: object, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string } | string,
-        ...rest: [(string)?, (string)?, (object)?, (object)?, (string)?, (string)?, (ConsentManagerCookiesListKind)?, (number)?, (string)?]    
+        paramsOrFirst: { name: string, vendorId: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (Record<string, string> | string)?, (Record<string, string> | string)?, (string)?, (string)?, (ConsentManagerCookiesListKind)?, (number)?, (string)?, (string)?]    
     ): Promise<Models.Cookie> {
-        let params: { name: string, vendorId: string, createdAt?: string, description?: object, duration?: object, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string };
+        let params: { name: string, vendorId: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { name: string, vendorId: string, createdAt?: string, description?: object, duration?: object, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string };
+            params = (paramsOrFirst || {}) as { name: string, vendorId: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, id?: string, kind?: ConsentManagerCookiesListKind, position?: number, updatedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 name: paramsOrFirst as string,
                 vendorId: rest[0] as string,
                 createdAt: rest[1] as string,
-                description: rest[2] as object,
-                duration: rest[3] as object,
+                description: rest[2] as Record<string, string> | string,
+                duration: rest[3] as Record<string, string> | string,
                 host: rest[4] as string,
                 id: rest[5] as string,
                 kind: rest[6] as ConsentManagerCookiesListKind,
                 position: rest[7] as number,
-                updatedAt: rest[8] as string            
+                updatedAt: rest[8] as string,
+                idempotencyKey: rest[9] as string            
             };
         }
         
@@ -325,6 +330,7 @@ export class ConsentManagerRegistry {
         const kind = params.kind;
         const position = params.position;
         const updatedAt = params.updatedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof name === 'undefined') {
             throw new RevenexxException('Missing required parameter: "name"');
@@ -368,7 +374,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -383,43 +393,60 @@ export class ConsentManagerRegistry {
      * Removes one cookie.
      *
      * @param {string} params.id - The cookie.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    consentManagerCookiesDelete(params: { id: string }): Promise<{}>;
+    consentManagerCookiesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Removes one cookie.
      *
      * @param {string} id - The cookie.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerCookiesDelete(id: string): Promise<{}>;
+    consentManagerCookiesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     consentManagerCookiesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -466,11 +493,12 @@ export class ConsentManagerRegistry {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -486,8 +514,8 @@ export class ConsentManagerRegistry {
      *
      * @param {string} params.id - The cookie.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - What the cookie is for, as the banner shows it.
-     * @param {object} params.duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - What the cookie is for, as the banner shows it.
+     * @param {Record<string, string> | string} params.duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} params.host - Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host.
      * @param {string} params.idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {ConsentManagerCookiesListKind} params.kind - Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default.
@@ -495,17 +523,22 @@ export class ConsentManagerRegistry {
      * @param {number} params.position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
      * @param {string} params.vendorId - The vendor that sets this cookie. It has to be a vendor this tenant keeps.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Cookie>}
      */
-    consentManagerCookiesUpdate(params: { id: string, createdAt?: string, description?: object, duration?: object, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string }): Promise<Models.Cookie>;
+    consentManagerCookiesUpdate(params: { id: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string, idempotencyKey?: string }): Promise<Models.Cookie>;
     /**
      * Partial update of one cookie. A whole form echoed back is accepted; a null for a field with a default restores the default.
      *
      * @param {string} id - The cookie.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - What the cookie is for, as the banner shows it.
-     * @param {object} duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - What the cookie is for, as the banner shows it.
+     * @param {Record<string, string> | string} duration - How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} host - Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host.
      * @param {string} idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {ConsentManagerCookiesListKind} kind - Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default.
@@ -513,32 +546,38 @@ export class ConsentManagerRegistry {
      * @param {number} position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
      * @param {string} vendorId - The vendor that sets this cookie. It has to be a vendor this tenant keeps.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Cookie>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerCookiesUpdate(id: string, createdAt?: string, description?: object, duration?: object, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string): Promise<Models.Cookie>;
+    consentManagerCookiesUpdate(id: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string, idempotencyKey?: string): Promise<Models.Cookie>;
     consentManagerCookiesUpdate(
-        paramsOrFirst: { id: string, createdAt?: string, description?: object, duration?: object, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string } | string,
-        ...rest: [(string)?, (object)?, (object)?, (string)?, (string)?, (ConsentManagerCookiesListKind)?, (string)?, (number)?, (string)?, (string)?]    
+        paramsOrFirst: { id: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (Record<string, string> | string)?, (Record<string, string> | string)?, (string)?, (string)?, (ConsentManagerCookiesListKind)?, (string)?, (number)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.Cookie> {
-        let params: { id: string, createdAt?: string, description?: object, duration?: object, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string };
+        let params: { id: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, createdAt?: string, description?: object, duration?: object, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string };
+            params = (paramsOrFirst || {}) as { id: string, createdAt?: string, description?: Record<string, string> | string, duration?: Record<string, string> | string, host?: string, idBody?: string, kind?: ConsentManagerCookiesListKind, name?: string, position?: number, updatedAt?: string, vendorId?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 createdAt: rest[0] as string,
-                description: rest[1] as object,
-                duration: rest[2] as object,
+                description: rest[1] as Record<string, string> | string,
+                duration: rest[2] as Record<string, string> | string,
                 host: rest[3] as string,
                 idBody: rest[4] as string,
                 kind: rest[5] as ConsentManagerCookiesListKind,
                 name: rest[6] as string,
                 position: rest[7] as number,
                 updatedAt: rest[8] as string,
-                vendorId: rest[9] as string            
+                vendorId: rest[9] as string,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -553,12 +592,13 @@ export class ConsentManagerRegistry {
         const position = params.position;
         const updatedAt = params.updatedAt;
         const vendorId = params.vendorId;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/cookies/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof createdAt !== 'undefined') {
             apiPayload['created_at'] = createdAt;
@@ -593,7 +633,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -608,33 +652,46 @@ export class ConsentManagerRegistry {
      * Creates the five standard purposes (necessary, statistics, marketing, comfort, external_media), the shop's banner draft with a German and an English text, and exactly one vendor — `revenexx`, the shop's own necessary cookies — whatever of that is missing, and nothing else. The catalogue is a library: every other vendor, necessary ones included, appears only once the tenant adopts it. Idempotent by code: a purpose or draft the merchant changed is left exactly as it is. The install announcement runs the same seeding, but it is not reliably delivered, so a live check calls this first.
      *
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.DefaultsResponse>}
      */
-    consentManagerDefaultsRun(params: { data: object }): Promise<Models.DefaultsResponse>;
+    consentManagerDefaultsRun(params: { data: object, idempotencyKey?: string }): Promise<Models.DefaultsResponse>;
     /**
      * Creates the five standard purposes (necessary, statistics, marketing, comfort, external_media), the shop's banner draft with a German and an English text, and exactly one vendor — `revenexx`, the shop's own necessary cookies — whatever of that is missing, and nothing else. The catalogue is a library: every other vendor, necessary ones included, appears only once the tenant adopts it. Idempotent by code: a purpose or draft the merchant changed is left exactly as it is. The install announcement runs the same seeding, but it is not reliably delivered, so a live check calls this first.
      *
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.DefaultsResponse>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerDefaultsRun(data: object): Promise<Models.DefaultsResponse>;
+    consentManagerDefaultsRun(data: object, idempotencyKey?: string): Promise<Models.DefaultsResponse>;
     consentManagerDefaultsRun(
-        paramsOrFirst: { data: object } | object    
+        paramsOrFirst: { data: object, idempotencyKey?: string } | object,
+        ...rest: [(string)?]    
     ): Promise<Models.DefaultsResponse> {
-        let params: { data: object };
+        let params: { data: object, idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { data: object };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { data: object, idempotencyKey?: string };
         } else {
             params = {
-                data: paramsOrFirst as object            
+                data: paramsOrFirst as object,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof data === 'undefined') {
             throw new RevenexxException('Missing required parameter: "data"');
@@ -648,7 +705,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -735,42 +796,21 @@ export class ConsentManagerRegistry {
 
         const apiPath = '/v1/consent-manager/purposes';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof legalBasis !== 'undefined') {
-            apiPayload['legal_basis'] = legalBasis;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof isActive !== 'undefined') {
-            apiPayload['is_active'] = isActive;
-        }
-        if (typeof isSystem !== 'undefined') {
-            apiPayload['is_system'] = isSystem;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "legal_basis", legalBasis);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "is_active", isActive);
+        Client.appendQuery(uri, "is_system", isSystem);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -786,56 +826,67 @@ export class ConsentManagerRegistry {
      *
      * @param {string} params.code - The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created.
      * @param {LegalBasis | null} params.legalBasis - Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`.
-     * @param {object | null} params.name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string | null} params.name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {GoogleSignals[]} params.googleSignals - The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary.
      * @param {string} params.id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {boolean} params.isActive - Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default.
      * @param {number} params.position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Purpose>}
      */
-    consentManagerPurposesCreate(params: { code: string, legalBasis: LegalBasis | null, name: object | null, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string }): Promise<Models.Purpose>;
+    consentManagerPurposesCreate(params: { code: string, legalBasis: LegalBasis | null, name: Record<string, string> | string | null, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string, idempotencyKey?: string }): Promise<Models.Purpose>;
     /**
      * Add a purpose beyond the five seeded ones. `code`, `name` and `legal_basis` are owed; the code is fixed once created.
      *
      * @param {string} code - The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created.
      * @param {LegalBasis | null} legalBasis - Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`.
-     * @param {object | null} name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string | null} name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {GoogleSignals[]} googleSignals - The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary.
      * @param {string} id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {boolean} isActive - Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default.
      * @param {number} position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Purpose>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerPurposesCreate(code: string, legalBasis: LegalBasis | null, name: object | null, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string): Promise<Models.Purpose>;
+    consentManagerPurposesCreate(code: string, legalBasis: LegalBasis | null, name: Record<string, string> | string | null, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string, idempotencyKey?: string): Promise<Models.Purpose>;
     consentManagerPurposesCreate(
-        paramsOrFirst: { code: string, legalBasis: LegalBasis | null, name: object | null, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string } | string,
-        ...rest: [(LegalBasis | null)?, (object | null)?, (string)?, (object)?, (GoogleSignals[])?, (string)?, (boolean)?, (number)?, (string)?]    
+        paramsOrFirst: { code: string, legalBasis: LegalBasis | null, name: Record<string, string> | string | null, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(LegalBasis | null)?, (Record<string, string> | string | null)?, (string)?, (Record<string, string> | string)?, (GoogleSignals[])?, (string)?, (boolean)?, (number)?, (string)?, (string)?]    
     ): Promise<Models.Purpose> {
-        let params: { code: string, legalBasis: LegalBasis | null, name: object | null, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string };
+        let params: { code: string, legalBasis: LegalBasis | null, name: Record<string, string> | string | null, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, legalBasis: LegalBasis | null, name: object | null, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string };
+            params = (paramsOrFirst || {}) as { code: string, legalBasis: LegalBasis | null, name: Record<string, string> | string | null, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], id?: string, isActive?: boolean, position?: number, updatedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 legalBasis: rest[0] as LegalBasis | null,
-                name: rest[1] as object | null,
+                name: rest[1] as Record<string, string> | string | null,
                 createdAt: rest[2] as string,
-                description: rest[3] as object,
+                description: rest[3] as Record<string, string> | string,
                 googleSignals: rest[4] as GoogleSignals[],
                 id: rest[5] as string,
                 isActive: rest[6] as boolean,
                 position: rest[7] as number,
-                updatedAt: rest[8] as string            
+                updatedAt: rest[8] as string,
+                idempotencyKey: rest[9] as string            
             };
         }
         
@@ -849,6 +900,7 @@ export class ConsentManagerRegistry {
         const isActive = params.isActive;
         const position = params.position;
         const updatedAt = params.updatedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -895,7 +947,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -910,43 +966,60 @@ export class ConsentManagerRegistry {
      * Removes a purpose. Refused while any vendor serves it — switch it inactive instead, which leaves it out of the next version.
      *
      * @param {string} params.id - The purpose.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    consentManagerPurposesDelete(params: { id: string }): Promise<{}>;
+    consentManagerPurposesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Removes a purpose. Refused while any vendor serves it — switch it inactive instead, which leaves it out of the next version.
      *
      * @param {string} id - The purpose.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerPurposesDelete(id: string): Promise<{}>;
+    consentManagerPurposesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     consentManagerPurposesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -993,11 +1066,12 @@ export class ConsentManagerRegistry {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1014,58 +1088,69 @@ export class ConsentManagerRegistry {
      * @param {string} params.id - The purpose.
      * @param {string} params.code - The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {GoogleSignals[]} params.googleSignals - The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary.
      * @param {string} params.idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {boolean} params.isActive - Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default.
      * @param {LegalBasis} params.legalBasis - Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`.
-     * @param {object} params.name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {number} params.position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Purpose>}
      */
-    consentManagerPurposesUpdate(params: { id: string, code?: string, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: object, position?: number, updatedAt?: string }): Promise<Models.Purpose>;
+    consentManagerPurposesUpdate(params: { id: string, code?: string, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: Record<string, string> | string, position?: number, updatedAt?: string, idempotencyKey?: string }): Promise<Models.Purpose>;
     /**
      * Partial update. The code may be sent only unchanged — vendors, records and the catalogue name it. Changing the legal basis affects versions published afterwards; every record keeps the basis it was made under.
      *
      * @param {string} id - The purpose.
      * @param {string} code - The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {GoogleSignals[]} googleSignals - The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary.
      * @param {string} idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
      * @param {boolean} isActive - Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default.
      * @param {LegalBasis} legalBasis - Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`.
-     * @param {object} name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} name - What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {number} position - Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Purpose>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerPurposesUpdate(id: string, code?: string, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: object, position?: number, updatedAt?: string): Promise<Models.Purpose>;
+    consentManagerPurposesUpdate(id: string, code?: string, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: Record<string, string> | string, position?: number, updatedAt?: string, idempotencyKey?: string): Promise<Models.Purpose>;
     consentManagerPurposesUpdate(
-        paramsOrFirst: { id: string, code?: string, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: object, position?: number, updatedAt?: string } | string,
-        ...rest: [(string)?, (string)?, (object)?, (GoogleSignals[])?, (string)?, (boolean)?, (LegalBasis)?, (object)?, (number)?, (string)?]    
+        paramsOrFirst: { id: string, code?: string, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: Record<string, string> | string, position?: number, updatedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (Record<string, string> | string)?, (GoogleSignals[])?, (string)?, (boolean)?, (LegalBasis)?, (Record<string, string> | string)?, (number)?, (string)?, (string)?]    
     ): Promise<Models.Purpose> {
-        let params: { id: string, code?: string, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: object, position?: number, updatedAt?: string };
+        let params: { id: string, code?: string, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: Record<string, string> | string, position?: number, updatedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, code?: string, createdAt?: string, description?: object, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: object, position?: number, updatedAt?: string };
+            params = (paramsOrFirst || {}) as { id: string, code?: string, createdAt?: string, description?: Record<string, string> | string, googleSignals?: GoogleSignals[], idBody?: string, isActive?: boolean, legalBasis?: LegalBasis, name?: Record<string, string> | string, position?: number, updatedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 code: rest[0] as string,
                 createdAt: rest[1] as string,
-                description: rest[2] as object,
+                description: rest[2] as Record<string, string> | string,
                 googleSignals: rest[3] as GoogleSignals[],
                 idBody: rest[4] as string,
                 isActive: rest[5] as boolean,
                 legalBasis: rest[6] as LegalBasis,
-                name: rest[7] as object,
+                name: rest[7] as Record<string, string> | string,
                 position: rest[8] as number,
-                updatedAt: rest[9] as string            
+                updatedAt: rest[9] as string,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -1080,12 +1165,13 @@ export class ConsentManagerRegistry {
         const name = params.name;
         const position = params.position;
         const updatedAt = params.updatedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/purposes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -1120,7 +1206,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1255,78 +1345,33 @@ export class ConsentManagerRegistry {
 
         const apiPath = '/v1/consent-manager/vendors';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof category !== 'undefined') {
-            apiPayload['category'] = category;
-        }
-        if (typeof company !== 'undefined') {
-            apiPayload['company'] = company;
-        }
-        if (typeof address !== 'undefined') {
-            apiPayload['address'] = address;
-        }
-        if (typeof country !== 'undefined') {
-            apiPayload['country'] = country;
-        }
-        if (typeof privacyPolicyUrl !== 'undefined') {
-            apiPayload['privacy_policy_url'] = privacyPolicyUrl;
-        }
-        if (typeof dpaUrl !== 'undefined') {
-            apiPayload['dpa_url'] = dpaUrl;
-        }
-        if (typeof thirdCountryTransfer !== 'undefined') {
-            apiPayload['third_country_transfer'] = thirdCountryTransfer;
-        }
-        if (typeof transferBasis !== 'undefined') {
-            apiPayload['transfer_basis'] = transferBasis;
-        }
-        if (typeof registryKey !== 'undefined') {
-            apiPayload['registry_key'] = registryKey;
-        }
-        if (typeof logo !== 'undefined') {
-            apiPayload['logo'] = logo;
-        }
-        if (typeof legalBasisOverride !== 'undefined') {
-            apiPayload['legal_basis_override'] = legalBasisOverride;
-        }
-        if (typeof catalogKey !== 'undefined') {
-            apiPayload['catalog_key'] = catalogKey;
-        }
-        if (typeof catalogVersion !== 'undefined') {
-            apiPayload['catalog_version'] = catalogVersion;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof isActive !== 'undefined') {
-            apiPayload['is_active'] = isActive;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "name", name);
+        Client.appendQuery(uri, "category", category);
+        Client.appendQuery(uri, "company", company);
+        Client.appendQuery(uri, "address", address);
+        Client.appendQuery(uri, "country", country);
+        Client.appendQuery(uri, "privacy_policy_url", privacyPolicyUrl);
+        Client.appendQuery(uri, "dpa_url", dpaUrl);
+        Client.appendQuery(uri, "third_country_transfer", thirdCountryTransfer);
+        Client.appendQuery(uri, "transfer_basis", transferBasis);
+        Client.appendQuery(uri, "registry_key", registryKey);
+        Client.appendQuery(uri, "logo", logo);
+        Client.appendQuery(uri, "legal_basis_override", legalBasisOverride);
+        Client.appendQuery(uri, "catalog_key", catalogKey);
+        Client.appendQuery(uri, "catalog_version", catalogVersion);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "is_active", isActive);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1350,7 +1395,7 @@ export class ConsentManagerRegistry {
      * @param {string} params.company - The legal entity behind the tool, as the banner names it.
      * @param {string} params.country - The company's country, ISO 3166-1 alpha-2.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} params.dpaUrl - Where the vendor's data processing terms are published, if anywhere.
      * @param {string[]} params.hosts - The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them.
      * @param {string} params.id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
@@ -1361,14 +1406,19 @@ export class ConsentManagerRegistry {
      * @param {string} params.privacyPolicyUrl - The vendor's own privacy policy, linked from the banner.
      * @param {string[]} params.purposes - The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422.
      * @param {string} params.registryKey - The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists.
-     * @param {object} params.retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {boolean} params.thirdCountryTransfer - Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default.
      * @param {string} params.transferBasis - What a third-country transfer rests on, in the words the banner shows.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      */
-    consentManagerVendorsCreate(params: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string }): Promise<Models.Vendor>;
+    consentManagerVendorsCreate(params: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string }): Promise<Models.Vendor>;
     /**
      * Declare a vendor the catalogue does not carry. `code` and `name` are owed; `purposes` names the purpose codes it serves — a vendor with none cannot be published.
      *
@@ -1382,7 +1432,7 @@ export class ConsentManagerRegistry {
      * @param {string} company - The legal entity behind the tool, as the banner names it.
      * @param {string} country - The company's country, ISO 3166-1 alpha-2.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} dpaUrl - Where the vendor's data processing terms are published, if anywhere.
      * @param {string[]} hosts - The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them.
      * @param {string} id - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
@@ -1393,23 +1443,28 @@ export class ConsentManagerRegistry {
      * @param {string} privacyPolicyUrl - The vendor's own privacy policy, linked from the banner.
      * @param {string[]} purposes - The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422.
      * @param {string} registryKey - The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists.
-     * @param {object} retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {boolean} thirdCountryTransfer - Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default.
      * @param {string} transferBasis - What a third-country transfer rests on, in the words the banner shows.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerVendorsCreate(code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string): Promise<Models.Vendor>;
+    consentManagerVendorsCreate(code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string): Promise<Models.Vendor>;
     consentManagerVendorsCreate(
-        paramsOrFirst: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (string[])?, (string)?, (string)?, (string)?, (object)?, (string)?, (string[])?, (string)?, (boolean)?, (LegalBasisOverride)?, (string)?, (number)?, (string)?, (string[])?, (string)?, (object)?, (boolean)?, (string)?, (string)?]    
+        paramsOrFirst: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (string[])?, (string)?, (string)?, (string)?, (Record<string, string> | string)?, (string)?, (string[])?, (string)?, (boolean)?, (LegalBasisOverride)?, (string)?, (number)?, (string)?, (string[])?, (string)?, (Record<string, string> | string)?, (boolean)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.Vendor> {
-        let params: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string };
+        let params: { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string };
+            params = (paramsOrFirst || {}) as { code: string, name: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], id?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
@@ -1422,7 +1477,7 @@ export class ConsentManagerRegistry {
                 company: rest[6] as string,
                 country: rest[7] as string,
                 createdAt: rest[8] as string,
-                description: rest[9] as object,
+                description: rest[9] as Record<string, string> | string,
                 dpaUrl: rest[10] as string,
                 hosts: rest[11] as string[],
                 id: rest[12] as string,
@@ -1433,10 +1488,11 @@ export class ConsentManagerRegistry {
                 privacyPolicyUrl: rest[17] as string,
                 purposes: rest[18] as string[],
                 registryKey: rest[19] as string,
-                retentionNote: rest[20] as object,
+                retentionNote: rest[20] as Record<string, string> | string,
                 thirdCountryTransfer: rest[21] as boolean,
                 transferBasis: rest[22] as string,
-                updatedAt: rest[23] as string            
+                updatedAt: rest[23] as string,
+                idempotencyKey: rest[24] as string            
             };
         }
         
@@ -1465,6 +1521,7 @@ export class ConsentManagerRegistry {
         const thirdCountryTransfer = params.thirdCountryTransfer;
         const transferBasis = params.transferBasis;
         const updatedAt = params.updatedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -1553,7 +1610,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1568,43 +1629,60 @@ export class ConsentManagerRegistry {
      * Removes the vendor, its cookies and its purpose links. Published versions keep naming it — they are frozen.
      *
      * @param {string} params.id - The vendor.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    consentManagerVendorsDelete(params: { id: string }): Promise<{}>;
+    consentManagerVendorsDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Removes the vendor, its cookies and its purpose links. Published versions keep naming it — they are frozen.
      *
      * @param {string} id - The vendor.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerVendorsDelete(id: string): Promise<{}>;
+    consentManagerVendorsDelete(id: string, idempotencyKey?: string): Promise<{}>;
     consentManagerVendorsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1651,11 +1729,12 @@ export class ConsentManagerRegistry {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1679,7 +1758,7 @@ export class ConsentManagerRegistry {
      * @param {string} params.company - The legal entity behind the tool, as the banner names it.
      * @param {string} params.country - The company's country, ISO 3166-1 alpha-2.
      * @param {string} params.createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} params.description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} params.dpaUrl - Where the vendor's data processing terms are published, if anywhere.
      * @param {string[]} params.hosts - The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them.
      * @param {string} params.idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
@@ -1691,14 +1770,19 @@ export class ConsentManagerRegistry {
      * @param {string} params.privacyPolicyUrl - The vendor's own privacy policy, linked from the banner.
      * @param {string[]} params.purposes - The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422.
      * @param {string} params.registryKey - The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists.
-     * @param {object} params.retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} params.retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {boolean} params.thirdCountryTransfer - Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default.
      * @param {string} params.transferBasis - What a third-country transfer rests on, in the words the banner shows.
      * @param {string} params.updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      */
-    consentManagerVendorsUpdate(params: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string }): Promise<Models.Vendor>;
+    consentManagerVendorsUpdate(params: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string }): Promise<Models.Vendor>;
     /**
      * Partial update. `purposes`, when sent as a list, replaces the vendor's purposes; null leaves them. The code may be sent only unchanged. A whole form echoed back — the stored id, timestamps and provenance included — is accepted, and a null for a field with a default restores the default.
      *
@@ -1712,7 +1796,7 @@ export class ConsentManagerRegistry {
      * @param {string} company - The legal entity behind the tool, as the banner names it.
      * @param {string} country - The company's country, ISO 3166-1 alpha-2.
      * @param {string} createdAt - As a form echoes it. Ignored — server-set.
-     * @param {object} description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} description - What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {string} dpaUrl - Where the vendor's data processing terms are published, if anywhere.
      * @param {string[]} hosts - The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them.
      * @param {string} idBody - The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`.
@@ -1724,23 +1808,28 @@ export class ConsentManagerRegistry {
      * @param {string} privacyPolicyUrl - The vendor's own privacy policy, linked from the banner.
      * @param {string[]} purposes - The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422.
      * @param {string} registryKey - The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists.
-     * @param {object} retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
+     * @param {Record<string, string> | string} retentionNote - How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }.
      * @param {boolean} thirdCountryTransfer - Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default.
      * @param {string} transferBasis - What a third-country transfer rests on, in the words the banner shows.
      * @param {string} updatedAt - As a form echoes it. Ignored — server-set.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Vendor>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    consentManagerVendorsUpdate(id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string): Promise<Models.Vendor>;
+    consentManagerVendorsUpdate(id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string): Promise<Models.Vendor>;
     consentManagerVendorsUpdate(
-        paramsOrFirst: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (string)?, (string[])?, (string)?, (string)?, (string)?, (string)?, (object)?, (string)?, (string[])?, (string)?, (boolean)?, (LegalBasisOverride)?, (string)?, (string)?, (number)?, (string)?, (string[])?, (string)?, (object)?, (boolean)?, (string)?, (string)?]    
+        paramsOrFirst: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?, (string[])?, (string)?, (string)?, (string)?, (string)?, (Record<string, string> | string)?, (string)?, (string[])?, (string)?, (boolean)?, (LegalBasisOverride)?, (string)?, (string)?, (number)?, (string)?, (string[])?, (string)?, (Record<string, string> | string)?, (boolean)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.Vendor> {
-        let params: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string };
+        let params: { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: object, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: object, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string };
+            params = (paramsOrFirst || {}) as { id: string, address?: string, catalogKey?: string, catalogVersion?: string, category?: string, chains?: string[], code?: string, company?: string, country?: string, createdAt?: string, description?: Record<string, string> | string, dpaUrl?: string, hosts?: string[], idBody?: string, isActive?: boolean, legalBasisOverride?: LegalBasisOverride, logo?: string, name?: string, position?: number, privacyPolicyUrl?: string, purposes?: string[], registryKey?: string, retentionNote?: Record<string, string> | string, thirdCountryTransfer?: boolean, transferBasis?: string, updatedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -1753,7 +1842,7 @@ export class ConsentManagerRegistry {
                 company: rest[6] as string,
                 country: rest[7] as string,
                 createdAt: rest[8] as string,
-                description: rest[9] as object,
+                description: rest[9] as Record<string, string> | string,
                 dpaUrl: rest[10] as string,
                 hosts: rest[11] as string[],
                 idBody: rest[12] as string,
@@ -1765,10 +1854,11 @@ export class ConsentManagerRegistry {
                 privacyPolicyUrl: rest[18] as string,
                 purposes: rest[19] as string[],
                 registryKey: rest[20] as string,
-                retentionNote: rest[21] as object,
+                retentionNote: rest[21] as Record<string, string> | string,
                 thirdCountryTransfer: rest[22] as boolean,
                 transferBasis: rest[23] as string,
-                updatedAt: rest[24] as string            
+                updatedAt: rest[24] as string,
+                idempotencyKey: rest[25] as string            
             };
         }
         
@@ -1798,12 +1888,13 @@ export class ConsentManagerRegistry {
         const thirdCountryTransfer = params.thirdCountryTransfer;
         const transferBasis = params.transferBasis;
         const updatedAt = params.updatedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/consent-manager/vendors/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof address !== 'undefined') {
             apiPayload['address'] = address;
@@ -1883,7 +1974,11 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1907,6 +2002,7 @@ export class ConsentManagerRegistry {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1953,11 +2049,12 @@ export class ConsentManagerRegistry {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/consent-manager/vocabularies/{name}'.replace('{name}', String(name));
+        const apiPath = '/v1/consent-manager/vocabularies/{name}'.replace('{name}', encodeURIComponent(Client.simpleValue(name)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

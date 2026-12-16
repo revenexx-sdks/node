@@ -13,6 +13,7 @@ const result = await audiencesAudiences.audiencesAudiencesFreeze({
     code: '', // optional
     description: '', // optional
     labels: {}, // optional
-    targetId: '' // optional
+    targetId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

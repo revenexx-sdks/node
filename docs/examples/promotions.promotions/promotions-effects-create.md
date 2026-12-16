@@ -28,6 +28,7 @@ const result = await promotionsPromotions.promotionsEffectsCreate({
     targetScope: sdk.TargetScope.UnitPrice, // optional
     unitChoice: sdk.UnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage // optional
+    valueType: sdk.ValueType.Percentage, // optional
+    idempotencyKey: '' // optional
 });
 ```

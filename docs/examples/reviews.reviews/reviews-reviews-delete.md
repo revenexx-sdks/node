@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
 const result = await reviewsReviews.reviewsReviewsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

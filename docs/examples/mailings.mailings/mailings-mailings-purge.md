@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const mailingsMailings = new sdk.MailingsMailings(client);
 
-const result = await mailingsMailings.mailingsMailingsPurge();
+const result = await mailingsMailings.mailingsMailingsPurge({
+    idempotencyKey: '' // optional
+});
 ```

@@ -10,6 +10,7 @@ const paymentsLedger = new sdk.PaymentsLedger(client);
 
 const result = await paymentsLedger.paymentsRefund({
     id: '',
-    reason: 'Buyer cancelled by phone' // optional
+    reason: 'Buyer cancelled by phone', // optional
+    idempotencyKey: '' // optional
 });
 ```

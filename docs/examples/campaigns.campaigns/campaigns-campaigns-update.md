@@ -29,6 +29,7 @@ const result = await campaignsCampaigns.campaignsCampaignsUpdate({
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.CampaignsCampaignsCreateStatus.Draft, // optional
     tags: null, // optional
-    utmCampaign: '' // optional
+    utmCampaign: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

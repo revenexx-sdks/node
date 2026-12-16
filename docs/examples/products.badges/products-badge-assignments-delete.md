@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsBadges = new sdk.ProductsBadges(client);
 
 const result = await productsBadges.productsBadgeAssignmentsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationPublishPending({
-    rating: 1
+    rating: 1,
+    idempotencyKey: '' // optional
 });
 ```

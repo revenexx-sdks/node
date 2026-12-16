@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsCoverage = new sdk.SalesRepsCoverage(client);
 
 const result = await salesRepsCoverage.salesRepsAssignmentsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -14,6 +14,7 @@ const result = await reviewsRequests.reviewsRequestsIssue({
     journeyRef: '', // optional
     locale: '', // optional
     market: '', // optional
-    productIds: [] // optional
+    productIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

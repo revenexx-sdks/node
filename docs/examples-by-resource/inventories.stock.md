@@ -21,7 +21,8 @@ const result = await inventoriesStock.inventoriesAdjust({
     productId: '', // optional
     quantity: -3, // optional
     reason: 'Stocktake 2026-03, two units damaged', // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -44,7 +45,8 @@ const result = await inventoriesStock.inventoriesAvailability({
     locationCode: 'main', // optional
     productId: '', // optional
     quantity: 1, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -114,7 +116,8 @@ const result = await inventoriesStock.inventoriesAvailabilityStatesCreate({
     }, // optional
     orderable: true, // optional
     position: 1, // optional
-    tone: sdk.AvailabilityStateTone.Info // optional
+    tone: sdk.AvailabilityStateTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -133,7 +136,8 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesAvailabilityStatesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -188,7 +192,8 @@ const result = await inventoriesStock.inventoriesAvailabilityStatesUpdate({
     orderable: true, // optional
     position: 1, // optional
     title: 'On order', // optional
-    tone: sdk.AvailabilityStateTone.Info // optional
+    tone: sdk.AvailabilityStateTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -264,7 +269,8 @@ const result = await inventoriesStock.inventoriesReceive({
     productId: '', // optional
     quantity: 12, // optional
     reason: 'Delivery note 4711', // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -300,7 +306,8 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesReorderScan({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -327,7 +334,8 @@ const result = await inventoriesStock.inventoriesRestock({
     quantity: 1, // optional
     reason: 'Return: wrong size', // optional
     restock: true, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -393,7 +401,8 @@ const result = await inventoriesStock.inventoriesStockCreate({
     }, // optional
     productId: '', // optional
     reorderPoint: 10, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -413,7 +422,8 @@ const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesStockMigrateProducts({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -432,7 +442,8 @@ const client = new sdk.Client()
 const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesStockDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -479,7 +490,8 @@ const result = await inventoriesStock.inventoriesStockUpdate({
     }, // optional
     productId: '', // optional
     reorderPoint: 10, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -500,7 +512,8 @@ const inventoriesStock = new sdk.InventoriesStock(client);
 const result = await inventoriesStock.inventoriesStockAdjust({
     id: '',
     quantity: -3,
-    reason: 'Stocktake 2026-03, two units damaged' // optional
+    reason: 'Stocktake 2026-03, two units damaged', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

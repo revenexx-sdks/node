@@ -17,6 +17,7 @@ const result = await adsLinks.adsLinksUpdate({
     externalRefs: null, // optional
     metadata: null, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```

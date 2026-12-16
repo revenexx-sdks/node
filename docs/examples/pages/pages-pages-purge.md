@@ -10,6 +10,7 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesPurge({
     id: '',
-    actor: {} // optional
+    actor: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

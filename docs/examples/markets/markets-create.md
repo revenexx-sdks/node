@@ -20,6 +20,8 @@ const result = await markets.marketsCreate({
     position: 0, // optional
     shipFromCountry: 'DE', // optional
     shipFromCountryReview: false, // optional
-    status: sdk.MarketStatus.Active // optional
+    status: sdk.MarketStatus.Active, // optional
+    seller: 'northwind-gmbh', // optional
+    idempotencyKey: '' // optional
 });
 ```

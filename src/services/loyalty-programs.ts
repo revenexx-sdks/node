@@ -123,66 +123,29 @@ export class LoyaltyPrograms {
 
         const apiPath = '/v1/loyalty/programs';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof trashed !== 'undefined') {
-            apiPayload['trashed'] = trashed;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof description !== 'undefined') {
-            apiPayload['description'] = description;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof holder !== 'undefined') {
-            apiPayload['holder'] = holder;
-        }
-        if (typeof currency !== 'undefined') {
-            apiPayload['currency'] = currency;
-        }
-        if (typeof period !== 'undefined') {
-            apiPayload['period'] = period;
-        }
-        if (typeof autoEnroll !== 'undefined') {
-            apiPayload['auto_enroll'] = autoEnroll;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof memberCount !== 'undefined') {
-            apiPayload['member_count'] = memberCount;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof deletedBy !== 'undefined') {
-            apiPayload['deleted_by'] = deletedBy;
-        }
-        if (typeof deletedById !== 'undefined') {
-            apiPayload['deleted_by_id'] = deletedById;
-        }
-        if (typeof trashBatch !== 'undefined') {
-            apiPayload['trash_batch'] = trashBatch;
-        }
-        if (typeof purgeBlockedReason !== 'undefined') {
-            apiPayload['purge_blocked_reason'] = purgeBlockedReason;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "trashed", trashed);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "description", description);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "holder", holder);
+        Client.appendQuery(uri, "currency", currency);
+        Client.appendQuery(uri, "period", period);
+        Client.appendQuery(uri, "auto_enroll", autoEnroll);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "member_count", memberCount);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "deleted_by", deletedBy);
+        Client.appendQuery(uri, "deleted_by_id", deletedById);
+        Client.appendQuery(uri, "trash_batch", trashBatch);
+        Client.appendQuery(uri, "purge_blocked_reason", purgeBlockedReason);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -209,10 +172,15 @@ export class LoyaltyPrograms {
      * @param {Period} params.period - The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year.
      * @param {any} params.sourceData - The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it.
      * @param {string} params.sourceSyncedAt - When a sync last wrote this record from its source system. Null for a record only ever kept here.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.LoyaltyProgram>}
      */
-    loyaltyProgramsCreate(params: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string }): Promise<Models.LoyaltyProgram>;
+    loyaltyProgramsCreate(params: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.LoyaltyProgram>;
     /**
      *
      * @param {LoyaltyProgramsCreateKind} kind - `points` (points per order, rewards) or `turnover_bonus` (a yearly bonus agreement per company). Fixed once created.
@@ -229,19 +197,24 @@ export class LoyaltyPrograms {
      * @param {Period} period - The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year.
      * @param {any} sourceData - The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it.
      * @param {string} sourceSyncedAt - When a sync last wrote this record from its source system. Null for a record only ever kept here.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.LoyaltyProgram>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsCreate(kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string): Promise<Models.LoyaltyProgram>;
+    loyaltyProgramsCreate(kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.LoyaltyProgram>;
     loyaltyProgramsCreate(
-        paramsOrFirst: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string } | LoyaltyProgramsCreateKind,
-        ...rest: [(any)?, (boolean)?, (boolean)?, (string)?, (string)?, (string)?, (string)?, (any)?, (Holder)?, (any)?, (Period)?, (any)?, (string)?]    
+        paramsOrFirst: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string } | LoyaltyProgramsCreateKind,
+        ...rest: [(any)?, (boolean)?, (boolean)?, (string)?, (string)?, (string)?, (string)?, (any)?, (Holder)?, (any)?, (Period)?, (any)?, (string)?, (string)?]    
     ): Promise<Models.LoyaltyProgram> {
-        let params: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string };
+        let params: { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('kind' in paramsOrFirst || 'labels' in paramsOrFirst || 'active' in paramsOrFirst || 'autoEnroll' in paramsOrFirst || 'code' in paramsOrFirst || 'currency' in paramsOrFirst || 'description' in paramsOrFirst || 'externalId' in paramsOrFirst || 'externalRefs' in paramsOrFirst || 'holder' in paramsOrFirst || 'metadata' in paramsOrFirst || 'period' in paramsOrFirst || 'sourceData' in paramsOrFirst || 'sourceSyncedAt' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('kind' in paramsOrFirst || 'labels' in paramsOrFirst || 'active' in paramsOrFirst || 'autoEnroll' in paramsOrFirst || 'code' in paramsOrFirst || 'currency' in paramsOrFirst || 'description' in paramsOrFirst || 'externalId' in paramsOrFirst || 'externalRefs' in paramsOrFirst || 'holder' in paramsOrFirst || 'metadata' in paramsOrFirst || 'period' in paramsOrFirst || 'sourceData' in paramsOrFirst || 'sourceSyncedAt' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { kind: LoyaltyProgramsCreateKind, labels: any, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 kind: paramsOrFirst as LoyaltyProgramsCreateKind,
@@ -257,7 +230,8 @@ export class LoyaltyPrograms {
                 metadata: rest[9] as any,
                 period: rest[10] as Period,
                 sourceData: rest[11] as any,
-                sourceSyncedAt: rest[12] as string            
+                sourceSyncedAt: rest[12] as string,
+                idempotencyKey: rest[13] as string            
             };
         }
         
@@ -275,6 +249,7 @@ export class LoyaltyPrograms {
         const period = params.period;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof kind === 'undefined') {
             throw new RevenexxException('Missing required parameter: "kind"');
@@ -330,7 +305,11 @@ export class LoyaltyPrograms {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -344,16 +323,53 @@ export class LoyaltyPrograms {
     /**
      * Every programme in the trash is deleted for good on its own terms. One that something still blocks stays in the trash and is named with its reason, so a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashEmptyResult>}
      */
-    loyaltyProgramsEmptyTrash(): Promise<Models.TrashEmptyResult> {
+    loyaltyProgramsEmptyTrash(params?: { idempotencyKey?: string }): Promise<Models.TrashEmptyResult>;
+    /**
+     * Every programme in the trash is deleted for good on its own terms. One that something still blocks stays in the trash and is named with its reason, so a partial success says exactly what remained. Not for a storefront contact.
+     *
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.TrashEmptyResult>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    loyaltyProgramsEmptyTrash(idempotencyKey?: string): Promise<Models.TrashEmptyResult>;
+    loyaltyProgramsEmptyTrash(
+        paramsOrFirst?: { idempotencyKey?: string } | string    
+    ): Promise<Models.TrashEmptyResult> {
+        let params: { idempotencyKey?: string };
+        
+        if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { idempotencyKey?: string };
+        } else {
+            params = {
+                idempotencyKey: paramsOrFirst as string            
+            };
+        }
+        
+        const idempotencyKey = params.idempotencyKey;
+
 
         const apiPath = '/v1/loyalty/programs/trash/empty';
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -367,16 +383,53 @@ export class LoyaltyPrograms {
     /**
      * What the nightly purge does, callable by hand: every programme in the trash for longer than the tenant trash retention (90 days unless the tenant set another) is deleted for good through the same rules as a second delete. A blocked one stays and carries its reason. When the retention cannot be read, nothing is deleted. Also the cron schedule.
      *
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashPurgeResult>}
      */
-    loyaltyProgramsPurge(): Promise<Models.TrashPurgeResult> {
+    loyaltyProgramsPurge(params?: { idempotencyKey?: string }): Promise<Models.TrashPurgeResult>;
+    /**
+     * What the nightly purge does, callable by hand: every programme in the trash for longer than the tenant trash retention (90 days unless the tenant set another) is deleted for good through the same rules as a second delete. A blocked one stays and carries its reason. When the retention cannot be read, nothing is deleted. Also the cron schedule.
+     *
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.TrashPurgeResult>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    loyaltyProgramsPurge(idempotencyKey?: string): Promise<Models.TrashPurgeResult>;
+    loyaltyProgramsPurge(
+        paramsOrFirst?: { idempotencyKey?: string } | string    
+    ): Promise<Models.TrashPurgeResult> {
+        let params: { idempotencyKey?: string };
+        
+        if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { idempotencyKey?: string };
+        } else {
+            params = {
+                idempotencyKey: paramsOrFirst as string            
+            };
+        }
+        
+        const idempotencyKey = params.idempotencyKey;
+
 
         const apiPath = '/v1/loyalty/programs/trash/purge';
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -391,43 +444,60 @@ export class LoyaltyPrograms {
      * The first DELETE moves the programme into the trash: it stays, with everything hanging off it, and counts nowhere until it is restored. A programme with members or agreements is refused (`trash_blocked`, blocker `has_members`) — deactivate it instead. Its tiers and rewards go into the trash with it and come back with it. A DELETE on a programme already in the trash deletes it for good — refused while something still needs it, and not for a storefront contact.
      *
      * @param {string} params.id - The row id, as it came back from the list.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashDeleteResult>}
      */
-    loyaltyProgramsDelete(params: { id: string }): Promise<Models.TrashDeleteResult>;
+    loyaltyProgramsDelete(params: { id: string, idempotencyKey?: string }): Promise<Models.TrashDeleteResult>;
     /**
      * The first DELETE moves the programme into the trash: it stays, with everything hanging off it, and counts nowhere until it is restored. A programme with members or agreements is refused (`trash_blocked`, blocker `has_members`) — deactivate it instead. Its tiers and rewards go into the trash with it and come back with it. A DELETE on a programme already in the trash deletes it for good — refused while something still needs it, and not for a storefront contact.
      *
      * @param {string} id - The row id, as it came back from the list.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashDeleteResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsDelete(id: string): Promise<Models.TrashDeleteResult>;
+    loyaltyProgramsDelete(id: string, idempotencyKey?: string): Promise<Models.TrashDeleteResult>;
     loyaltyProgramsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.TrashDeleteResult> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -472,11 +542,12 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -504,10 +575,15 @@ export class LoyaltyPrograms {
      * @param {Period} params.period - The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year.
      * @param {any} params.sourceData - The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it.
      * @param {string} params.sourceSyncedAt - When a sync last wrote this record from its source system. Null for a record only ever kept here.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.LoyaltyProgram>}
      */
-    loyaltyProgramsUpdate(params: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string }): Promise<Models.LoyaltyProgram>;
+    loyaltyProgramsUpdate(params: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.LoyaltyProgram>;
     /**
      *
      * @param {string} id - The row id, as it came back from the list.
@@ -525,19 +601,24 @@ export class LoyaltyPrograms {
      * @param {Period} period - The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year.
      * @param {any} sourceData - The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it.
      * @param {string} sourceSyncedAt - When a sync last wrote this record from its source system. Null for a record only ever kept here.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.LoyaltyProgram>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsUpdate(id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string): Promise<Models.LoyaltyProgram>;
+    loyaltyProgramsUpdate(id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.LoyaltyProgram>;
     loyaltyProgramsUpdate(
-        paramsOrFirst: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string } | string,
-        ...rest: [(boolean)?, (boolean)?, (string)?, (string)?, (string)?, (string)?, (any)?, (Holder)?, (LoyaltyProgramsCreateKind)?, (any)?, (any)?, (Period)?, (any)?, (string)?]    
+        paramsOrFirst: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (boolean)?, (string)?, (string)?, (string)?, (string)?, (any)?, (Holder)?, (LoyaltyProgramsCreateKind)?, (any)?, (any)?, (Period)?, (any)?, (string)?, (string)?]    
     ): Promise<Models.LoyaltyProgram> {
-        let params: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string };
+        let params: { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, autoEnroll?: boolean, code?: string, currency?: string, description?: string, externalId?: string, externalRefs?: any, holder?: Holder, kind?: LoyaltyProgramsCreateKind, labels?: any, metadata?: any, period?: Period, sourceData?: any, sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -554,7 +635,8 @@ export class LoyaltyPrograms {
                 metadata: rest[10] as any,
                 period: rest[11] as Period,
                 sourceData: rest[12] as any,
-                sourceSyncedAt: rest[13] as string            
+                sourceSyncedAt: rest[13] as string,
+                idempotencyKey: rest[14] as string            
             };
         }
         
@@ -573,12 +655,13 @@ export class LoyaltyPrograms {
         const period = params.period;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -625,7 +708,11 @@ export class LoyaltyPrograms {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -672,11 +759,12 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/checklist'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/checklist'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -723,11 +811,12 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/figures'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/figures'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -795,26 +884,17 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/near-next-tier'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/near-next-tier'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
-        if (typeof period !== 'undefined') {
-            apiPayload['period'] = period;
-        }
-        if (typeof gap !== 'undefined') {
-            apiPayload['gap'] = gap;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "period", period);
+        Client.appendQuery(uri, "gap", gap);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -830,43 +910,55 @@ export class LoyaltyPrograms {
      *
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {string} params.period - The calendar year, e.g. 2027.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    loyaltyProgramsOpenPeriod(params: { id: string, period?: string }): Promise<{}>;
+    loyaltyProgramsOpenPeriod(params: { id: string, period?: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Opens one agreement per active member for the year (default: this year), each with its base derived from last year. Members who already have one keep it.
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {string} period - The calendar year, e.g. 2027.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsOpenPeriod(id: string, period?: string): Promise<{}>;
+    loyaltyProgramsOpenPeriod(id: string, period?: string, idempotencyKey?: string): Promise<{}>;
     loyaltyProgramsOpenPeriod(
-        paramsOrFirst: { id: string, period?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { id: string, period?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<{}> {
-        let params: { id: string, period?: string };
+        let params: { id: string, period?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, period?: string };
+            params = (paramsOrFirst || {}) as { id: string, period?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                period: rest[0] as string            
+                period: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const period = params.period;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/open-period'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/open-period'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof period !== 'undefined') {
             apiPayload['period'] = period;
@@ -874,7 +966,11 @@ export class LoyaltyPrograms {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -930,17 +1026,14 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/preview'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/preview'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
-        if (typeof period !== 'undefined') {
-            apiPayload['period'] = period;
-        }
-        if (typeof gap !== 'undefined') {
-            apiPayload['gap'] = gap;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "period", period);
+        Client.appendQuery(uri, "gap", gap);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -955,43 +1048,60 @@ export class LoyaltyPrograms {
      * Clears the trash marks on the programme. Its parts were never touched, so they come back with it, in the state it was in. The same right as deleting.
      *
      * @param {string} params.id - The row id, as it came back from the list.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashRestoreResult>}
      */
-    loyaltyProgramsRestore(params: { id: string }): Promise<Models.TrashRestoreResult>;
+    loyaltyProgramsRestore(params: { id: string, idempotencyKey?: string }): Promise<Models.TrashRestoreResult>;
     /**
      * Clears the trash marks on the programme. Its parts were never touched, so they come back with it, in the state it was in. The same right as deleting.
      *
      * @param {string} id - The row id, as it came back from the list.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TrashRestoreResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsRestore(id: string): Promise<Models.TrashRestoreResult>;
+    loyaltyProgramsRestore(id: string, idempotencyKey?: string): Promise<Models.TrashRestoreResult>;
     loyaltyProgramsRestore(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.TrashRestoreResult> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/restore'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/restore'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1007,37 +1117,49 @@ export class LoyaltyPrograms {
      *
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    loyaltyProgramsStart(params: { id: string, data: object }): Promise<{}>;
+    loyaltyProgramsStart(params: { id: string, data: object, idempotencyKey?: string }): Promise<{}>;
     /**
      * Switches the programme on and says in words what happens now (members collect from now on; a turnover bonus needs its year opened). Refused while the checklist has a blocking item. Starting a running programme changes nothing and says so.
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyProgramsStart(id: string, data: object): Promise<{}>;
+    loyaltyProgramsStart(id: string, data: object, idempotencyKey?: string): Promise<{}>;
     loyaltyProgramsStart(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<{}> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -1046,7 +1168,7 @@ export class LoyaltyPrograms {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/programs/{id}/start'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/programs/{id}/start'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1054,7 +1176,11 @@ export class LoyaltyPrograms {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1109,18 +1235,13 @@ export class LoyaltyPrograms {
 
         const apiPath = '/v1/loyalty/summary';
         const apiPayload: Payload = {};
-        if (typeof lang !== 'undefined') {
-            apiPayload['lang'] = lang;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "lang", lang);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

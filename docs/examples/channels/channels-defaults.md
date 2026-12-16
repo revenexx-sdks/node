@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const channels = new sdk.Channels(client);
 
-const result = await channels.channelsDefaults();
+const result = await channels.channelsDefaults({
+    idempotencyKey: '' // optional
+});
 ```

@@ -13,6 +13,7 @@ const result = await tagManagerTags.tagManagerVariablesCreate({
     constantValue: null, // optional
     kind: sdk.TagManagerVariablesCreateKind.EventField, // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -65,6 +65,7 @@ const result = await productsCategories.productsCategoriesCreate({
             "de": "Akku-Bohrschrauber f\u00fcr Werkstatt und Baustelle."
         },
         "seo_title": "Cordless drills"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const quotesRanges = new sdk.QuotesRanges(client);
 
 const result = await quotesRanges.quotesRangesDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

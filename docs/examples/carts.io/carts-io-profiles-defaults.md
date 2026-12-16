@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const cartsIo = new sdk.CartsIo(client);
 
-const result = await cartsIo.cartsIoProfilesDefaults();
+const result = await cartsIo.cartsIoProfilesDefaults({
+    idempotencyKey: '' // optional
+});
 ```

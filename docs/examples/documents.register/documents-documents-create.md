@@ -41,6 +41,7 @@ const result = await documentsRegister.documentsDocumentsCreate({
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     storageAssetId: 'ast_8f2b1c4d9e', // optional
     totalAmount: 1284.5, // optional
-    visibility: sdk.DocumentVisibility.Customer // optional
+    visibility: sdk.DocumentVisibility.Customer, // optional
+    idempotencyKey: '' // optional
 });
 ```

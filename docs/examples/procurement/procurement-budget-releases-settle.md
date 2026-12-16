@@ -10,6 +10,7 @@ const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementBudgetReleasesSettle({
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 });
 ```

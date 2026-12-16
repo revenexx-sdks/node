@@ -74,21 +74,14 @@ export class Messaging {
 
         const apiPath = '/v1/messaging/audit';
         const apiPayload: Payload = {};
-        if (typeof resourceType !== 'undefined') {
-            apiPayload['resource_type'] = resourceType;
-        }
-        if (typeof resourceId !== 'undefined') {
-            apiPayload['resource_id'] = resourceId;
-        }
-        if (typeof subject !== 'undefined') {
-            apiPayload['subject'] = subject;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "resource_type", resourceType);
+        Client.appendQuery(uri, "resource_id", resourceId);
+        Client.appendQuery(uri, "subject", subject);
+        Client.appendQuery(uri, "limit", limit);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -136,12 +129,11 @@ export class Messaging {
 
         const apiPath = '/v1/messaging/bindings';
         const apiPayload: Payload = {};
-        if (typeof eventTopic !== 'undefined') {
-            apiPayload['event_topic'] = eventTopic;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "event_topic", eventTopic);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -268,7 +260,8 @@ nobody made a language decision about silently makes one.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -317,7 +310,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -370,11 +363,12 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -466,7 +460,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof channel !== 'undefined') {
             apiPayload['channel'] = channel;
@@ -492,7 +486,8 @@ nobody made a language decision about silently makes one.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -584,7 +579,7 @@ nobody made a language decision about silently makes one.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/bindings/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof channel !== 'undefined') {
             apiPayload['channel'] = channel;
@@ -610,7 +605,8 @@ nobody made a language decision about silently makes one.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -721,15 +717,12 @@ twenty-six providers' field specifications per market would be most of the respo
 
         const apiPath = '/v1/messaging/channel-credentials';
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
-        if (typeof markets !== 'undefined') {
-            apiPayload['markets'] = markets;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
+        Client.appendQuery(uri, "markets", markets);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -811,12 +804,10 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', encodeURIComponent(Client.simpleValue(channel)));
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
 
         const apiHeaders: { [header: string]: string } = {
         }
@@ -930,18 +921,17 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', encodeURIComponent(Client.simpleValue(channel)));
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
         if (typeof driver !== 'undefined') {
             apiPayload['driver'] = driver;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1053,18 +1043,17 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', String(channel));
+        const apiPath = '/v1/messaging/channel-credentials/{channel}'.replace('{channel}', encodeURIComponent(Client.simpleValue(channel)));
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
         if (typeof driver !== 'undefined') {
             apiPayload['driver'] = driver;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1154,14 +1143,13 @@ they had not.
             throw new RevenexxException('Missing required parameter: "channel"');
         }
 
-        const apiPath = '/v1/messaging/channel-credentials/{channel}/verify'.replace('{channel}', String(channel));
+        const apiPath = '/v1/messaging/channel-credentials/{channel}/verify'.replace('{channel}', encodeURIComponent(Client.simpleValue(channel)));
         const apiPayload: Payload = {};
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "market", market);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1189,6 +1177,7 @@ they had not.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1220,6 +1209,7 @@ they had not.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1356,7 +1346,8 @@ other key in the bag along with it.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1493,7 +1484,8 @@ other key in the bag along with it.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1547,12 +1539,11 @@ other key in the bag along with it.
 
         const apiPath = '/v1/messaging/layouts';
         const apiPayload: Payload = {};
-        if (typeof markets !== 'undefined') {
-            apiPayload['markets'] = markets;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "markets", markets);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1584,6 +1575,7 @@ other key in the bag along with it.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1636,11 +1628,12 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1691,11 +1684,12 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1774,11 +1768,12 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/layouts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1833,15 +1828,12 @@ other key in the bag along with it.
 
         const apiPath = '/v1/messaging/library';
         const apiPayload: Payload = {};
-        if (typeof channel !== 'undefined') {
-            apiPayload['channel'] = channel;
-        }
-        if (typeof locale !== 'undefined') {
-            apiPayload['locale'] = locale;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "channel", channel);
+        Client.appendQuery(uri, "locale", locale);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1902,15 +1894,12 @@ other key in the bag along with it.
 
         const apiPath = '/v1/messaging/messages';
         const apiPayload: Payload = {};
-        if (typeof channel !== 'undefined') {
-            apiPayload['channel'] = channel;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "channel", channel);
+        Client.appendQuery(uri, "status", status);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1961,11 +1950,12 @@ other key in the bag along with it.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/messages/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/messages/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2069,7 +2059,8 @@ still resolve. Anything named here wins over all of them.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2167,7 +2158,8 @@ up with are keyed that way.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2220,10 +2212,8 @@ up with are keyed that way.
 
         const apiPath = '/v1/messaging/push/subscriptions';
         const apiPayload: Payload = {};
-        if (typeof endpoint !== 'undefined') {
-            apiPayload['endpoint'] = endpoint;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "endpoint", endpoint);
 
         const apiHeaders: { [header: string]: string } = {
         }
@@ -2286,12 +2276,11 @@ up with are keyed that way.
 
         const apiPath = '/v1/messaging/push/subscriptions';
         const apiPayload: Payload = {};
-        if (typeof subscriberId !== 'undefined') {
-            apiPayload['subscriber_id'] = subscriberId;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "subscriber_id", subscriberId);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2315,13 +2304,13 @@ up with are keyed that way.
      * thousand rows and push to it a thousand times.
      *
      * @param {string} params.endpoint - 
-     * @param {object} params.keys - 
+     * @param {{ auth: string; p256dh: string }} params.keys - 
      * @param {string} params.subscriberId - 
      * @param {string} params.userAgent - 
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    pushSubscriptionStore(params: { endpoint: string, keys: object, subscriberId: string, userAgent?: string }): Promise<{}>;
+    pushSubscriptionStore(params: { endpoint: string, keys: { auth: string; p256dh: string }, subscriberId: string, userAgent?: string }): Promise<{}>;
     /**
      * Send what `PushManager.subscribe()` handed back — the endpoint and the
      * two keys — plus the id you know that person by. The VAPID public key the
@@ -2335,26 +2324,26 @@ up with are keyed that way.
      * thousand rows and push to it a thousand times.
      *
      * @param {string} endpoint - 
-     * @param {object} keys - 
+     * @param {{ auth: string; p256dh: string }} keys - 
      * @param {string} subscriberId - 
      * @param {string} userAgent - 
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    pushSubscriptionStore(endpoint: string, keys: object, subscriberId: string, userAgent?: string): Promise<{}>;
+    pushSubscriptionStore(endpoint: string, keys: { auth: string; p256dh: string }, subscriberId: string, userAgent?: string): Promise<{}>;
     pushSubscriptionStore(
-        paramsOrFirst: { endpoint: string, keys: object, subscriberId: string, userAgent?: string } | string,
-        ...rest: [(object)?, (string)?, (string)?]    
+        paramsOrFirst: { endpoint: string, keys: { auth: string; p256dh: string }, subscriberId: string, userAgent?: string } | string,
+        ...rest: [({ auth: string; p256dh: string })?, (string)?, (string)?]    
     ): Promise<{}> {
-        let params: { endpoint: string, keys: object, subscriberId: string, userAgent?: string };
+        let params: { endpoint: string, keys: { auth: string; p256dh: string }, subscriberId: string, userAgent?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { endpoint: string, keys: object, subscriberId: string, userAgent?: string };
+            params = (paramsOrFirst || {}) as { endpoint: string, keys: { auth: string; p256dh: string }, subscriberId: string, userAgent?: string };
         } else {
             params = {
                 endpoint: paramsOrFirst as string,
-                keys: rest[0] as object,
+                keys: rest[0] as { auth: string; p256dh: string },
                 subscriberId: rest[1] as string,
                 userAgent: rest[2] as string            
             };
@@ -2392,7 +2381,8 @@ up with are keyed that way.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2430,7 +2420,7 @@ up with are keyed that way.
      * @param {string} params.channel - 
      * @param {string} params.template - 
      * @param {string} params.to - 
-     * @param {object[]} params.attachments - Files travelling with the message. Base64 content, never a URL:
+     * @param {({ content?: string; content_type?: string | null; filename?: string | null })[]} params.attachments - Files travelling with the message. Base64 content, never a URL:
 fetching an address that arrives in a request body would make
 this service a request-forwarder inside the platform network —
 see App\Support\Attachment.
@@ -2465,10 +2455,11 @@ nothing there for a market to change.
 client retrying a request it built ten minutes ago is asking for
 the same send, and refusing it turns a late retry into a lost
 message.
+     * @param {string} params.idempotencyKey - Makes this send retry-safe. Opaque to the service — a ULID, a UUID, an order number; only its length is our business, because it is a unique index (191 characters, truncated beyond that). A repeat of the same key with the same body answers 200 with the message the first call produced; the same key with a DIFFERENT body answers 422 `idempotency_key_reuse`. The body is compared by a hash of its recursively key-sorted form, so a client that serialises from a hash map is not punished for the order its keys came out in.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    sendSend(params: { channel: string, template: string, to: string, attachments?: object[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string }): Promise<{}>;
+    sendSend(params: { channel: string, template: string, to: string, attachments?: ({ content?: string; content_type?: string | null; filename?: string | null })[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Renders a tenant template and dispatches it — now, at `send_at`, or at
      * the end of the tenant's quiet hours.
@@ -2496,7 +2487,7 @@ message.
      * @param {string} channel - 
      * @param {string} template - 
      * @param {string} to - 
-     * @param {object[]} attachments - Files travelling with the message. Base64 content, never a URL:
+     * @param {({ content?: string; content_type?: string | null; filename?: string | null })[]} attachments - Files travelling with the message. Base64 content, never a URL:
 fetching an address that arrives in a request body would make
 this service a request-forwarder inside the platform network —
 see App\Support\Attachment.
@@ -2531,30 +2522,32 @@ nothing there for a market to change.
 client retrying a request it built ten minutes ago is asking for
 the same send, and refusing it turns a late retry into a lost
 message.
+     * @param {string} idempotencyKey - Makes this send retry-safe. Opaque to the service — a ULID, a UUID, an order number; only its length is our business, because it is a unique index (191 characters, truncated beyond that). A repeat of the same key with the same body answers 200 with the message the first call produced; the same key with a DIFFERENT body answers 422 `idempotency_key_reuse`. The body is compared by a hash of its recursively key-sorted form, so a client that serialises from a hash map is not punished for the order its keys came out in.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    sendSend(channel: string, template: string, to: string, attachments?: object[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string): Promise<{}>;
+    sendSend(channel: string, template: string, to: string, attachments?: ({ content?: string; content_type?: string | null; filename?: string | null })[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string, idempotencyKey?: string): Promise<{}>;
     sendSend(
-        paramsOrFirst: { channel: string, template: string, to: string, attachments?: object[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string } | string,
-        ...rest: [(string)?, (string)?, (object[])?, (object)?, (boolean)?, (string)?, (string)?, (string)?]    
+        paramsOrFirst: { channel: string, template: string, to: string, attachments?: ({ content?: string; content_type?: string | null; filename?: string | null })[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (({ content?: string; content_type?: string | null; filename?: string | null })[])?, (object)?, (boolean)?, (string)?, (string)?, (string)?, (string)?]    
     ): Promise<{}> {
-        let params: { channel: string, template: string, to: string, attachments?: object[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string };
+        let params: { channel: string, template: string, to: string, attachments?: ({ content?: string; content_type?: string | null; filename?: string | null })[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { channel: string, template: string, to: string, attachments?: object[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string };
+            params = (paramsOrFirst || {}) as { channel: string, template: string, to: string, attachments?: ({ content?: string; content_type?: string | null; filename?: string | null })[], data?: object, draft?: boolean, locale?: string, market?: string, sendAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 channel: paramsOrFirst as string,
                 template: rest[0] as string,
                 to: rest[1] as string,
-                attachments: rest[2] as object[],
+                attachments: rest[2] as ({ content?: string; content_type?: string | null; filename?: string | null })[],
                 data: rest[3] as object,
                 draft: rest[4] as boolean,
                 locale: rest[5] as string,
                 market: rest[6] as string,
-                sendAt: rest[7] as string            
+                sendAt: rest[7] as string,
+                idempotencyKey: rest[8] as string            
             };
         }
         
@@ -2567,6 +2560,7 @@ message.
         const locale = params.locale;
         const market = params.market;
         const sendAt = params.sendAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof channel === 'undefined') {
             throw new RevenexxException('Missing required parameter: "channel"');
@@ -2610,7 +2604,11 @@ message.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2735,18 +2733,13 @@ claiming a month nobody has lived through.
 
         const apiPath = '/v1/messaging/stats';
         const apiPayload: Payload = {};
-        if (typeof days !== 'undefined') {
-            apiPayload['days'] = days;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "days", days);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2817,24 +2810,15 @@ claiming a month nobody has lived through.
 
         const apiPath = '/v1/messaging/suppressions';
         const apiPayload: Payload = {};
-        if (typeof channel !== 'undefined') {
-            apiPayload['channel'] = channel;
-        }
-        if (typeof scope !== 'undefined') {
-            apiPayload['scope'] = scope;
-        }
-        if (typeof reason !== 'undefined') {
-            apiPayload['reason'] = reason;
-        }
-        if (typeof address !== 'undefined') {
-            apiPayload['address'] = address;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "channel", channel);
+        Client.appendQuery(uri, "scope", scope);
+        Client.appendQuery(uri, "reason", reason);
+        Client.appendQuery(uri, "address", address);
+        Client.appendQuery(uri, "limit", limit);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2947,7 +2931,8 @@ claiming a month nobody has lived through.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3000,7 +2985,7 @@ claiming a month nobody has lived through.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3055,11 +3040,12 @@ claiming a month nobody has lived through.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/suppressions/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3118,15 +3104,12 @@ claiming a month nobody has lived through.
 
         const apiPath = '/v1/messaging/templates';
         const apiPayload: Payload = {};
-        if (typeof channel !== 'undefined') {
-            apiPayload['channel'] = channel;
-        }
-        if (typeof markets !== 'undefined') {
-            apiPayload['markets'] = markets;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "channel", channel);
+        Client.appendQuery(uri, "markets", markets);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3395,7 +3378,8 @@ unset one means is decided on read (Template::whatsappCategory).
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3448,7 +3432,7 @@ unset one means is decided on read (Template::whatsappCategory).
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -3509,11 +3493,12 @@ unset one means is decided on read (Template::whatsappCategory).
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3671,7 +3656,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof bodyHtml !== 'undefined') {
             apiPayload['body_html'] = bodyHtml;
@@ -3724,7 +3709,8 @@ stopped being true.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3882,7 +3868,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/messaging/templates/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof bodyHtml !== 'undefined') {
             apiPayload['body_html'] = bodyHtml;
@@ -3935,7 +3921,8 @@ stopped being true.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3991,7 +3978,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "templateId"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/publish'.replace('{templateId}', String(templateId));
+        const apiPath = '/v1/messaging/templates/{templateId}/publish'.replace('{templateId}', encodeURIComponent(Client.simpleValue(templateId)));
         const apiPayload: Payload = {};
         if (typeof note !== 'undefined') {
             apiPayload['note'] = note;
@@ -3999,7 +3986,8 @@ stopped being true.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4066,11 +4054,12 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "templateId"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions'.replace('{templateId}', String(templateId));
+        const apiPath = '/v1/messaging/templates/{templateId}/versions'.replace('{templateId}', encodeURIComponent(Client.simpleValue(templateId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4137,11 +4126,12 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}'.replace('{templateId}', String(templateId)).replace('{version}', String(version));
+        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}'.replace('{templateId}', encodeURIComponent(Client.simpleValue(templateId))).replace('{version}', encodeURIComponent(Client.simpleValue(version)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4204,7 +4194,7 @@ stopped being true.
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}/restore'.replace('{templateId}', String(templateId)).replace('{version}', String(version));
+        const apiPath = '/v1/messaging/templates/{templateId}/versions/{version}/restore'.replace('{templateId}', encodeURIComponent(Client.simpleValue(templateId))).replace('{version}', encodeURIComponent(Client.simpleValue(version)));
         const apiPayload: Payload = {};
         if (typeof publish !== 'undefined') {
             apiPayload['publish'] = publish;
@@ -4212,7 +4202,8 @@ stopped being true.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(

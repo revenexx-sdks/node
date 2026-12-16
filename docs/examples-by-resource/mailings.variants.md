@@ -45,7 +45,8 @@ const result = await mailingsVariants.mailingsVariantsCreate({
     previewText: '', // optional
     share: 1, // optional
     subject: '', // optional
-    templateKey: '' // optional
+    templateKey: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -64,7 +65,8 @@ const client = new sdk.Client()
 const mailingsVariants = new sdk.MailingsVariants(client);
 
 const result = await mailingsVariants.mailingsVariantsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -108,7 +110,8 @@ const result = await mailingsVariants.mailingsVariantsUpdate({
     previewText: '', // optional
     share: 1, // optional
     subject: '', // optional
-    templateKey: '' // optional
+    templateKey: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -128,6 +131,7 @@ const mailingsVariants = new sdk.MailingsVariants(client);
 
 const result = await mailingsVariants.mailingsVariantsWin({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

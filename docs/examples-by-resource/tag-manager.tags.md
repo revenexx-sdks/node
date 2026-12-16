@@ -78,7 +78,8 @@ const result = await tagManagerTags.tagManagerTagsCreate({
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -97,7 +98,8 @@ const client = new sdk.Client()
 const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTagsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -148,7 +150,8 @@ const result = await tagManagerTags.tagManagerTagsUpdate({
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -187,7 +190,8 @@ const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTagsTriggersAttach({
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -207,7 +211,8 @@ const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTagsTriggersDetach({
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -275,7 +280,8 @@ const result = await tagManagerTags.tagManagerTriggersCreate({
     conditions: {}, // optional
     eventName: '', // optional
     kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -294,7 +300,8 @@ const client = new sdk.Client()
 const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTriggersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -337,7 +344,8 @@ const result = await tagManagerTags.tagManagerTriggersUpdate({
     conditions: {}, // optional
     eventName: '', // optional
     kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -388,7 +396,8 @@ const result = await tagManagerTags.tagManagerVariablesCreate({
     constantValue: null, // optional
     kind: sdk.TagManagerVariablesCreateKind.EventField, // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -407,7 +416,8 @@ const client = new sdk.Client()
 const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerVariablesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -450,7 +460,8 @@ const result = await tagManagerTags.tagManagerVariablesUpdate({
     constantValue: null, // optional
     kind: sdk.TagManagerVariablesCreateKind.EventField, // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

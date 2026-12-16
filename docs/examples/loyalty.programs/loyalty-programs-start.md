@@ -10,6 +10,7 @@ const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsStart({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

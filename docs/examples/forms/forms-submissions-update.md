@@ -19,6 +19,7 @@ const result = await forms.formsSubmissionsUpdate({
     formSlug: 'contact', // optional
     metadata: {}, // optional
     source: '/contact', // optional
-    status: sdk.FormSubmissionStatus.New // optional
+    status: sdk.FormSubmissionStatus.New, // optional
+    idempotencyKey: '' // optional
 });
 ```

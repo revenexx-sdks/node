@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingServiceLevelsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

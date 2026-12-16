@@ -12,6 +12,7 @@ const result = await mailingsMailings.mailingsMailingsSchedule({
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: sdk.TimezoneMode.Tenant // optional
+    timezoneMode: sdk.TimezoneMode.Tenant, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -10,6 +10,7 @@ const quotesReleases = new sdk.QuotesReleases(client);
 
 const result = await quotesReleases.quotesReleasesRelease({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesSettingsSiteList();
+const result = await pages.pagesSettingsSiteList({
+    site: sdk.PageSite.Shop // optional
+});
 ```

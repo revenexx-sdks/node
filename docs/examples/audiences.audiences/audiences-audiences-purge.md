@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
-const result = await audiencesAudiences.audiencesAudiencesPurge();
+const result = await audiencesAudiences.audiencesAudiencesPurge({
+    idempotencyKey: '' // optional
+});
 ```

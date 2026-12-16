@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthEnrol({
-    enrolment: ''
+    enrolment: '',
+    idempotencyKey: '' // optional
 });
 ```

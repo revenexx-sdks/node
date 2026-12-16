@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const orders = new sdk.Orders(client);
 
 const result = await orders.ordersApprove({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

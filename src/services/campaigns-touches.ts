@@ -93,48 +93,23 @@ export class CampaignsTouches {
 
         const apiPath = '/v1/campaigns/touches';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof touchKey !== 'undefined') {
-            apiPayload['touch_key'] = touchKey;
-        }
-        if (typeof campaignId !== 'undefined') {
-            apiPayload['campaign_id'] = campaignId;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof ref !== 'undefined') {
-            apiPayload['ref'] = ref;
-        }
-        if (typeof variantId !== 'undefined') {
-            apiPayload['variant_id'] = variantId;
-        }
-        if (typeof contactId !== 'undefined') {
-            apiPayload['contact_id'] = contactId;
-        }
-        if (typeof sessionKey !== 'undefined') {
-            apiPayload['session_key'] = sessionKey;
-        }
-        if (typeof orderId !== 'undefined') {
-            apiPayload['order_id'] = orderId;
-        }
-        if (typeof market !== 'undefined') {
-            apiPayload['market'] = market;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "touch_key", touchKey);
+        Client.appendQuery(uri, "campaign_id", campaignId);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "ref", ref);
+        Client.appendQuery(uri, "variant_id", variantId);
+        Client.appendQuery(uri, "contact_id", contactId);
+        Client.appendQuery(uri, "session_key", sessionKey);
+        Client.appendQuery(uri, "order_id", orderId);
+        Client.appendQuery(uri, "market", market);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -148,34 +123,47 @@ export class CampaignsTouches {
     /**
      * A batch of at most 500 on-site impressions, on-site clicks and ad clicks. Each item is judged on its own; an item with a key already recorded is counted as a duplicate.
      *
-     * @param {object[]} params.touches - 
+     * @param {({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[]} params.touches - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    campaignsTouchesIngest(params: { touches: object[] }): Promise<{}>;
+    campaignsTouchesIngest(params: { touches: ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[], idempotencyKey?: string }): Promise<{}>;
     /**
      * A batch of at most 500 on-site impressions, on-site clicks and ad clicks. Each item is judged on its own; an item with a key already recorded is counted as a duplicate.
      *
-     * @param {object[]} touches - 
+     * @param {({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[]} touches - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    campaignsTouchesIngest(touches: object[]): Promise<{}>;
+    campaignsTouchesIngest(touches: ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[], idempotencyKey?: string): Promise<{}>;
     campaignsTouchesIngest(
-        paramsOrFirst: { touches: object[] } | object[]    
+        paramsOrFirst: { touches: ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[], idempotencyKey?: string } | ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[],
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { touches: object[] };
+        let params: { touches: ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[], idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('touches' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { touches: object[] };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('touches' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { touches: ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[], idempotencyKey?: string };
         } else {
             params = {
-                touches: paramsOrFirst as object[]            
+                touches: paramsOrFirst as ({ at?: string; campaign_id: string; contact_id?: string; key?: string; kind: 'onsite_impression' | 'onsite_click' | 'ad_click'; market?: string; ref?: string; session_key?: string })[],
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const touches = params.touches;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof touches === 'undefined') {
             throw new RevenexxException('Missing required parameter: "touches"');
@@ -189,7 +177,11 @@ export class CampaignsTouches {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -234,11 +226,12 @@ export class CampaignsTouches {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/campaigns/touches/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/campaigns/touches/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

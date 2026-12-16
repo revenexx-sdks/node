@@ -12,6 +12,7 @@ const result = await customersContacts.customersContactsRevokeAccess({
     contactId: '',
     reason: sdk.Reason.LeftCompany,
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

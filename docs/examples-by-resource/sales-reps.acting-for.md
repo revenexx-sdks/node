@@ -49,7 +49,8 @@ const result = await salesRepsActingFor.salesRepsImpersonationsCreate({
     repCode: 'VK-04711',
     endedAt: '2026-09-30T09:48:10.000Z', // optional
     reason: 'placed a telephone order', // optional
-    startedAt: '2026-09-30T09:12:44.000Z' // optional
+    startedAt: '2026-09-30T09:12:44.000Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -68,7 +69,8 @@ const client = new sdk.Client()
 const salesRepsActingFor = new sdk.SalesRepsActingFor(client);
 
 const result = await salesRepsActingFor.salesRepsImpersonationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

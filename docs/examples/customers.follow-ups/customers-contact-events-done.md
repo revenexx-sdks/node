@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersFollowUps = new sdk.CustomersFollowUps(client);
 
 const result = await customersFollowUps.customersContactEventsDone({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

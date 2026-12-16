@@ -11,6 +11,7 @@ const prices = new sdk.Prices(client);
 const result = await prices.pricesEntriesBulk({
     listId: '',
     entries: [],
-    mode: sdk.PriceEntriesBulkMode.Upsert // optional
+    mode: sdk.PriceEntriesBulkMode.Upsert, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -21,6 +21,7 @@ const result = await carts.cartsCreate({
     }, // optional
     name: 'Weekly order', // optional
     organizationId: '', // optional
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```

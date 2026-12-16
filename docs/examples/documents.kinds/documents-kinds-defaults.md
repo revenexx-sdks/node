@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const documentsKinds = new sdk.DocumentsKinds(client);
 
 const result = await documentsKinds.documentsKindsDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

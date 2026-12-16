@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthOtp({
-    email: 'einkauf@example.com'
+    email: 'einkauf@example.com',
+    idempotencyKey: '' // optional
 });
 ```

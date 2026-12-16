@@ -15,7 +15,8 @@ const client = new sdk.Client()
 const journeysJobs = new sdk.JourneysJobs(client);
 
 const result = await journeysJobs.journeysJobsSteps({
-    budgetMs: 1 // optional
+    budgetMs: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -34,6 +35,7 @@ const client = new sdk.Client()
 const journeysJobs = new sdk.JourneysJobs(client);
 
 const result = await journeysJobs.journeysJobsTriggers({
-    force: true // optional
+    force: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

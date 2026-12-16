@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersRoles = new sdk.CustomersRoles(client);
 
 const result = await customersRoles.customersRolesDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

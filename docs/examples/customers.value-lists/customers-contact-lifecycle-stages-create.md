@@ -23,6 +23,7 @@ const result = await customersValueLists.customersContactLifecycleStagesCreate({
         "en": "Lead"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

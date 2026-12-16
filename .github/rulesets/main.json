@@ -29,7 +29,9 @@
         "strict_required_status_checks_policy": false,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          { "context": "check (install · lint · types · build)" }
+          { "context": "check (Node 22)" },
+          { "context": "check (Node 24)" },
+          { "context": "check (Node 26)" }
         ]
       }
     }

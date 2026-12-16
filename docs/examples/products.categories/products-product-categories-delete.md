@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsCategories = new sdk.ProductsCategories(client);
 
 const result = await productsCategories.productsProductCategoriesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -51,6 +51,7 @@ const result = await customersOrganizations.customersAddressesUpdate({
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     validationStatus: sdk.ValidationStatus.Unchecked, // optional
-    zip: '10115' // optional
+    zip: '10115', // optional
+    idempotencyKey: '' // optional
 });
 ```

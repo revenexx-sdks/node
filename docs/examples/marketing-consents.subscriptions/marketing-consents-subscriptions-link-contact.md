@@ -10,6 +10,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsLinkContact({
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 });
 ```

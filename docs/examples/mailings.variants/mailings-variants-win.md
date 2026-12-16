@@ -10,6 +10,7 @@ const mailingsVariants = new sdk.MailingsVariants(client);
 
 const result = await mailingsVariants.mailingsVariantsWin({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

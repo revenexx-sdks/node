@@ -11,6 +11,7 @@ const productsManufacturers = new sdk.ProductsManufacturers(client);
 const result = await productsManufacturers.productsManufacturersMerge({
     id: '',
     from: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

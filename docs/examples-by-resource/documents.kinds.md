@@ -61,7 +61,8 @@ const result = await documentsKinds.documentsKindsCreate({
         "en": "Invoice"
     }, // optional
     position: 0, // optional
-    tone: sdk.DocumentKindTone.Info // optional
+    tone: sdk.DocumentKindTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -80,7 +81,8 @@ const client = new sdk.Client()
 const documentsKinds = new sdk.DocumentsKinds(client);
 
 const result = await documentsKinds.documentsKindsDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -99,7 +101,8 @@ const client = new sdk.Client()
 const documentsKinds = new sdk.DocumentsKinds(client);
 
 const result = await documentsKinds.documentsKindsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -152,7 +155,8 @@ const result = await documentsKinds.documentsKindsUpdate({
     }, // optional
     position: 0, // optional
     title: 'Invoice', // optional
-    tone: sdk.DocumentKindTone.Info // optional
+    tone: sdk.DocumentKindTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -171,7 +175,8 @@ const client = new sdk.Client()
 const documentsKinds = new sdk.DocumentsKinds(client);
 
 const result = await documentsKinds.documentsKindsMakeDefault({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

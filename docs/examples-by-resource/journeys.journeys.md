@@ -68,7 +68,8 @@ const result = await journeysJourneys.journeysJourneysCreate({
     reenrolGapDays: 1, // optional
     steps: [], // optional
     triggerConfig: null, // optional
-    triggerKind: sdk.TriggerKind.Event // optional
+    triggerKind: sdk.TriggerKind.Event, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -86,7 +87,9 @@ const client = new sdk.Client()
 
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
-const result = await journeysJourneys.journeysJourneysEmptyTrash();
+const result = await journeysJourneys.journeysJourneysEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## journeys-journeys-purge
@@ -103,7 +106,9 @@ const client = new sdk.Client()
 
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
-const result = await journeysJourneys.journeysJourneysPurge();
+const result = await journeysJourneys.journeysJourneysPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## journeys-journeys-delete
@@ -121,7 +126,8 @@ const client = new sdk.Client()
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -169,7 +175,8 @@ const result = await journeysJourneys.journeysJourneysUpdate({
     reenrol: true, // optional
     reenrolGapDays: 1, // optional
     triggerConfig: null, // optional
-    triggerKind: sdk.TriggerKind.Event // optional
+    triggerKind: sdk.TriggerKind.Event, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -189,7 +196,8 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysArchive({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -213,7 +221,8 @@ const result = await journeysJourneys.journeysJourneysEnrol({
     data: {}, // optional
     email: '', // optional
     key: '', // optional
-    market: '' // optional
+    market: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -255,7 +264,8 @@ const result = await journeysJourneys.journeysJourneysSaveGraph({
     id: '',
     steps: [],
     entry: '', // optional
-    notes: '' // optional
+    notes: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -275,7 +285,8 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysPause({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -295,7 +306,8 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysPublish({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -334,7 +346,8 @@ const client = new sdk.Client()
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -354,7 +367,8 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysResume({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -374,7 +388,8 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysRun({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 

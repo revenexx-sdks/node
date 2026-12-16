@@ -79,7 +79,8 @@ const result = await punchout.punchoutAccountsCreate({
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     startPageUrl: 'https://shop.example.com/punchout/start', // optional
-    unknownUserPolicy: '' // optional
+    unknownUserPolicy: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -98,7 +99,8 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -179,7 +181,8 @@ const result = await punchout.punchoutAccountsUpdate({
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     startPageUrl: 'https://shop.example.com/punchout/start', // optional
-    unknownUserPolicy: '' // optional
+    unknownUserPolicy: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -199,7 +202,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsPreview({
     id: '',
-    cartId: ''
+    cartId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -219,7 +223,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsProbe({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -239,7 +244,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsTest({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -258,7 +264,8 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -304,7 +311,8 @@ const result = await punchout.punchoutEntryCxml({
     clientIp: '', // optional
     contentType: '', // optional
     headers: {}, // optional
-    query: {} // optional
+    query: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -328,7 +336,8 @@ const result = await punchout.punchoutEntryIds({
     clientIp: '', // optional
     contentType: '', // optional
     headers: {}, // optional
-    query: {} // optional
+    query: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -353,7 +362,8 @@ const result = await punchout.punchoutEntryOci({
     clientIp: '', // optional
     contentType: '', // optional
     headers: {}, // optional
-    query: {} // optional
+    query: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -404,7 +414,8 @@ const result = await punchout.punchoutFieldMappingsCreate({
     mutators: {}, // optional
     position: 1, // optional
     scope: '', // optional
-    sourceConfig: {} // optional
+    sourceConfig: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -444,7 +455,8 @@ const punchout = new sdk.Punchout(client);
 const result = await punchout.punchoutFieldMappingsImport({
     accountId: '',
     configuration: {},
-    protocol: sdk.Protocol.Oci // optional
+    protocol: sdk.Protocol.Oci, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -463,7 +475,8 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutFieldMappingsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -513,7 +526,8 @@ const result = await punchout.punchoutFieldMappingsUpdate({
     source: '', // optional
     sourceConfig: {}, // optional
     target: '', // optional
-    targetKind: '' // optional
+    targetKind: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -580,7 +594,8 @@ const result = await punchout.punchoutSessionsCreate({
     secureSessionUsedAt: '2026-01-01T12:00:00Z', // optional
     secureTransmissionId: '', // optional
     status: '', // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -599,7 +614,8 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutSessionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -665,7 +681,8 @@ const result = await punchout.punchoutSessionsUpdate({
     secureSessionUsedAt: '2026-01-01T12:00:00Z', // optional
     secureTransmissionId: '', // optional
     status: '', // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -685,7 +702,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutSessionsClaim({
     psid: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -705,7 +723,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutSessionsOrdered({
     psid: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -725,7 +744,8 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutSessionsReturn({
     psid: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -795,7 +815,8 @@ const result = await punchout.punchoutTransferItemsCreate({
     sku: '', // optional
     taxRate: 9.99, // optional
     unit: '', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -883,7 +904,8 @@ const result = await punchout.punchoutTransfersCreate({
     targetUrl: '', // optional
     totalGross: 9.99, // optional
     totalNet: 9.99, // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -951,7 +973,8 @@ const result = await punchout.punchoutTransfersUpdate({
     targetUrl: '', // optional
     totalGross: 9.99, // optional
     totalNet: 9.99, // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

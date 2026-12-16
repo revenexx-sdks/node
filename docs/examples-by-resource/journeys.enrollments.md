@@ -70,6 +70,7 @@ const journeysEnrollments = new sdk.JourneysEnrollments(client);
 
 const result = await journeysEnrollments.journeysEnrollmentsExit({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

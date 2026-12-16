@@ -14,6 +14,7 @@ const result = await costCenters.costCentersReserve({
     currency: '', // optional
     dryRun: true, // optional
     note: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

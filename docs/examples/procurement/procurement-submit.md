@@ -24,6 +24,7 @@ const result = await procurement.procurementSubmit({
     senderCountry: 'DE', // optional
     shipping: {}, // optional
     shippingAddress: {}, // optional
-    userData: {} // optional
+    userData: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

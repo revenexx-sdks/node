@@ -59,7 +59,8 @@ const result = await audiencesAudiences.audiencesAudiencesCreate({
     metadata: null, // optional
     ruleMatch: sdk.RuleMatch.All, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -77,7 +78,9 @@ const client = new sdk.Client()
 
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
-const result = await audiencesAudiences.audiencesAudiencesRecomputeAll();
+const result = await audiencesAudiences.audiencesAudiencesRecomputeAll({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## audiences-audiences-empty-trash
@@ -94,7 +97,9 @@ const client = new sdk.Client()
 
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
-const result = await audiencesAudiences.audiencesAudiencesEmptyTrash();
+const result = await audiencesAudiences.audiencesAudiencesEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## audiences-audiences-purge
@@ -111,7 +116,9 @@ const client = new sdk.Client()
 
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
-const result = await audiencesAudiences.audiencesAudiencesPurge();
+const result = await audiencesAudiences.audiencesAudiencesPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## audiences-audiences-delete
@@ -129,7 +136,8 @@ const client = new sdk.Client()
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -178,7 +186,8 @@ const result = await audiencesAudiences.audiencesAudiencesUpdate({
     metadata: null, // optional
     ruleMatch: sdk.RuleMatch.All, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -201,7 +210,8 @@ const result = await audiencesAudiences.audiencesAudiencesFreeze({
     code: '', // optional
     description: '', // optional
     labels: {}, // optional
-    targetId: '' // optional
+    targetId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -222,7 +232,8 @@ const audiencesAudiences = new sdk.AudiencesAudiences(client);
 const result = await audiencesAudiences.audiencesAudiencesPreview({
     id: '',
     ruleMatch: sdk.RuleMatch.All, // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -261,7 +272,8 @@ const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesRecompute({
     id: '',
-    restart: true // optional
+    restart: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -280,7 +292,8 @@ const client = new sdk.Client()
 const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

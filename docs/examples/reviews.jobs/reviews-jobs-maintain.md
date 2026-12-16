@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const reviewsJobs = new sdk.ReviewsJobs(client);
 
 const result = await reviewsJobs.reviewsJobsMaintain({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

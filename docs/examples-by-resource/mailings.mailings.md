@@ -73,7 +73,8 @@ const result = await mailingsMailings.mailingsMailingsCreate({
     subscriptionType: '', // optional
     templateKey: '', // optional
     timezoneMode: sdk.TimezoneMode.Tenant, // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -91,7 +92,9 @@ const client = new sdk.Client()
 
 const mailingsMailings = new sdk.MailingsMailings(client);
 
-const result = await mailingsMailings.mailingsMailingsEmptyTrash();
+const result = await mailingsMailings.mailingsMailingsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## mailings-mailings-purge
@@ -108,7 +111,9 @@ const client = new sdk.Client()
 
 const mailingsMailings = new sdk.MailingsMailings(client);
 
-const result = await mailingsMailings.mailingsMailingsPurge();
+const result = await mailingsMailings.mailingsMailingsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## mailings-mailings-delete
@@ -126,7 +131,8 @@ const client = new sdk.Client()
 const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -186,7 +192,8 @@ const result = await mailingsMailings.mailingsMailingsUpdate({
     subscriptionType: '', // optional
     templateKey: '', // optional
     timezoneMode: sdk.TimezoneMode.Tenant, // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -245,7 +252,8 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsArchive({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -265,7 +273,8 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsCancel({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -304,7 +313,8 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsDuplicate({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -350,7 +360,8 @@ const result = await mailingsMailings.mailingsMailingsPreview({
     lastName: '', // optional
     locale: '', // optional
     market: '', // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -388,7 +399,8 @@ const client = new sdk.Client()
 const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -410,7 +422,8 @@ const result = await mailingsMailings.mailingsMailingsSchedule({
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: sdk.TimezoneMode.Tenant // optional
+    timezoneMode: sdk.TimezoneMode.Tenant, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -433,7 +446,8 @@ const result = await mailingsMailings.mailingsMailingsTest({
     locale: '', // optional
     market: '', // optional
     recipients: [], // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -453,6 +467,7 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsUnarchive({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

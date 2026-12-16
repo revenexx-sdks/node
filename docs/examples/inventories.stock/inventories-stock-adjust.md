@@ -11,6 +11,7 @@ const inventoriesStock = new sdk.InventoriesStock(client);
 const result = await inventoriesStock.inventoriesStockAdjust({
     id: '',
     quantity: -3,
-    reason: 'Stocktake 2026-03, two units damaged' // optional
+    reason: 'Stocktake 2026-03, two units damaged', // optional
+    idempotencyKey: '' // optional
 });
 ```

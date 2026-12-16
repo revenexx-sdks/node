@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const mailingsVariants = new sdk.MailingsVariants(client);
 
 const result = await mailingsVariants.mailingsVariantsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

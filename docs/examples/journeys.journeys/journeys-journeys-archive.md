@@ -10,6 +10,7 @@ const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysArchive({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

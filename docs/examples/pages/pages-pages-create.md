@@ -17,6 +17,8 @@ const result = await pages.pagesPagesCreate({
     route: '/cart', // optional
     slug: 'about-us', // optional
     sourceLanguage: 'de', // optional
-    templateId: '' // optional
+    templateId: '', // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```

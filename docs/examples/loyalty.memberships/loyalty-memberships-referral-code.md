@@ -10,6 +10,7 @@ const loyaltyMemberships = new sdk.LoyaltyMemberships(client);
 
 const result = await loyaltyMemberships.loyaltyMembershipsReferralCode({
     id: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

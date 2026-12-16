@@ -12,6 +12,7 @@ const result = await consentManagerPolicy.consentManagerBannerUpdate({
     imprintUrl: '/impressum', // optional
     layout: sdk.Layout.Box, // optional
     privacyUrl: '/datenschutz', // optional
-    texts: {} // optional
+    texts: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

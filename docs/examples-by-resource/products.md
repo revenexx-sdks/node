@@ -157,7 +157,8 @@ const result = await products.productsCreate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.ProductsStatus.Draft, // optional
     taxClass: 'standard', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -179,7 +180,8 @@ const result = await products.productsBatch({
     badges: true, // optional
     full: true, // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -223,7 +225,8 @@ const result = await products.productsClassificationValuesResolve({
     createAttributes: true, // optional
     createOwnFeatures: true, // optional
     language: 'deu', // optional
-    languages: [] // optional
+    languages: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -242,7 +245,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsClassificationValuesSettle({
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -291,7 +295,8 @@ const result = await products.productsHighlightsAssign({
     dryRun: true, // optional
     prefer: {
         "farbe": "etim_ef000007"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -312,7 +317,8 @@ const products = new sdk.Products(client);
 const result = await products.productsLabels({
     channel: 'shop', // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -364,7 +370,8 @@ const result = await products.productsProductAssociationsCreate({
     productId: '',
     targetProductId: '',
     position: 1, // optional
-    quantity: 4 // optional
+    quantity: 4, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -383,7 +390,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsProductAssociationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -426,7 +434,8 @@ const result = await products.productsProductAssociationsUpdate({
     position: 1, // optional
     productId: '', // optional
     quantity: 4, // optional
-    targetProductId: '' // optional
+    targetProductId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -482,7 +491,8 @@ const result = await products.productsProductClassificationsCreate({
     system: 'ETIM',
     position: 1, // optional
     release: '10.0', // optional
-    source: sdk.ProductClassificationsSource.Import // optional
+    source: sdk.ProductClassificationsSource.Import, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -501,7 +511,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsProductClassificationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -545,7 +556,8 @@ const result = await products.productsProductClassificationsUpdate({
     productId: '', // optional
     release: '10.0', // optional
     source: sdk.ProductClassificationsSource.Import, // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -565,7 +577,8 @@ const products = new sdk.Products(client);
 
 const result = await products.productsReleaseMigration({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -601,7 +614,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsSetupUnmark({
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -620,7 +634,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsSetupMark({
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -699,7 +714,8 @@ const result = await products.productsTextMappingsCreate({
     system: 'ETIM',
     text: 'Anthrazit',
     valueCode: 'EV000154',
-    locale: 'de' // optional
+    locale: 'de', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -718,7 +734,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsTextMappingsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -761,7 +778,8 @@ const result = await products.productsTextMappingsUpdate({
     locale: 'de', // optional
     system: 'ETIM', // optional
     text: 'Anthrazit', // optional
-    valueCode: 'EV000154' // optional
+    valueCode: 'EV000154', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -781,7 +799,8 @@ const products = new sdk.Products(client);
 
 const result = await products.productsTextMappingsApply({
     id: '',
-    restart: false // optional
+    restart: false, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -801,7 +820,8 @@ const products = new sdk.Products(client);
 
 const result = await products.productsThumbnailsRefresh({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -819,7 +839,9 @@ const client = new sdk.Client()
 
 const products = new sdk.Products(client);
 
-const result = await products.productsEmptyTrash();
+const result = await products.productsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## products-vocabularies-list
@@ -873,7 +895,8 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -995,7 +1018,8 @@ const result = await products.productsUpdate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.ProductsStatus.Draft, // optional
     taxClass: 'standard', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1017,7 +1041,8 @@ const result = await products.productsAttributeSet({
     id: '',
     attribute: 'material',
     value: 'Edelstahl',
-    locale: 'de' // optional
+    locale: 'de', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1038,7 +1063,8 @@ const products = new sdk.Products(client);
 const result = await products.productsChannelsAssign({
     id: '',
     channels: ["webshop-de","punchout"],
-    mode: sdk.ProductsChannelsAssignMode.Add // optional
+    mode: sdk.ProductsChannelsAssignMode.Add, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1060,7 +1086,8 @@ const result = await products.productsClassificationChange({
     id: '',
     classCode: 'EC000062',
     system: 'ETIM',
-    release: '10.0' // optional
+    release: '10.0', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1130,7 +1157,8 @@ const result = await products.productsClassificationValuesWrite({
     values: {
         "EF000007": "rot",
         "EF000008": "35 mm"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1150,7 +1178,8 @@ const products = new sdk.Products(client);
 
 const result = await products.productsCompleteness({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1171,7 +1200,8 @@ const products = new sdk.Products(client);
 const result = await products.productsCopy({
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [sdk.ProductsCopyParts.Attributes, sdk.ProductsCopyParts.Images] // optional
+    parts: [sdk.ProductsCopyParts.Attributes, sdk.ProductsCopyParts.Images], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1192,7 +1222,8 @@ const products = new sdk.Products(client);
 const result = await products.productsFamilyAssign({
     id: '',
     familyCode: '', // optional
-    familyId: '' // optional
+    familyId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1231,7 +1262,8 @@ const products = new sdk.Products(client);
 
 const result = await products.productsManufacturerAssign({
     id: '',
-    manufacturerId: ''
+    manufacturerId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1250,6 +1282,7 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

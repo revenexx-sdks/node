@@ -91,39 +91,20 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/asset_families';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof namingConvention !== 'undefined') {
-            apiPayload['naming_convention'] = namingConvention;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "naming_convention", namingConvention);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -143,12 +124,17 @@ export class ProductsDataModel {
      *
      * @param {string} params.code - The asset family's stable identifier — a class of media with one shared shape. Unique per tenant.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} params.labels - What the asset family is called, per language tag.
-     * @param {object} params.namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {object | any[]} params.labels - What the asset family is called, per language tag.
+     * @param {object | any[]} params.namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssetFamilies>}
      */
-    productsAssetFamiliesCreate(params: { code: string, active?: boolean, labels?: object, namingConvention?: object }): Promise<Models.AssetFamilies>;
+    productsAssetFamiliesCreate(params: { code: string, active?: boolean, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string }): Promise<Models.AssetFamilies>;
     /**
      * Creates one asset family and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -158,27 +144,33 @@ export class ProductsDataModel {
      *
      * @param {string} code - The asset family's stable identifier — a class of media with one shared shape. Unique per tenant.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} labels - What the asset family is called, per language tag.
-     * @param {object} namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {object | any[]} labels - What the asset family is called, per language tag.
+     * @param {object | any[]} namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssetFamilies>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssetFamiliesCreate(code: string, active?: boolean, labels?: object, namingConvention?: object): Promise<Models.AssetFamilies>;
+    productsAssetFamiliesCreate(code: string, active?: boolean, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string): Promise<Models.AssetFamilies>;
     productsAssetFamiliesCreate(
-        paramsOrFirst: { code: string, active?: boolean, labels?: object, namingConvention?: object } | string,
-        ...rest: [(boolean)?, (object)?, (object)?]    
+        paramsOrFirst: { code: string, active?: boolean, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (object | any[])?, (object | any[])?, (string)?]    
     ): Promise<Models.AssetFamilies> {
-        let params: { code: string, active?: boolean, labels?: object, namingConvention?: object };
+        let params: { code: string, active?: boolean, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, active?: boolean, labels?: object, namingConvention?: object };
+            params = (paramsOrFirst || {}) as { code: string, active?: boolean, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 active: rest[0] as boolean,
-                labels: rest[1] as object,
-                namingConvention: rest[2] as object            
+                labels: rest[1] as object | any[],
+                namingConvention: rest[2] as object | any[],
+                idempotencyKey: rest[3] as string            
             };
         }
         
@@ -186,6 +178,7 @@ export class ProductsDataModel {
         const active = params.active;
         const labels = params.labels;
         const namingConvention = params.namingConvention;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -208,7 +201,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -227,10 +224,15 @@ export class ProductsDataModel {
      * An id no asset family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `asset_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/asset_families`. An id no asset familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsAssetFamiliesDelete(params: { id: string }): Promise<{}>;
+    productsAssetFamiliesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one asset family by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -239,35 +241,47 @@ export class ProductsDataModel {
      * An id no asset family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `asset_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/asset_families`. An id no asset familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssetFamiliesDelete(id: string): Promise<{}>;
+    productsAssetFamiliesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsAssetFamiliesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -326,11 +340,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -351,12 +366,17 @@ export class ProductsDataModel {
      * @param {string} params.id - The `asset_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/asset_families`. An id no asset familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.code - The asset family's stable identifier — a class of media with one shared shape. Unique per tenant.
-     * @param {object} params.labels - What the asset family is called, per language tag.
-     * @param {object} params.namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {object | any[]} params.labels - What the asset family is called, per language tag.
+     * @param {object | any[]} params.namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssetFamilies>}
      */
-    productsAssetFamiliesUpdate(params: { id: string, active?: boolean, code?: string, labels?: object, namingConvention?: object }): Promise<Models.AssetFamilies>;
+    productsAssetFamiliesUpdate(params: { id: string, active?: boolean, code?: string, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string }): Promise<Models.AssetFamilies>;
     /**
      * Updates one asset family by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -367,28 +387,34 @@ export class ProductsDataModel {
      * @param {string} id - The `asset_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/asset_families`. An id no asset familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} code - The asset family's stable identifier — a class of media with one shared shape. Unique per tenant.
-     * @param {object} labels - What the asset family is called, per language tag.
-     * @param {object} namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {object | any[]} labels - What the asset family is called, per language tag.
+     * @param {object | any[]} namingConvention - How a file of this family is named, applied when an asset of the family is created (RAD-376). `source` is the product value the file name is built from (`sku`, or a common attribute code), `pattern` how the name without its extension is assembled, `allowed_extensions` the extensions that match, `target_attribute` the product attribute that receives the asset code (default: the product family's `image_attribute`). A matching name writes every placeholder other than the source to the asset's common values and puts the asset code into the target attribute of the products it names: `{index}` (digits, 1-based) sets its position in a list value, and without one the code is appended. A name that does not match is stored as it is.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssetFamilies>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssetFamiliesUpdate(id: string, active?: boolean, code?: string, labels?: object, namingConvention?: object): Promise<Models.AssetFamilies>;
+    productsAssetFamiliesUpdate(id: string, active?: boolean, code?: string, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string): Promise<Models.AssetFamilies>;
     productsAssetFamiliesUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, labels?: object, namingConvention?: object } | string,
-        ...rest: [(boolean)?, (string)?, (object)?, (object)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (object | any[])?, (object | any[])?, (string)?]    
     ): Promise<Models.AssetFamilies> {
-        let params: { id: string, active?: boolean, code?: string, labels?: object, namingConvention?: object };
+        let params: { id: string, active?: boolean, code?: string, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, labels?: object, namingConvention?: object };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, labels?: object | any[], namingConvention?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 code: rest[1] as string,
-                labels: rest[2] as object,
-                namingConvention: rest[3] as object            
+                labels: rest[2] as object | any[],
+                namingConvention: rest[3] as object | any[],
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -397,12 +423,13 @@ export class ProductsDataModel {
         const code = params.code;
         const labels = params.labels;
         const namingConvention = params.namingConvention;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/asset_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -419,7 +446,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -514,42 +545,21 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/association_types';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof isTwoWay !== 'undefined') {
-            apiPayload['is_two_way'] = isTwoWay;
-        }
-        if (typeof isQuantified !== 'undefined') {
-            apiPayload['is_quantified'] = isQuantified;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "is_two_way", isTwoWay);
+        Client.appendQuery(uri, "is_quantified", isQuantified);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -571,11 +581,16 @@ export class ProductsDataModel {
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {boolean} params.isQuantified - Declares that a relation of this kind carries a quantity — a bundle, a bill of materials. `product_associations.quantity` is where that number goes, and it is meaningless without this flag.
      * @param {boolean} params.isTwoWay - Declares the relation symmetric — an accessory of A is an accessory of B. It is a declaration a client reads: this app stores one row per direction and does not create the mirror for you.
-     * @param {object} params.labels - What the relation is called in a product form, per language tag.
+     * @param {object | any[]} params.labels - What the relation is called in a product form, per language tag.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssociationTypes>}
      */
-    productsAssociationTypesCreate(params: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object }): Promise<Models.AssociationTypes>;
+    productsAssociationTypesCreate(params: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string }): Promise<Models.AssociationTypes>;
     /**
      * Creates one association type and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -587,27 +602,33 @@ export class ProductsDataModel {
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {boolean} isQuantified - Declares that a relation of this kind carries a quantity — a bundle, a bill of materials. `product_associations.quantity` is where that number goes, and it is meaningless without this flag.
      * @param {boolean} isTwoWay - Declares the relation symmetric — an accessory of A is an accessory of B. It is a declaration a client reads: this app stores one row per direction and does not create the mirror for you.
-     * @param {object} labels - What the relation is called in a product form, per language tag.
+     * @param {object | any[]} labels - What the relation is called in a product form, per language tag.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssociationTypes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssociationTypesCreate(code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object): Promise<Models.AssociationTypes>;
+    productsAssociationTypesCreate(code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string): Promise<Models.AssociationTypes>;
     productsAssociationTypesCreate(
-        paramsOrFirst: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object } | string,
-        ...rest: [(boolean)?, (boolean)?, (boolean)?, (object)?]    
+        paramsOrFirst: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (boolean)?, (boolean)?, (object | any[])?, (string)?]    
     ): Promise<Models.AssociationTypes> {
-        let params: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object };
+        let params: { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object };
+            params = (paramsOrFirst || {}) as { code: string, active?: boolean, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 isQuantified: rest[1] as boolean,
                 isTwoWay: rest[2] as boolean,
-                labels: rest[3] as object            
+                labels: rest[3] as object | any[],
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -616,6 +637,7 @@ export class ProductsDataModel {
         const isQuantified = params.isQuantified;
         const isTwoWay = params.isTwoWay;
         const labels = params.labels;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -641,7 +663,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -660,10 +686,15 @@ export class ProductsDataModel {
      * An id no association type of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `association_types` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/association_types`. An id no association type of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsAssociationTypesDelete(params: { id: string }): Promise<{}>;
+    productsAssociationTypesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one association type by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -672,35 +703,47 @@ export class ProductsDataModel {
      * An id no association type of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `association_types` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/association_types`. An id no association type of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssociationTypesDelete(id: string): Promise<{}>;
+    productsAssociationTypesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsAssociationTypesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -759,11 +802,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -786,11 +830,16 @@ export class ProductsDataModel {
      * @param {string} params.code - The kind of relation between two products. Unique per tenant.
      * @param {boolean} params.isQuantified - Declares that a relation of this kind carries a quantity — a bundle, a bill of materials. `product_associations.quantity` is where that number goes, and it is meaningless without this flag.
      * @param {boolean} params.isTwoWay - Declares the relation symmetric — an accessory of A is an accessory of B. It is a declaration a client reads: this app stores one row per direction and does not create the mirror for you.
-     * @param {object} params.labels - What the relation is called in a product form, per language tag.
+     * @param {object | any[]} params.labels - What the relation is called in a product form, per language tag.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssociationTypes>}
      */
-    productsAssociationTypesUpdate(params: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object }): Promise<Models.AssociationTypes>;
+    productsAssociationTypesUpdate(params: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string }): Promise<Models.AssociationTypes>;
     /**
      * Updates one association type by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -803,20 +852,25 @@ export class ProductsDataModel {
      * @param {string} code - The kind of relation between two products. Unique per tenant.
      * @param {boolean} isQuantified - Declares that a relation of this kind carries a quantity — a bundle, a bill of materials. `product_associations.quantity` is where that number goes, and it is meaningless without this flag.
      * @param {boolean} isTwoWay - Declares the relation symmetric — an accessory of A is an accessory of B. It is a declaration a client reads: this app stores one row per direction and does not create the mirror for you.
-     * @param {object} labels - What the relation is called in a product form, per language tag.
+     * @param {object | any[]} labels - What the relation is called in a product form, per language tag.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AssociationTypes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAssociationTypesUpdate(id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object): Promise<Models.AssociationTypes>;
+    productsAssociationTypesUpdate(id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string): Promise<Models.AssociationTypes>;
     productsAssociationTypesUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object } | string,
-        ...rest: [(boolean)?, (string)?, (boolean)?, (boolean)?, (object)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (boolean)?, (boolean)?, (object | any[])?, (string)?]    
     ): Promise<Models.AssociationTypes> {
-        let params: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object };
+        let params: { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, isQuantified?: boolean, isTwoWay?: boolean, labels?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -824,7 +878,8 @@ export class ProductsDataModel {
                 code: rest[1] as string,
                 isQuantified: rest[2] as boolean,
                 isTwoWay: rest[3] as boolean,
-                labels: rest[4] as object            
+                labels: rest[4] as object | any[],
+                idempotencyKey: rest[5] as string            
             };
         }
         
@@ -834,12 +889,13 @@ export class ProductsDataModel {
         const isQuantified = params.isQuantified;
         const isTwoWay = params.isTwoWay;
         const labels = params.labels;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/association_types/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -859,7 +915,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -942,39 +1002,20 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/attribute-schema';
         const apiPayload: Payload = {};
-        if (typeof familyId !== 'undefined') {
-            apiPayload['family_id'] = familyId;
-        }
-        if (typeof familyCode !== 'undefined') {
-            apiPayload['family_code'] = familyCode;
-        }
-        if (typeof entityType !== 'undefined') {
-            apiPayload['entity_type'] = entityType;
-        }
-        if (typeof entityRef !== 'undefined') {
-            apiPayload['entity_ref'] = entityRef;
-        }
-        if (typeof locale !== 'undefined') {
-            apiPayload['locale'] = locale;
-        }
-        if (typeof channel !== 'undefined') {
-            apiPayload['channel'] = channel;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof system !== 'undefined') {
-            apiPayload['system'] = system;
-        }
-        if (typeof classCode !== 'undefined') {
-            apiPayload['class_code'] = classCode;
-        }
-        if (typeof release !== 'undefined') {
-            apiPayload['release'] = release;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "family_id", familyId);
+        Client.appendQuery(uri, "family_code", familyCode);
+        Client.appendQuery(uri, "entity_type", entityType);
+        Client.appendQuery(uri, "entity_ref", entityRef);
+        Client.appendQuery(uri, "locale", locale);
+        Client.appendQuery(uri, "channel", channel);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "system", system);
+        Client.appendQuery(uri, "class_code", classCode);
+        Client.appendQuery(uri, "release", release);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -998,6 +1039,7 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1112,57 +1154,26 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/attribute_groups';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof storefrontVisible !== 'undefined') {
-            apiPayload['storefront_visible'] = storefrontVisible;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof externalRefs !== 'undefined') {
-            apiPayload['external_refs'] = externalRefs;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof sourceData !== 'undefined') {
-            apiPayload['source_data'] = sourceData;
-        }
-        if (typeof metadata !== 'undefined') {
-            apiPayload['metadata'] = metadata;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "storefront_visible", storefrontVisible);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "external_refs", externalRefs);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "source_data", sourceData);
+        Client.appendQuery(uri, "metadata", metadata);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1183,17 +1194,22 @@ export class ProductsDataModel {
      * @param {string} params.code - The group's stable identifier, and the value an `AttributeField` carries as its `group` — a SECTION of the product form, not a label. Unique per tenant and the key an import joins on.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.externalId - The key this section has in the system that owns the property model — the block a supplier's data sheet groups its fields under. Unique per tenant where set, and null for a section somebody created here to tidy up a form, which is most of them.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
      * @param {number} params.position - Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} params.storefrontVisible - Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeGroups>}
      */
-    productsAttributeGroupsCreate(params: { code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean }): Promise<Models.AttributeGroups>;
+    productsAttributeGroupsCreate(params: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string }): Promise<Models.AttributeGroups>;
     /**
      * Creates one attribute group and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -1204,38 +1220,44 @@ export class ProductsDataModel {
      * @param {string} code - The group's stable identifier, and the value an `AttributeField` carries as its `group` — a SECTION of the product form, not a label. Unique per tenant and the key an import joins on.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} externalId - The key this section has in the system that owns the property model — the block a supplier's data sheet groups its fields under. Unique per tenant where set, and null for a section somebody created here to tidy up a form, which is most of them.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
-     * @param {object} metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
      * @param {number} position - Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} storefrontVisible - Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeGroups>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeGroupsCreate(code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean): Promise<Models.AttributeGroups>;
+    productsAttributeGroupsCreate(code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string): Promise<Models.AttributeGroups>;
     productsAttributeGroupsCreate(
-        paramsOrFirst: { code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean } | string,
-        ...rest: [(boolean)?, (string)?, (object)?, (object)?, (object)?, (number)?, (object)?, (string)?, (boolean)?]    
+        paramsOrFirst: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (number)?, (object | any[])?, (string)?, (boolean)?, (string)?]    
     ): Promise<Models.AttributeGroups> {
-        let params: { code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean };
+        let params: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean };
+            params = (paramsOrFirst || {}) as { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 externalId: rest[1] as string,
-                externalRefs: rest[2] as object,
-                labels: rest[3] as object,
-                metadata: rest[4] as object,
+                externalRefs: rest[2] as object | any[],
+                labels: rest[3] as object | any[],
+                metadata: rest[4] as object | any[],
                 position: rest[5] as number,
-                sourceData: rest[6] as object,
+                sourceData: rest[6] as object | any[],
                 sourceSyncedAt: rest[7] as string,
-                storefrontVisible: rest[8] as boolean            
+                storefrontVisible: rest[8] as boolean,
+                idempotencyKey: rest[9] as string            
             };
         }
         
@@ -1249,6 +1271,7 @@ export class ProductsDataModel {
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
         const storefrontVisible = params.storefrontVisible;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -1289,7 +1312,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1308,10 +1335,15 @@ export class ProductsDataModel {
      * An id no attribute group of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `attribute_groups` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attribute_groups`. An id no attribute group of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsAttributeGroupsDelete(params: { id: string }): Promise<{}>;
+    productsAttributeGroupsDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one attribute group by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -1320,35 +1352,47 @@ export class ProductsDataModel {
      * An id no attribute group of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `attribute_groups` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attribute_groups`. An id no attribute group of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeGroupsDelete(id: string): Promise<{}>;
+    productsAttributeGroupsDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsAttributeGroupsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1407,11 +1451,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1433,17 +1478,22 @@ export class ProductsDataModel {
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.code - The group's stable identifier, and the value an `AttributeField` carries as its `group` — a SECTION of the product form, not a label. Unique per tenant and the key an import joins on.
      * @param {string} params.externalId - The key this section has in the system that owns the property model — the block a supplier's data sheet groups its fields under. Unique per tenant where set, and null for a section somebody created here to tidy up a form, which is most of them.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
      * @param {number} params.position - Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} params.storefrontVisible - Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeGroups>}
      */
-    productsAttributeGroupsUpdate(params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean }): Promise<Models.AttributeGroups>;
+    productsAttributeGroupsUpdate(params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string }): Promise<Models.AttributeGroups>;
     /**
      * Updates one attribute group by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -1455,39 +1505,45 @@ export class ProductsDataModel {
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} code - The group's stable identifier, and the value an `AttributeField` carries as its `group` — a SECTION of the product form, not a label. Unique per tenant and the key an import joins on.
      * @param {string} externalId - The key this section has in the system that owns the property model — the block a supplier's data sheet groups its fields under. Unique per tenant where set, and null for a section somebody created here to tidy up a form, which is most of them.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
-     * @param {object} metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} labels - The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns — the extension point a section otherwise has none of. `source_data` is what the SOURCE said about the row; this is what you say about it. Nothing in this app reads it.
      * @param {number} position - Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} storefrontVisible - Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeGroups>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeGroupsUpdate(id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean): Promise<Models.AttributeGroups>;
+    productsAttributeGroupsUpdate(id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string): Promise<Models.AttributeGroups>;
     productsAttributeGroupsUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean } | string,
-        ...rest: [(boolean)?, (string)?, (string)?, (object)?, (object)?, (object)?, (number)?, (object)?, (string)?, (boolean)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (number)?, (object | any[])?, (string)?, (boolean)?, (string)?]    
     ): Promise<Models.AttributeGroups> {
-        let params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean };
+        let params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 code: rest[1] as string,
                 externalId: rest[2] as string,
-                externalRefs: rest[3] as object,
-                labels: rest[4] as object,
-                metadata: rest[5] as object,
+                externalRefs: rest[3] as object | any[],
+                labels: rest[4] as object | any[],
+                metadata: rest[5] as object | any[],
                 position: rest[6] as number,
-                sourceData: rest[7] as object,
+                sourceData: rest[7] as object | any[],
                 sourceSyncedAt: rest[8] as string,
-                storefrontVisible: rest[9] as boolean            
+                storefrontVisible: rest[9] as boolean,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -1502,12 +1558,13 @@ export class ProductsDataModel {
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
         const storefrontVisible = params.storefrontVisible;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_groups/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1542,7 +1599,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1661,60 +1722,27 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/attribute_options';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof attributeId !== 'undefined') {
-            apiPayload['attribute_id'] = attributeId;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof swatch !== 'undefined') {
-            apiPayload['swatch'] = swatch;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof externalRefs !== 'undefined') {
-            apiPayload['external_refs'] = externalRefs;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof sourceData !== 'undefined') {
-            apiPayload['source_data'] = sourceData;
-        }
-        if (typeof metadata !== 'undefined') {
-            apiPayload['metadata'] = metadata;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "attribute_id", attributeId);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "swatch", swatch);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "external_refs", externalRefs);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "source_data", sourceData);
+        Client.appendQuery(uri, "metadata", metadata);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1736,17 +1764,22 @@ export class ProductsDataModel {
      * @param {string} params.code - The value actually STORED in a record's `attribute_values` when this option is picked — never the label. Unique within the attribute.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.externalId - The key this option has in the system that owns the value list — an ETIM value, an eCl@ss value key. Unique per tenant where set. `code` is what a product stores when the option is picked; this is what the source calls the same choice, and holding the two apart is what stops a re-import founding a second option that means the same thing.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
      * @param {number} params.position - Order in the dropdown, ascending. Options that tie keep the order the database returns them in, so give every option a position if the order matters.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
-     * @param {object} params.swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {object | any[]} params.swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeOptions>}
      */
-    productsAttributeOptionsCreate(params: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object }): Promise<Models.AttributeOptions>;
+    productsAttributeOptionsCreate(params: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string }): Promise<Models.AttributeOptions>;
     /**
      * Creates one attribute option and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -1758,39 +1791,45 @@ export class ProductsDataModel {
      * @param {string} code - The value actually STORED in a record's `attribute_values` when this option is picked — never the label. Unique within the attribute.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} externalId - The key this option has in the system that owns the value list — an ETIM value, an eCl@ss value key. Unique per tenant where set. `code` is what a product stores when the option is picked; this is what the source calls the same choice, and holding the two apart is what stops a re-import founding a second option that means the same thing.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
      * @param {number} position - Order in the dropdown, ascending. Options that tie keep the order the database returns them in, so give every option a position if the order matters.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
-     * @param {object} swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {object | any[]} swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeOptions>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeOptionsCreate(attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object): Promise<Models.AttributeOptions>;
+    productsAttributeOptionsCreate(attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string): Promise<Models.AttributeOptions>;
     productsAttributeOptionsCreate(
-        paramsOrFirst: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object } | string,
-        ...rest: [(string)?, (boolean)?, (string)?, (object)?, (object)?, (object)?, (number)?, (object)?, (string)?, (object)?]    
+        paramsOrFirst: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (number)?, (object | any[])?, (string)?, (object | any[])?, (string)?]    
     ): Promise<Models.AttributeOptions> {
-        let params: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object };
+        let params: { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object };
+            params = (paramsOrFirst || {}) as { attributeId: string, code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 attributeId: paramsOrFirst as string,
                 code: rest[0] as string,
                 active: rest[1] as boolean,
                 externalId: rest[2] as string,
-                externalRefs: rest[3] as object,
-                labels: rest[4] as object,
-                metadata: rest[5] as object,
+                externalRefs: rest[3] as object | any[],
+                labels: rest[4] as object | any[],
+                metadata: rest[5] as object | any[],
                 position: rest[6] as number,
-                sourceData: rest[7] as object,
+                sourceData: rest[7] as object | any[],
                 sourceSyncedAt: rest[8] as string,
-                swatch: rest[9] as object            
+                swatch: rest[9] as object | any[],
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -1805,6 +1844,7 @@ export class ProductsDataModel {
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
         const swatch = params.swatch;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof attributeId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "attributeId"');
@@ -1851,7 +1891,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1870,10 +1914,15 @@ export class ProductsDataModel {
      * An id no attribute option of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `attribute_options` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attribute_options`. An id no attribute option of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsAttributeOptionsDelete(params: { id: string }): Promise<{}>;
+    productsAttributeOptionsDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one attribute option by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -1882,35 +1931,47 @@ export class ProductsDataModel {
      * An id no attribute option of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `attribute_options` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attribute_options`. An id no attribute option of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeOptionsDelete(id: string): Promise<{}>;
+    productsAttributeOptionsDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsAttributeOptionsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1969,11 +2030,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1996,17 +2058,22 @@ export class ProductsDataModel {
      * @param {string} params.attributeId - The select / multi-select attribute these are the permitted values of. Deleting the attribute deletes its options with it.
      * @param {string} params.code - The value actually STORED in a record's `attribute_values` when this option is picked — never the label. Unique within the attribute.
      * @param {string} params.externalId - The key this option has in the system that owns the value list — an ETIM value, an eCl@ss value key. Unique per tenant where set. `code` is what a product stores when the option is picked; this is what the source calls the same choice, and holding the two apart is what stops a re-import founding a second option that means the same thing.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
      * @param {number} params.position - Order in the dropdown, ascending. Options that tie keep the order the database returns them in, so give every option a position if the order matters.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
-     * @param {object} params.swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {object | any[]} params.swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeOptions>}
      */
-    productsAttributeOptionsUpdate(params: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object }): Promise<Models.AttributeOptions>;
+    productsAttributeOptionsUpdate(params: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string }): Promise<Models.AttributeOptions>;
     /**
      * Updates one attribute option by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -2019,26 +2086,31 @@ export class ProductsDataModel {
      * @param {string} attributeId - The select / multi-select attribute these are the permitted values of. Deleting the attribute deletes its options with it.
      * @param {string} code - The value actually STORED in a record's `attribute_values` when this option is picked — never the label. Unique within the attribute.
      * @param {string} externalId - The key this option has in the system that owns the value list — an ETIM value, an eCl@ss value key. Unique per tenant where set. `code` is what a product stores when the option is picked; this is what the source calls the same choice, and holding the two apart is what stops a re-import founding a second option that means the same thing.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} labels - What the option is called, per language tag. Two tenants may label the same code differently; only the code is ever written into a record.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for whatever an integration has to remember about an option beyond its code, its label and its swatch. Nothing in this app reads it.
      * @param {number} position - Order in the dropdown, ascending. Options that tie keep the order the database returns them in, so give every option a position if the order matters.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
-     * @param {object} swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {object | any[]} swatch - A colour or texture chip for the picker. Null for an option that is not visual.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.AttributeOptions>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributeOptionsUpdate(id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object): Promise<Models.AttributeOptions>;
+    productsAttributeOptionsUpdate(id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string): Promise<Models.AttributeOptions>;
     productsAttributeOptionsUpdate(
-        paramsOrFirst: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object } | string,
-        ...rest: [(boolean)?, (string)?, (string)?, (string)?, (object)?, (object)?, (object)?, (number)?, (object)?, (string)?, (object)?]    
+        paramsOrFirst: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (string)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (number)?, (object | any[])?, (string)?, (object | any[])?, (string)?]    
     ): Promise<Models.AttributeOptions> {
-        let params: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object };
+        let params: { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, position?: number, sourceData?: object, sourceSyncedAt?: string, swatch?: object };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, attributeId?: string, code?: string, externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], position?: number, sourceData?: object | any[], sourceSyncedAt?: string, swatch?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -2046,13 +2118,14 @@ export class ProductsDataModel {
                 attributeId: rest[1] as string,
                 code: rest[2] as string,
                 externalId: rest[3] as string,
-                externalRefs: rest[4] as object,
-                labels: rest[5] as object,
-                metadata: rest[6] as object,
+                externalRefs: rest[4] as object | any[],
+                labels: rest[5] as object | any[],
+                metadata: rest[6] as object | any[],
                 position: rest[7] as number,
-                sourceData: rest[8] as object,
+                sourceData: rest[8] as object | any[],
                 sourceSyncedAt: rest[9] as string,
-                swatch: rest[10] as object            
+                swatch: rest[10] as object | any[],
+                idempotencyKey: rest[11] as string            
             };
         }
         
@@ -2068,12 +2141,13 @@ export class ProductsDataModel {
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
         const swatch = params.swatch;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attribute_options/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2111,7 +2185,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2274,93 +2352,38 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/attributes';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof entityType !== 'undefined') {
-            apiPayload['entity_type'] = entityType;
-        }
-        if (typeof entityRef !== 'undefined') {
-            apiPayload['entity_ref'] = entityRef;
-        }
-        if (typeof type !== 'undefined') {
-            apiPayload['type'] = type;
-        }
-        if (typeof groupId !== 'undefined') {
-            apiPayload['group_id'] = groupId;
-        }
-        if (typeof localizable !== 'undefined') {
-            apiPayload['localizable'] = localizable;
-        }
-        if (typeof scopable !== 'undefined') {
-            apiPayload['scopable'] = scopable;
-        }
-        if (typeof isUnique !== 'undefined') {
-            apiPayload['is_unique'] = isUnique;
-        }
-        if (typeof isRequired !== 'undefined') {
-            apiPayload['is_required'] = isRequired;
-        }
-        if (typeof isFilterable !== 'undefined') {
-            apiPayload['is_filterable'] = isFilterable;
-        }
-        if (typeof usableInGrid !== 'undefined') {
-            apiPayload['usable_in_grid'] = usableInGrid;
-        }
-        if (typeof validation !== 'undefined') {
-            apiPayload['validation'] = validation;
-        }
-        if (typeof config !== 'undefined') {
-            apiPayload['config'] = config;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof storefrontVisible !== 'undefined') {
-            apiPayload['storefront_visible'] = storefrontVisible;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof externalRefs !== 'undefined') {
-            apiPayload['external_refs'] = externalRefs;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof sourceData !== 'undefined') {
-            apiPayload['source_data'] = sourceData;
-        }
-        if (typeof metadata !== 'undefined') {
-            apiPayload['metadata'] = metadata;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "entity_type", entityType);
+        Client.appendQuery(uri, "entity_ref", entityRef);
+        Client.appendQuery(uri, "type", type);
+        Client.appendQuery(uri, "group_id", groupId);
+        Client.appendQuery(uri, "localizable", localizable);
+        Client.appendQuery(uri, "scopable", scopable);
+        Client.appendQuery(uri, "is_unique", isUnique);
+        Client.appendQuery(uri, "is_required", isRequired);
+        Client.appendQuery(uri, "is_filterable", isFilterable);
+        Client.appendQuery(uri, "usable_in_grid", usableInGrid);
+        Client.appendQuery(uri, "validation", validation);
+        Client.appendQuery(uri, "config", config);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "storefront_visible", storefrontVisible);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "external_refs", externalRefs);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "source_data", sourceData);
+        Client.appendQuery(uri, "metadata", metadata);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2381,29 +2404,34 @@ export class ProductsDataModel {
      * @param {string} params.code - The attribute's stable identifier — the KEY its value is stored under inside `attribute_values`, and the name a category rule addresses as `attribute:<code>`. Unique per (`entity_type`, `entity_ref`) in this tenant.
      * @param {string} params.type - Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} params.config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
+     * @param {object | any[]} params.config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
      * @param {string} params.entityRef - Narrows `entity_type` to ONE reference entity or asset family, by its code — the attributes of `brand` rather than of every reference entity. Null for a plain product attribute.
      * @param {string} params.entityType - Which kind of record carries this attribute: 'product' for the catalog itself, 'reference_entity', 'asset' or 'category' for the other things in this app that have attributes. Deliberately carries no CHECK — a tenant that models a fifth kind is served on it too.
      * @param {string} params.externalId - The key this attribute has in the system that owns the property model — an ETIM feature, an eCl@ss property, a column of a supplier's data sheet. Unique per tenant where set. It is the half that survives a rename of `code`, so an import maps a source property onto an attribute once rather than on every run.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} params.groupId - The `attribute_groups` row this attribute is filed under — the form section it appears in. Null is ungrouped, and an ungrouped field is rendered after every section that has a name.
      * @param {boolean} params.isFilterable - Offer this attribute as a filter in a product list. `GET /products/grid` reports exactly these attributes in its `filters` array, and nothing else reads the flag.
      * @param {boolean} params.isRequired - Whether a record of the reference entity this attribute belongs to must carry a value for it. A reference-entity record written without one is refused with 400 `required_attribute_missing`, and the fields read reports the field as required. Read only for `entity_type` `reference_entity`: a product's required attributes are its family's (`family_attributes.is_required`).
      * @param {boolean} params.isUnique - Declares that the value identifies the product — an EAN, a manufacturer part number. It is metadata a form and an importer read: no database index enforces it, because the value lives inside jsonb rather than in a column.
-     * @param {object} params.labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
+     * @param {object | any[]} params.labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
      * @param {boolean} params.localizable - True → the record holds ONE VALUE PER LOCALE, under `attribute_values.locale_specific.<locale>.<code>`. False → one value, under `attribute_values.common.<code>`. This flag is what decides where a write goes.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
      * @param {number} params.position - Where the field sits inside its group. A family may override it for its own form through `family_attributes.position`; this is the attribute's default.
      * @param {boolean} params.scopable - True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} params.storefrontVisible - Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`.
      * @param {boolean} params.usableInGrid - Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these.
-     * @param {object} params.validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {object | any[]} params.validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Attributes>}
      */
-    productsAttributesCreate(params: { code: string, type: string, active?: boolean, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object }): Promise<Models.Attributes>;
+    productsAttributesCreate(params: { code: string, type: string, active?: boolean, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string }): Promise<Models.Attributes>;
     /**
      * Creates one attribute and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -2414,62 +2442,68 @@ export class ProductsDataModel {
      * @param {string} code - The attribute's stable identifier — the KEY its value is stored under inside `attribute_values`, and the name a category rule addresses as `attribute:<code>`. Unique per (`entity_type`, `entity_ref`) in this tenant.
      * @param {string} type - Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
+     * @param {object | any[]} config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
      * @param {string} entityRef - Narrows `entity_type` to ONE reference entity or asset family, by its code — the attributes of `brand` rather than of every reference entity. Null for a plain product attribute.
      * @param {string} entityType - Which kind of record carries this attribute: 'product' for the catalog itself, 'reference_entity', 'asset' or 'category' for the other things in this app that have attributes. Deliberately carries no CHECK — a tenant that models a fifth kind is served on it too.
      * @param {string} externalId - The key this attribute has in the system that owns the property model — an ETIM feature, an eCl@ss property, a column of a supplier's data sheet. Unique per tenant where set. It is the half that survives a rename of `code`, so an import maps a source property onto an attribute once rather than on every run.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} groupId - The `attribute_groups` row this attribute is filed under — the form section it appears in. Null is ungrouped, and an ungrouped field is rendered after every section that has a name.
      * @param {boolean} isFilterable - Offer this attribute as a filter in a product list. `GET /products/grid` reports exactly these attributes in its `filters` array, and nothing else reads the flag.
      * @param {boolean} isRequired - Whether a record of the reference entity this attribute belongs to must carry a value for it. A reference-entity record written without one is refused with 400 `required_attribute_missing`, and the fields read reports the field as required. Read only for `entity_type` `reference_entity`: a product's required attributes are its family's (`family_attributes.is_required`).
      * @param {boolean} isUnique - Declares that the value identifies the product — an EAN, a manufacturer part number. It is metadata a form and an importer read: no database index enforces it, because the value lives inside jsonb rather than in a column.
-     * @param {object} labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
+     * @param {object | any[]} labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
      * @param {boolean} localizable - True → the record holds ONE VALUE PER LOCALE, under `attribute_values.locale_specific.<locale>.<code>`. False → one value, under `attribute_values.common.<code>`. This flag is what decides where a write goes.
-     * @param {object} metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
      * @param {number} position - Where the field sits inside its group. A family may override it for its own form through `family_attributes.position`; this is the attribute's default.
      * @param {boolean} scopable - True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} storefrontVisible - Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`.
      * @param {boolean} usableInGrid - Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these.
-     * @param {object} validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {object | any[]} validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Attributes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributesCreate(code: string, type: string, active?: boolean, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object): Promise<Models.Attributes>;
+    productsAttributesCreate(code: string, type: string, active?: boolean, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string): Promise<Models.Attributes>;
     productsAttributesCreate(
-        paramsOrFirst: { code: string, type: string, active?: boolean, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object } | string,
-        ...rest: [(string)?, (boolean)?, (object)?, (string)?, (string)?, (string)?, (object)?, (string)?, (boolean)?, (boolean)?, (boolean)?, (object)?, (boolean)?, (object)?, (number)?, (boolean)?, (object)?, (string)?, (boolean)?, (boolean)?, (object)?]    
+        paramsOrFirst: { code: string, type: string, active?: boolean, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (object | any[])?, (string)?, (string)?, (string)?, (object | any[])?, (string)?, (boolean)?, (boolean)?, (boolean)?, (object | any[])?, (boolean)?, (object | any[])?, (number)?, (boolean)?, (object | any[])?, (string)?, (boolean)?, (boolean)?, (object | any[])?, (string)?]    
     ): Promise<Models.Attributes> {
-        let params: { code: string, type: string, active?: boolean, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object };
+        let params: { code: string, type: string, active?: boolean, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, type: string, active?: boolean, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object };
+            params = (paramsOrFirst || {}) as { code: string, type: string, active?: boolean, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 type: rest[0] as string,
                 active: rest[1] as boolean,
-                config: rest[2] as object,
+                config: rest[2] as object | any[],
                 entityRef: rest[3] as string,
                 entityType: rest[4] as string,
                 externalId: rest[5] as string,
-                externalRefs: rest[6] as object,
+                externalRefs: rest[6] as object | any[],
                 groupId: rest[7] as string,
                 isFilterable: rest[8] as boolean,
                 isRequired: rest[9] as boolean,
                 isUnique: rest[10] as boolean,
-                labels: rest[11] as object,
+                labels: rest[11] as object | any[],
                 localizable: rest[12] as boolean,
-                metadata: rest[13] as object,
+                metadata: rest[13] as object | any[],
                 position: rest[14] as number,
                 scopable: rest[15] as boolean,
-                sourceData: rest[16] as object,
+                sourceData: rest[16] as object | any[],
                 sourceSyncedAt: rest[17] as string,
                 storefrontVisible: rest[18] as boolean,
                 usableInGrid: rest[19] as boolean,
-                validation: rest[20] as object            
+                validation: rest[20] as object | any[],
+                idempotencyKey: rest[21] as string            
             };
         }
         
@@ -2495,6 +2529,7 @@ export class ProductsDataModel {
         const storefrontVisible = params.storefrontVisible;
         const usableInGrid = params.usableInGrid;
         const validation = params.validation;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -2574,7 +2609,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2593,10 +2632,15 @@ export class ProductsDataModel {
      * An id no attribute of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attributes`. An id no attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsAttributesDelete(params: { id: string }): Promise<{}>;
+    productsAttributesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one attribute by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -2605,35 +2649,47 @@ export class ProductsDataModel {
      * An id no attribute of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attributes`. An id no attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributesDelete(id: string): Promise<{}>;
+    productsAttributesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsAttributesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2692,11 +2748,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2717,30 +2774,35 @@ export class ProductsDataModel {
      * @param {string} params.id - The `attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attributes`. An id no attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.code - The attribute's stable identifier — the KEY its value is stored under inside `attribute_values`, and the name a category rule addresses as `attribute:<code>`. Unique per (`entity_type`, `entity_ref`) in this tenant.
-     * @param {object} params.config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
+     * @param {object | any[]} params.config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
      * @param {string} params.entityRef - Narrows `entity_type` to ONE reference entity or asset family, by its code — the attributes of `brand` rather than of every reference entity. Null for a plain product attribute.
      * @param {string} params.entityType - Which kind of record carries this attribute: 'product' for the catalog itself, 'reference_entity', 'asset' or 'category' for the other things in this app that have attributes. Deliberately carries no CHECK — a tenant that models a fifth kind is served on it too.
      * @param {string} params.externalId - The key this attribute has in the system that owns the property model — an ETIM feature, an eCl@ss property, a column of a supplier's data sheet. Unique per tenant where set. It is the half that survives a rename of `code`, so an import maps a source property onto an attribute once rather than on every run.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} params.groupId - The `attribute_groups` row this attribute is filed under — the form section it appears in. Null is ungrouped, and an ungrouped field is rendered after every section that has a name.
      * @param {boolean} params.isFilterable - Offer this attribute as a filter in a product list. `GET /products/grid` reports exactly these attributes in its `filters` array, and nothing else reads the flag.
      * @param {boolean} params.isRequired - Whether a record of the reference entity this attribute belongs to must carry a value for it. A reference-entity record written without one is refused with 400 `required_attribute_missing`, and the fields read reports the field as required. Read only for `entity_type` `reference_entity`: a product's required attributes are its family's (`family_attributes.is_required`).
      * @param {boolean} params.isUnique - Declares that the value identifies the product — an EAN, a manufacturer part number. It is metadata a form and an importer read: no database index enforces it, because the value lives inside jsonb rather than in a column.
-     * @param {object} params.labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
+     * @param {object | any[]} params.labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
      * @param {boolean} params.localizable - True → the record holds ONE VALUE PER LOCALE, under `attribute_values.locale_specific.<locale>.<code>`. False → one value, under `attribute_values.common.<code>`. This flag is what decides where a write goes.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
      * @param {number} params.position - Where the field sits inside its group. A family may override it for its own form through `family_attributes.position`; this is the attribute's default.
      * @param {boolean} params.scopable - True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} params.storefrontVisible - Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`.
      * @param {string} params.type - Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer.
      * @param {boolean} params.usableInGrid - Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these.
-     * @param {object} params.validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {object | any[]} params.validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Attributes>}
      */
-    productsAttributesUpdate(params: { id: string, active?: boolean, code?: string, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object }): Promise<Models.Attributes>;
+    productsAttributesUpdate(params: { id: string, active?: boolean, code?: string, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string }): Promise<Models.Attributes>;
     /**
      * Updates one attribute by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -2751,64 +2813,70 @@ export class ProductsDataModel {
      * @param {string} id - The `attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/attributes`. An id no attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} code - The attribute's stable identifier — the KEY its value is stored under inside `attribute_values`, and the name a category rule addresses as `attribute:<code>`. Unique per (`entity_type`, `entity_ref`) in this tenant.
-     * @param {object} config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
+     * @param {object | any[]} config - Type-specific settings; which keys apply depends on `type`. The ones this app reads: `units` (the unit list a measure attribute offers) and `reference_entity` (which entity a reference attribute draws its options from). The ones the cockpit edits alongside them: `unit`, `metric_family`, `decimals_allowed`, `asset_family`, `max_file_size`, `allowed_extensions`. For type `classification` (RAD-574): `system` and `feature` name the feature of the standard and cannot change, and `value_type` (select, number, range, boolean, text), `unit` (the unit's code) and `unit_symbol` are filled from the standard on create; `multiple: true` stores a select as several codes.
      * @param {string} entityRef - Narrows `entity_type` to ONE reference entity or asset family, by its code — the attributes of `brand` rather than of every reference entity. Null for a plain product attribute.
      * @param {string} entityType - Which kind of record carries this attribute: 'product' for the catalog itself, 'reference_entity', 'asset' or 'category' for the other things in this app that have attributes. Deliberately carries no CHECK — a tenant that models a fifth kind is served on it too.
      * @param {string} externalId - The key this attribute has in the system that owns the property model — an ETIM feature, an eCl@ss property, a column of a supplier's data sheet. Unique per tenant where set. It is the half that survives a rename of `code`, so an import maps a source property onto an attribute once rather than on every run.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} groupId - The `attribute_groups` row this attribute is filed under — the form section it appears in. Null is ungrouped, and an ungrouped field is rendered after every section that has a name.
      * @param {boolean} isFilterable - Offer this attribute as a filter in a product list. `GET /products/grid` reports exactly these attributes in its `filters` array, and nothing else reads the flag.
      * @param {boolean} isRequired - Whether a record of the reference entity this attribute belongs to must carry a value for it. A reference-entity record written without one is refused with 400 `required_attribute_missing`, and the fields read reports the field as required. Read only for `entity_type` `reference_entity`: a product's required attributes are its family's (`family_attributes.is_required`).
      * @param {boolean} isUnique - Declares that the value identifies the product — an EAN, a manufacturer part number. It is metadata a form and an importer read: no database index enforces it, because the value lives inside jsonb rather than in a column.
-     * @param {object} labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
+     * @param {object | any[]} labels - The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable.
      * @param {boolean} localizable - True → the record holds ONE VALUE PER LOCALE, under `attribute_values.locale_specific.<locale>.<code>`. False → one value, under `attribute_values.common.<code>`. This flag is what decides where a write goes.
-     * @param {object} metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns. `validation` and `config` are read by this app and mean something to it; this is the pocket for everything else an integration has to remember about an attribute — a mapping note, an owning team, an export flag. Nothing here reads it.
      * @param {number} position - Where the field sits inside its group. A family may override it for its own form through `family_attributes.position`; this is the attribute's default.
      * @param {boolean} scopable - True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
      * @param {boolean} storefrontVisible - Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`.
      * @param {string} type - Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer.
      * @param {boolean} usableInGrid - Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these.
-     * @param {object} validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {object | any[]} validation - Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Attributes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsAttributesUpdate(id: string, active?: boolean, code?: string, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object): Promise<Models.Attributes>;
+    productsAttributesUpdate(id: string, active?: boolean, code?: string, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string): Promise<Models.Attributes>;
     productsAttributesUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object } | string,
-        ...rest: [(boolean)?, (string)?, (object)?, (string)?, (string)?, (string)?, (object)?, (string)?, (boolean)?, (boolean)?, (boolean)?, (object)?, (boolean)?, (object)?, (number)?, (boolean)?, (object)?, (string)?, (boolean)?, (string)?, (boolean)?, (object)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (object | any[])?, (string)?, (string)?, (string)?, (object | any[])?, (string)?, (boolean)?, (boolean)?, (boolean)?, (object | any[])?, (boolean)?, (object | any[])?, (number)?, (boolean)?, (object | any[])?, (string)?, (boolean)?, (string)?, (boolean)?, (object | any[])?, (string)?]    
     ): Promise<Models.Attributes> {
-        let params: { id: string, active?: boolean, code?: string, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object };
+        let params: { id: string, active?: boolean, code?: string, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, config?: object, entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object, groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object, localizable?: boolean, metadata?: object, position?: number, scopable?: boolean, sourceData?: object, sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, config?: object | any[], entityRef?: string, entityType?: string, externalId?: string, externalRefs?: object | any[], groupId?: string, isFilterable?: boolean, isRequired?: boolean, isUnique?: boolean, labels?: object | any[], localizable?: boolean, metadata?: object | any[], position?: number, scopable?: boolean, sourceData?: object | any[], sourceSyncedAt?: string, storefrontVisible?: boolean, type?: string, usableInGrid?: boolean, validation?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 code: rest[1] as string,
-                config: rest[2] as object,
+                config: rest[2] as object | any[],
                 entityRef: rest[3] as string,
                 entityType: rest[4] as string,
                 externalId: rest[5] as string,
-                externalRefs: rest[6] as object,
+                externalRefs: rest[6] as object | any[],
                 groupId: rest[7] as string,
                 isFilterable: rest[8] as boolean,
                 isRequired: rest[9] as boolean,
                 isUnique: rest[10] as boolean,
-                labels: rest[11] as object,
+                labels: rest[11] as object | any[],
                 localizable: rest[12] as boolean,
-                metadata: rest[13] as object,
+                metadata: rest[13] as object | any[],
                 position: rest[14] as number,
                 scopable: rest[15] as boolean,
-                sourceData: rest[16] as object,
+                sourceData: rest[16] as object | any[],
                 sourceSyncedAt: rest[17] as string,
                 storefrontVisible: rest[18] as boolean,
                 type: rest[19] as string,
                 usableInGrid: rest[20] as boolean,
-                validation: rest[21] as object            
+                validation: rest[21] as object | any[],
+                idempotencyKey: rest[22] as string            
             };
         }
         
@@ -2835,12 +2903,13 @@ export class ProductsDataModel {
         const type = params.type;
         const usableInGrid = params.usableInGrid;
         const validation = params.validation;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2911,7 +2980,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3002,39 +3075,20 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/class_family_rules';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof system !== 'undefined') {
-            apiPayload['system'] = system;
-        }
-        if (typeof classCode !== 'undefined') {
-            apiPayload['class_code'] = classCode;
-        }
-        if (typeof classLabel !== 'undefined') {
-            apiPayload['class_label'] = classLabel;
-        }
-        if (typeof familyId !== 'undefined') {
-            apiPayload['family_id'] = familyId;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "system", system);
+        Client.appendQuery(uri, "class_code", classCode);
+        Client.appendQuery(uri, "class_label", classLabel);
+        Client.appendQuery(uri, "family_id", familyId);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3055,10 +3109,15 @@ export class ProductsDataModel {
      * @param {string} params.classCode - The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies.
      * @param {string} params.familyId - The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule.
      * @param {string} params.system - The standard of the class, by its code in capitals.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ClassFamilyRules>}
      */
-    productsClassFamilyRulesCreate(params: { classCode: string, familyId: string, system: string }): Promise<Models.ClassFamilyRules>;
+    productsClassFamilyRulesCreate(params: { classCode: string, familyId: string, system: string, idempotencyKey?: string }): Promise<Models.ClassFamilyRules>;
     /**
      * Creates one class family rule and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -3069,30 +3128,37 @@ export class ProductsDataModel {
      * @param {string} classCode - The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies.
      * @param {string} familyId - The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule.
      * @param {string} system - The standard of the class, by its code in capitals.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ClassFamilyRules>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsClassFamilyRulesCreate(classCode: string, familyId: string, system: string): Promise<Models.ClassFamilyRules>;
+    productsClassFamilyRulesCreate(classCode: string, familyId: string, system: string, idempotencyKey?: string): Promise<Models.ClassFamilyRules>;
     productsClassFamilyRulesCreate(
-        paramsOrFirst: { classCode: string, familyId: string, system: string } | string,
-        ...rest: [(string)?, (string)?]    
+        paramsOrFirst: { classCode: string, familyId: string, system: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?]    
     ): Promise<Models.ClassFamilyRules> {
-        let params: { classCode: string, familyId: string, system: string };
+        let params: { classCode: string, familyId: string, system: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { classCode: string, familyId: string, system: string };
+            params = (paramsOrFirst || {}) as { classCode: string, familyId: string, system: string, idempotencyKey?: string };
         } else {
             params = {
                 classCode: paramsOrFirst as string,
                 familyId: rest[0] as string,
-                system: rest[1] as string            
+                system: rest[1] as string,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const classCode = params.classCode;
         const familyId = params.familyId;
         const system = params.system;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof classCode === 'undefined') {
             throw new RevenexxException('Missing required parameter: "classCode"');
@@ -3118,7 +3184,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3137,10 +3207,15 @@ export class ProductsDataModel {
      * An id no class family rule of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `class_family_rules` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/class_family_rules`. An id no class family rule of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsClassFamilyRulesDelete(params: { id: string }): Promise<{}>;
+    productsClassFamilyRulesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one class family rule by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -3149,35 +3224,47 @@ export class ProductsDataModel {
      * An id no class family rule of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `class_family_rules` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/class_family_rules`. An id no class family rule of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsClassFamilyRulesDelete(id: string): Promise<{}>;
+    productsClassFamilyRulesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsClassFamilyRulesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3236,11 +3323,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3262,10 +3350,15 @@ export class ProductsDataModel {
      * @param {string} params.classCode - The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies.
      * @param {string} params.familyId - The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule.
      * @param {string} params.system - The standard of the class, by its code in capitals.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ClassFamilyRules>}
      */
-    productsClassFamilyRulesUpdate(params: { id: string, classCode?: string, familyId?: string, system?: string }): Promise<Models.ClassFamilyRules>;
+    productsClassFamilyRulesUpdate(params: { id: string, classCode?: string, familyId?: string, system?: string, idempotencyKey?: string }): Promise<Models.ClassFamilyRules>;
     /**
      * Updates one class family rule by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -3277,25 +3370,31 @@ export class ProductsDataModel {
      * @param {string} classCode - The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies.
      * @param {string} familyId - The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule.
      * @param {string} system - The standard of the class, by its code in capitals.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ClassFamilyRules>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsClassFamilyRulesUpdate(id: string, classCode?: string, familyId?: string, system?: string): Promise<Models.ClassFamilyRules>;
+    productsClassFamilyRulesUpdate(id: string, classCode?: string, familyId?: string, system?: string, idempotencyKey?: string): Promise<Models.ClassFamilyRules>;
     productsClassFamilyRulesUpdate(
-        paramsOrFirst: { id: string, classCode?: string, familyId?: string, system?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?]    
+        paramsOrFirst: { id: string, classCode?: string, familyId?: string, system?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.ClassFamilyRules> {
-        let params: { id: string, classCode?: string, familyId?: string, system?: string };
+        let params: { id: string, classCode?: string, familyId?: string, system?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, classCode?: string, familyId?: string, system?: string };
+            params = (paramsOrFirst || {}) as { id: string, classCode?: string, familyId?: string, system?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 classCode: rest[0] as string,
                 familyId: rest[1] as string,
-                system: rest[2] as string            
+                system: rest[2] as string,
+                idempotencyKey: rest[3] as string            
             };
         }
         
@@ -3303,12 +3402,13 @@ export class ProductsDataModel {
         const classCode = params.classCode;
         const familyId = params.familyId;
         const system = params.system;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/class_family_rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof classCode !== 'undefined') {
             apiPayload['class_code'] = classCode;
@@ -3322,7 +3422,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3337,33 +3441,46 @@ export class ProductsDataModel {
      * Creates the smallest catalog model a tenant can work with, for a tenant that has none: the product attributes `name` (text, localizable), `description` (textarea, localizable) and `images` (asset_collection), and the family `standard` („Standard“) carrying the three, with `name` as its label attribute and required, and `images` as its image attribute. It writes only into a tenant without any attribute or family — the rows an earlier run of this call wrote excepted, so a run that stopped half-way is finished by the next. A tenant with one attribute or family of its own is answered `seeded: false` with `reason: not_empty` and nothing is written. Idempotent: a second run writes nothing. The model is founded without a market. The install announcement runs the same seeding, but it is not reliably delivered, so support can call this for an existing empty tenant.
      *
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ProductDefaultsResult>}
      */
-    productsDefaultsRun(params: { data: object }): Promise<Models.ProductDefaultsResult>;
+    productsDefaultsRun(params: { data: object, idempotencyKey?: string }): Promise<Models.ProductDefaultsResult>;
     /**
      * Creates the smallest catalog model a tenant can work with, for a tenant that has none: the product attributes `name` (text, localizable), `description` (textarea, localizable) and `images` (asset_collection), and the family `standard` („Standard“) carrying the three, with `name` as its label attribute and required, and `images` as its image attribute. It writes only into a tenant without any attribute or family — the rows an earlier run of this call wrote excepted, so a run that stopped half-way is finished by the next. A tenant with one attribute or family of its own is answered `seeded: false` with `reason: not_empty` and nothing is written. Idempotent: a second run writes nothing. The model is founded without a market. The install announcement runs the same seeding, but it is not reliably delivered, so support can call this for an existing empty tenant.
      *
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ProductDefaultsResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsDefaultsRun(data: object): Promise<Models.ProductDefaultsResult>;
+    productsDefaultsRun(data: object, idempotencyKey?: string): Promise<Models.ProductDefaultsResult>;
     productsDefaultsRun(
-        paramsOrFirst: { data: object } | object    
+        paramsOrFirst: { data: object, idempotencyKey?: string } | object,
+        ...rest: [(string)?]    
     ): Promise<Models.ProductDefaultsResult> {
-        let params: { data: object };
+        let params: { data: object, idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { data: object };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { data: object, idempotencyKey?: string };
         } else {
             params = {
-                data: paramsOrFirst as object            
+                data: paramsOrFirst as object,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof data === 'undefined') {
             throw new RevenexxException('Missing required parameter: "data"');
@@ -3377,7 +3494,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3496,60 +3617,27 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/families';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof labelAttribute !== 'undefined') {
-            apiPayload['label_attribute'] = labelAttribute;
-        }
-        if (typeof imageAttribute !== 'undefined') {
-            apiPayload['image_attribute'] = imageAttribute;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof highlightAttributes !== 'undefined') {
-            apiPayload['highlight_attributes'] = highlightAttributes;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof externalRefs !== 'undefined') {
-            apiPayload['external_refs'] = externalRefs;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof sourceData !== 'undefined') {
-            apiPayload['source_data'] = sourceData;
-        }
-        if (typeof metadata !== 'undefined') {
-            apiPayload['metadata'] = metadata;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "label_attribute", labelAttribute);
+        Client.appendQuery(uri, "image_attribute", imageAttribute);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "highlight_attributes", highlightAttributes);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "external_refs", externalRefs);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "source_data", sourceData);
+        Client.appendQuery(uri, "metadata", metadata);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3570,18 +3658,23 @@ export class ProductsDataModel {
      * @param {string} params.code - The family's stable identifier — which set of attributes a product of this family HAS. Unique per tenant, and the value `GET /products/attribute-schema?family_code=` resolves.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.externalId - The key this family has in the system that owns the classification — an ETIM class, an eCl@ss class, a supplier's article type. Unique per tenant where set, and what an import joins on to decide which family a delivered article belongs in.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
      * @param {string} params.imageAttribute - Which attribute code carries the product's main image — the one a grid thumbnail and a picker read.
      * @param {string} params.labelAttribute - Which attribute CODE carries the display name of a product in this family. A product's name is an attribute, not a column, and which attribute it is, is per family. Null falls back to the `default_label_attribute` setting and then to the conventional `name`.
-     * @param {object} params.labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Families>}
      */
-    productsFamiliesCreate(params: { code: string, active?: boolean, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string }): Promise<Models.Families>;
+    productsFamiliesCreate(params: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.Families>;
     /**
      * Creates one family and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -3592,40 +3685,46 @@ export class ProductsDataModel {
      * @param {string} code - The family's stable identifier — which set of attributes a product of this family HAS. Unique per tenant, and the value `GET /products/attribute-schema?family_code=` resolves.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} externalId - The key this family has in the system that owns the classification — an ETIM class, an eCl@ss class, a supplier's article type. Unique per tenant where set, and what an import joins on to decide which family a delivered article belongs in.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
      * @param {string} imageAttribute - Which attribute code carries the product's main image — the one a grid thumbnail and a picker read.
      * @param {string} labelAttribute - Which attribute CODE carries the display name of a product in this family. A product's name is an attribute, not a column, and which attribute it is, is per family. Null falls back to the `default_label_attribute` setting and then to the conventional `name`.
-     * @param {object} labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Families>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamiliesCreate(code: string, active?: boolean, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string): Promise<Models.Families>;
+    productsFamiliesCreate(code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.Families>;
     productsFamiliesCreate(
-        paramsOrFirst: { code: string, active?: boolean, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string } | string,
-        ...rest: [(boolean)?, (string)?, (object)?, (object)?, (string)?, (string)?, (object)?, (object)?, (object)?, (string)?]    
+        paramsOrFirst: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (object | any[])?, (object | any[])?, (string)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (string)?, (string)?]    
     ): Promise<Models.Families> {
-        let params: { code: string, active?: boolean, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+        let params: { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, active?: boolean, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+            params = (paramsOrFirst || {}) as { code: string, active?: boolean, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 externalId: rest[1] as string,
-                externalRefs: rest[2] as object,
-                highlightAttributes: rest[3] as object,
+                externalRefs: rest[2] as object | any[],
+                highlightAttributes: rest[3] as object | any[],
                 imageAttribute: rest[4] as string,
                 labelAttribute: rest[5] as string,
-                labels: rest[6] as object,
-                metadata: rest[7] as object,
-                sourceData: rest[8] as object,
-                sourceSyncedAt: rest[9] as string            
+                labels: rest[6] as object | any[],
+                metadata: rest[7] as object | any[],
+                sourceData: rest[8] as object | any[],
+                sourceSyncedAt: rest[9] as string,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -3640,6 +3739,7 @@ export class ProductsDataModel {
         const metadata = params.metadata;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -3683,7 +3783,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3702,10 +3806,15 @@ export class ProductsDataModel {
      * An id no family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsFamiliesDelete(params: { id: string }): Promise<{}>;
+    productsFamiliesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one family by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -3714,35 +3823,47 @@ export class ProductsDataModel {
      * An id no family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamiliesDelete(id: string): Promise<{}>;
+    productsFamiliesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsFamiliesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3801,11 +3922,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -3827,18 +3949,23 @@ export class ProductsDataModel {
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.code - The family's stable identifier — which set of attributes a product of this family HAS. Unique per tenant, and the value `GET /products/attribute-schema?family_code=` resolves.
      * @param {string} params.externalId - The key this family has in the system that owns the classification — an ETIM class, an eCl@ss class, a supplier's article type. Unique per tenant where set, and what an import joins on to decide which family a delivered article belongs in.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
      * @param {string} params.imageAttribute - Which attribute code carries the product's main image — the one a grid thumbnail and a picker read.
      * @param {string} params.labelAttribute - Which attribute CODE carries the display name of a product in this family. A product's name is an attribute, not a column, and which attribute it is, is per family. Null falls back to the `default_label_attribute` setting and then to the conventional `name`.
-     * @param {object} params.labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Families>}
      */
-    productsFamiliesUpdate(params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string }): Promise<Models.Families>;
+    productsFamiliesUpdate(params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.Families>;
     /**
      * Updates one family by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -3850,41 +3977,47 @@ export class ProductsDataModel {
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} code - The family's stable identifier — which set of attributes a product of this family HAS. Unique per tenant, and the value `GET /products/attribute-schema?family_code=` resolves.
      * @param {string} externalId - The key this family has in the system that owns the classification — an ETIM class, an eCl@ss class, a supplier's article type. Unique per tenant where set, and what an import joins on to decide which family a delivered article belongs in.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} highlightAttributes - The features a shop shows at the top of the product page for this family, as attribute codes in the order shown (RAD-587, E44). A product may name its own instead. A read of a product answers the first six it holds a value for, resolved, as `highlights`. Each code must be a product attribute; at most 20.
      * @param {string} imageAttribute - Which attribute code carries the product's main image — the one a grid thumbnail and a picker read.
      * @param {string} labelAttribute - Which attribute CODE carries the display name of a product in this family. A product's name is an attribute, not a column, and which attribute it is, is per family. Null falls back to the `default_label_attribute` setting and then to the conventional `name`.
-     * @param {object} labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} labels - What the family is called, per language tag — the name an operator picks from, while the code is what everything else joins on.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for anything about a family this app does not model. `source_data` is the source's account of the row; this one is yours. Nothing here reads it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Families>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamiliesUpdate(id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string): Promise<Models.Families>;
+    productsFamiliesUpdate(id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.Families>;
     productsFamiliesUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string } | string,
-        ...rest: [(boolean)?, (string)?, (string)?, (object)?, (object)?, (string)?, (string)?, (object)?, (object)?, (object)?, (string)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (string)?, (object | any[])?, (object | any[])?, (string)?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (string)?, (string)?]    
     ): Promise<Models.Families> {
-        let params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+        let params: { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object, highlightAttributes?: object, imageAttribute?: string, labelAttribute?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, externalId?: string, externalRefs?: object | any[], highlightAttributes?: object | any[], imageAttribute?: string, labelAttribute?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 code: rest[1] as string,
                 externalId: rest[2] as string,
-                externalRefs: rest[3] as object,
-                highlightAttributes: rest[4] as object,
+                externalRefs: rest[3] as object | any[],
+                highlightAttributes: rest[4] as object | any[],
                 imageAttribute: rest[5] as string,
                 labelAttribute: rest[6] as string,
-                labels: rest[7] as object,
-                metadata: rest[8] as object,
-                sourceData: rest[9] as object,
-                sourceSyncedAt: rest[10] as string            
+                labels: rest[7] as object | any[],
+                metadata: rest[8] as object | any[],
+                sourceData: rest[9] as object | any[],
+                sourceSyncedAt: rest[10] as string,
+                idempotencyKey: rest[11] as string            
             };
         }
         
@@ -3900,12 +4033,13 @@ export class ProductsDataModel {
         const metadata = params.metadata;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -3943,7 +4077,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -3961,10 +4099,15 @@ export class ProductsDataModel {
      *
      * @param {string} params.id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {string} params.cursor - The `cursor` a previous call returned, to continue that pass.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyCompletenessResult>}
      */
-    productsFamiliesCompleteness(params: { id: string, cursor?: string }): Promise<Models.FamilyCompletenessResult>;
+    productsFamiliesCompleteness(params: { id: string, cursor?: string, idempotencyKey?: string }): Promise<Models.FamilyCompletenessResult>;
     /**
      * Measures again every product of this family whose stored completeness was taken against requirements other than the family's current ones (RAD-375). A change to a family's required attributes measures what fits its own call and leaves the rest to this route and to the nightly `measure-completeness` schedule. Only a measurement that changed is written, and `product.completeness_changed` is published only for a score that moved.
      * 
@@ -3972,34 +4115,41 @@ export class ProductsDataModel {
      *
      * @param {string} id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {string} cursor - The `cursor` a previous call returned, to continue that pass.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyCompletenessResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamiliesCompleteness(id: string, cursor?: string): Promise<Models.FamilyCompletenessResult>;
+    productsFamiliesCompleteness(id: string, cursor?: string, idempotencyKey?: string): Promise<Models.FamilyCompletenessResult>;
     productsFamiliesCompleteness(
-        paramsOrFirst: { id: string, cursor?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { id: string, cursor?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.FamilyCompletenessResult> {
-        let params: { id: string, cursor?: string };
+        let params: { id: string, cursor?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, cursor?: string };
+            params = (paramsOrFirst || {}) as { id: string, cursor?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                cursor: rest[0] as string            
+                cursor: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const cursor = params.cursor;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}/completeness'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}/completeness'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof cursor !== 'undefined') {
             apiPayload['cursor'] = cursor;
@@ -4007,7 +4157,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4059,14 +4213,13 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}/group-suggestions'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}/group-suggestions'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
-        if (typeof locale !== 'undefined') {
-            apiPayload['locale'] = locale;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "locale", locale);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4082,43 +4235,55 @@ export class ProductsDataModel {
      *
      * @param {string} params.id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {string[]} params.familyAttributes - The family attributes whose suggestion is accepted. Left out: every suggestion.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyGroupSuggestionsApplyResult>}
      */
-    productsFamiliesGroupSuggestionsApply(params: { id: string, familyAttributes?: string[] }): Promise<Models.FamilyGroupSuggestionsApplyResult>;
+    productsFamiliesGroupSuggestionsApply(params: { id: string, familyAttributes?: string[], idempotencyKey?: string }): Promise<Models.FamilyGroupSuggestionsApplyResult>;
     /**
      * Files the suggestions the merchant accepted: each named family attribute that is still suggested gets the suggested group as its family group. A group the tenant does not have is created first, once, after its last group, with the table's code and German and English labels. A family attribute no longer suggested (filed meanwhile) is answered in `not_suggested` and left alone. Both writes are the record writes, so a data model the source leads refuses a person with 403.
      *
      * @param {string} id - The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {string[]} familyAttributes - The family attributes whose suggestion is accepted. Left out: every suggestion.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyGroupSuggestionsApplyResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamiliesGroupSuggestionsApply(id: string, familyAttributes?: string[]): Promise<Models.FamilyGroupSuggestionsApplyResult>;
+    productsFamiliesGroupSuggestionsApply(id: string, familyAttributes?: string[], idempotencyKey?: string): Promise<Models.FamilyGroupSuggestionsApplyResult>;
     productsFamiliesGroupSuggestionsApply(
-        paramsOrFirst: { id: string, familyAttributes?: string[] } | string,
-        ...rest: [(string[])?]    
+        paramsOrFirst: { id: string, familyAttributes?: string[], idempotencyKey?: string } | string,
+        ...rest: [(string[])?, (string)?]    
     ): Promise<Models.FamilyGroupSuggestionsApplyResult> {
-        let params: { id: string, familyAttributes?: string[] };
+        let params: { id: string, familyAttributes?: string[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, familyAttributes?: string[] };
+            params = (paramsOrFirst || {}) as { id: string, familyAttributes?: string[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                familyAttributes: rest[0] as string[]            
+                familyAttributes: rest[0] as string[],
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const familyAttributes = params.familyAttributes;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}/group-suggestions/apply'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}/group-suggestions/apply'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof familyAttributes !== 'undefined') {
             apiPayload['family_attributes'] = familyAttributes;
@@ -4126,7 +4291,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4173,11 +4342,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/families/{id}/highlight-options'.replace('{id}', String(id));
+        const apiPath = '/v1/products/families/{id}/highlight-options'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4276,45 +4446,22 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/family_attributes';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof familyId !== 'undefined') {
-            apiPayload['family_id'] = familyId;
-        }
-        if (typeof attributeId !== 'undefined') {
-            apiPayload['attribute_id'] = attributeId;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof isRequired !== 'undefined') {
-            apiPayload['is_required'] = isRequired;
-        }
-        if (typeof requiredChannels !== 'undefined') {
-            apiPayload['required_channels'] = requiredChannels;
-        }
-        if (typeof groupId !== 'undefined') {
-            apiPayload['group_id'] = groupId;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "family_id", familyId);
+        Client.appendQuery(uri, "attribute_id", attributeId);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "is_required", isRequired);
+        Client.appendQuery(uri, "required_channels", requiredChannels);
+        Client.appendQuery(uri, "group_id", groupId);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4337,11 +4484,16 @@ export class ProductsDataModel {
      * @param {string} params.groupId - The display group this family files the attribute under (RAD-576) — the section of the product form and the datasheet it appears in for products of THIS family. Wins over the attribute's own `group_id` inside the family; null falls back to it. A group nobody created is refused with 400 `unknown_group`, a retired one with 409 `entry_inactive`; deleting the group sets this back to null.
      * @param {boolean} params.isRequired - The attribute has to carry a value for a product of this family to count as complete. `POST /products/{id}/completeness` measures exactly these and nothing else.
      * @param {number} params.position - The family's own ordering of this attribute, which overrides the attribute's default `position` in this family's form.
-     * @param {object} params.requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {object | any[]} params.requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyAttributes>}
      */
-    productsFamilyAttributesCreate(params: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object }): Promise<Models.FamilyAttributes>;
+    productsFamilyAttributesCreate(params: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string }): Promise<Models.FamilyAttributes>;
     /**
      * Creates one family attribute and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -4354,20 +4506,25 @@ export class ProductsDataModel {
      * @param {string} groupId - The display group this family files the attribute under (RAD-576) — the section of the product form and the datasheet it appears in for products of THIS family. Wins over the attribute's own `group_id` inside the family; null falls back to it. A group nobody created is refused with 400 `unknown_group`, a retired one with 409 `entry_inactive`; deleting the group sets this back to null.
      * @param {boolean} isRequired - The attribute has to carry a value for a product of this family to count as complete. `POST /products/{id}/completeness` measures exactly these and nothing else.
      * @param {number} position - The family's own ordering of this attribute, which overrides the attribute's default `position` in this family's form.
-     * @param {object} requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {object | any[]} requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyAttributes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyAttributesCreate(attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object): Promise<Models.FamilyAttributes>;
+    productsFamilyAttributesCreate(attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string): Promise<Models.FamilyAttributes>;
     productsFamilyAttributesCreate(
-        paramsOrFirst: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object } | string,
-        ...rest: [(string)?, (string)?, (boolean)?, (number)?, (object)?]    
+        paramsOrFirst: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (boolean)?, (number)?, (object | any[])?, (string)?]    
     ): Promise<Models.FamilyAttributes> {
-        let params: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object };
+        let params: { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object };
+            params = (paramsOrFirst || {}) as { attributeId: string, familyId: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 attributeId: paramsOrFirst as string,
@@ -4375,7 +4532,8 @@ export class ProductsDataModel {
                 groupId: rest[1] as string,
                 isRequired: rest[2] as boolean,
                 position: rest[3] as number,
-                requiredChannels: rest[4] as object            
+                requiredChannels: rest[4] as object | any[],
+                idempotencyKey: rest[5] as string            
             };
         }
         
@@ -4385,6 +4543,7 @@ export class ProductsDataModel {
         const isRequired = params.isRequired;
         const position = params.position;
         const requiredChannels = params.requiredChannels;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof attributeId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "attributeId"');
@@ -4416,7 +4575,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4435,10 +4598,15 @@ export class ProductsDataModel {
      * An id no family attribute of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `family_attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_attributes`. An id no family attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsFamilyAttributesDelete(params: { id: string }): Promise<{}>;
+    productsFamilyAttributesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one family attribute by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -4447,35 +4615,47 @@ export class ProductsDataModel {
      * An id no family attribute of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `family_attributes` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_attributes`. An id no family attribute of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyAttributesDelete(id: string): Promise<{}>;
+    productsFamilyAttributesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsFamilyAttributesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4534,11 +4714,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4562,11 +4743,16 @@ export class ProductsDataModel {
      * @param {string} params.groupId - The display group this family files the attribute under (RAD-576) — the section of the product form and the datasheet it appears in for products of THIS family. Wins over the attribute's own `group_id` inside the family; null falls back to it. A group nobody created is refused with 400 `unknown_group`, a retired one with 409 `entry_inactive`; deleting the group sets this back to null.
      * @param {boolean} params.isRequired - The attribute has to carry a value for a product of this family to count as complete. `POST /products/{id}/completeness` measures exactly these and nothing else.
      * @param {number} params.position - The family's own ordering of this attribute, which overrides the attribute's default `position` in this family's form.
-     * @param {object} params.requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {object | any[]} params.requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyAttributes>}
      */
-    productsFamilyAttributesUpdate(params: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object }): Promise<Models.FamilyAttributes>;
+    productsFamilyAttributesUpdate(params: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string }): Promise<Models.FamilyAttributes>;
     /**
      * Updates one family attribute by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -4580,20 +4766,25 @@ export class ProductsDataModel {
      * @param {string} groupId - The display group this family files the attribute under (RAD-576) — the section of the product form and the datasheet it appears in for products of THIS family. Wins over the attribute's own `group_id` inside the family; null falls back to it. A group nobody created is refused with 400 `unknown_group`, a retired one with 409 `entry_inactive`; deleting the group sets this back to null.
      * @param {boolean} isRequired - The attribute has to carry a value for a product of this family to count as complete. `POST /products/{id}/completeness` measures exactly these and nothing else.
      * @param {number} position - The family's own ordering of this attribute, which overrides the attribute's default `position` in this family's form.
-     * @param {object} requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {object | any[]} requiredChannels - Narrows `is_required` to named channels. NULL or an empty list means required EVERYWHERE, not nowhere — that is how every required link in the wild is stored, and reading an empty list as "nowhere" reports a fully configured family as demanding nothing.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyAttributes>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyAttributesUpdate(id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object): Promise<Models.FamilyAttributes>;
+    productsFamilyAttributesUpdate(id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string): Promise<Models.FamilyAttributes>;
     productsFamilyAttributesUpdate(
-        paramsOrFirst: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object } | string,
-        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (number)?, (object)?]    
+        paramsOrFirst: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (number)?, (object | any[])?, (string)?]    
     ): Promise<Models.FamilyAttributes> {
-        let params: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object };
+        let params: { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object };
+            params = (paramsOrFirst || {}) as { id: string, attributeId?: string, familyId?: string, groupId?: string, isRequired?: boolean, position?: number, requiredChannels?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -4602,7 +4793,8 @@ export class ProductsDataModel {
                 groupId: rest[2] as string,
                 isRequired: rest[3] as boolean,
                 position: rest[4] as number,
-                requiredChannels: rest[5] as object            
+                requiredChannels: rest[5] as object | any[],
+                idempotencyKey: rest[6] as string            
             };
         }
         
@@ -4613,12 +4805,13 @@ export class ProductsDataModel {
         const isRequired = params.isRequired;
         const position = params.position;
         const requiredChannels = params.requiredChannels;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_attributes/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof attributeId !== 'undefined') {
             apiPayload['attribute_id'] = attributeId;
@@ -4641,7 +4834,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4756,57 +4953,26 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/family_variants';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof familyId !== 'undefined') {
-            apiPayload['family_id'] = familyId;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof axes !== 'undefined') {
-            apiPayload['axes'] = axes;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof externalRefs !== 'undefined') {
-            apiPayload['external_refs'] = externalRefs;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof sourceData !== 'undefined') {
-            apiPayload['source_data'] = sourceData;
-        }
-        if (typeof metadata !== 'undefined') {
-            apiPayload['metadata'] = metadata;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "family_id", familyId);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "axes", axes);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "external_refs", externalRefs);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "source_data", sourceData);
+        Client.appendQuery(uri, "metadata", metadata);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -4827,17 +4993,22 @@ export class ProductsDataModel {
      * @param {string} params.code - The variant structure's stable identifier — how this family splits, not which product it splits. Unique per tenant.
      * @param {string} params.familyId - The family this variant structure belongs to. A family may carry several, and a product names the one it follows through `family_variant_id`.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} params.axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
+     * @param {object | any[]} params.axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
      * @param {string} params.externalId - The key this variant structure has in the system it came from. Unique per tenant where set, and usually null — few sources model how a family splits, so this is normally a structure somebody built here.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} params.labels - What the variant structure is called, per language tag.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.labels - What the variant structure is called, per language tag.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyVariants>}
      */
-    productsFamilyVariantsCreate(params: { code: string, familyId: string, active?: boolean, axes?: object, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string }): Promise<Models.FamilyVariants>;
+    productsFamilyVariantsCreate(params: { code: string, familyId: string, active?: boolean, axes?: object | any[], externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.FamilyVariants>;
     /**
      * Creates one family variant and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -4848,38 +5019,44 @@ export class ProductsDataModel {
      * @param {string} code - The variant structure's stable identifier — how this family splits, not which product it splits. Unique per tenant.
      * @param {string} familyId - The family this variant structure belongs to. A family may carry several, and a product names the one it follows through `family_variant_id`.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
+     * @param {object | any[]} axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
      * @param {string} externalId - The key this variant structure has in the system it came from. Unique per tenant where set, and usually null — few sources model how a family splits, so this is normally a structure somebody built here.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
-     * @param {object} labels - What the variant structure is called, per language tag.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} labels - What the variant structure is called, per language tag.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyVariants>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyVariantsCreate(code: string, familyId: string, active?: boolean, axes?: object, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string): Promise<Models.FamilyVariants>;
+    productsFamilyVariantsCreate(code: string, familyId: string, active?: boolean, axes?: object | any[], externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.FamilyVariants>;
     productsFamilyVariantsCreate(
-        paramsOrFirst: { code: string, familyId: string, active?: boolean, axes?: object, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string } | string,
-        ...rest: [(string)?, (boolean)?, (object)?, (string)?, (object)?, (object)?, (object)?, (object)?, (string)?]    
+        paramsOrFirst: { code: string, familyId: string, active?: boolean, axes?: object | any[], externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (object | any[])?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (object | any[])?, (string)?, (string)?]    
     ): Promise<Models.FamilyVariants> {
-        let params: { code: string, familyId: string, active?: boolean, axes?: object, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+        let params: { code: string, familyId: string, active?: boolean, axes?: object | any[], externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, familyId: string, active?: boolean, axes?: object, externalId?: string, externalRefs?: object, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+            params = (paramsOrFirst || {}) as { code: string, familyId: string, active?: boolean, axes?: object | any[], externalId?: string, externalRefs?: object | any[], labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 familyId: rest[0] as string,
                 active: rest[1] as boolean,
-                axes: rest[2] as object,
+                axes: rest[2] as object | any[],
                 externalId: rest[3] as string,
-                externalRefs: rest[4] as object,
-                labels: rest[5] as object,
-                metadata: rest[6] as object,
-                sourceData: rest[7] as object,
-                sourceSyncedAt: rest[8] as string            
+                externalRefs: rest[4] as object | any[],
+                labels: rest[5] as object | any[],
+                metadata: rest[6] as object | any[],
+                sourceData: rest[7] as object | any[],
+                sourceSyncedAt: rest[8] as string,
+                idempotencyKey: rest[9] as string            
             };
         }
         
@@ -4893,6 +5070,7 @@ export class ProductsDataModel {
         const metadata = params.metadata;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -4936,7 +5114,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -4955,10 +5137,15 @@ export class ProductsDataModel {
      * An id no family variant of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `family_variants` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_variants`. An id no family variant of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsFamilyVariantsDelete(params: { id: string }): Promise<{}>;
+    productsFamilyVariantsDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one family variant by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -4967,35 +5154,47 @@ export class ProductsDataModel {
      * An id no family variant of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `family_variants` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_variants`. An id no family variant of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyVariantsDelete(id: string): Promise<{}>;
+    productsFamilyVariantsDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsFamilyVariantsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -5054,11 +5253,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -5078,19 +5278,24 @@ export class ProductsDataModel {
      *
      * @param {string} params.id - The `family_variants` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_variants`. An id no family variant of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} params.axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
+     * @param {object | any[]} params.axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
      * @param {string} params.code - The variant structure's stable identifier — how this family splits, not which product it splits. Unique per tenant.
      * @param {string} params.externalId - The key this variant structure has in the system it came from. Unique per tenant where set, and usually null — few sources model how a family splits, so this is normally a structure somebody built here.
-     * @param {object} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} params.externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} params.familyId - The family this variant structure belongs to. A family may carry several, and a product names the one it follows through `family_variant_id`.
-     * @param {object} params.labels - What the variant structure is called, per language tag.
-     * @param {object} params.metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
-     * @param {object} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} params.labels - What the variant structure is called, per language tag.
+     * @param {object | any[]} params.metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
+     * @param {object | any[]} params.sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} params.sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyVariants>}
      */
-    productsFamilyVariantsUpdate(params: { id: string, active?: boolean, axes?: object, code?: string, externalId?: string, externalRefs?: object, familyId?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string }): Promise<Models.FamilyVariants>;
+    productsFamilyVariantsUpdate(params: { id: string, active?: boolean, axes?: object | any[], code?: string, externalId?: string, externalRefs?: object | any[], familyId?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.FamilyVariants>;
     /**
      * Updates one family variant by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -5100,41 +5305,47 @@ export class ProductsDataModel {
      *
      * @param {string} id - The `family_variants` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/family_variants`. An id no family variant of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
+     * @param {object | any[]} axes - The attribute codes a product model splits its variants on. Two shapes are in the wild and both are read: a bare list of codes, or one entry per level, outermost first — `[{"level": 1, "axes": ["colour"]}, {"level": 2, "axes": ["size"]}]`. An attribute named here is READ-ONLY on the model and set on each variant, which is what `AttributeField.readonly_reason` reports.
      * @param {string} code - The variant structure's stable identifier — how this family splits, not which product it splits. Unique per tenant.
      * @param {string} externalId - The key this variant structure has in the system it came from. Unique per tenant where set, and usually null — few sources model how a family splits, so this is normally a structure somebody built here.
-     * @param {object} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
+     * @param {object | any[]} externalRefs - Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer.
      * @param {string} familyId - The family this variant structure belongs to. A family may carry several, and a product names the one it follows through `family_variant_id`.
-     * @param {object} labels - What the variant structure is called, per language tag.
-     * @param {object} metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
-     * @param {object} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
+     * @param {object | any[]} labels - What the variant structure is called, per language tag.
+     * @param {object | any[]} metadata - Free-form jsonb this tenant owns, for anything about a variant structure this app does not model. Nothing here reads it.
+     * @param {object | any[]} sourceData - What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it.
      * @param {string} sourceSyncedAt - When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.FamilyVariants>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsFamilyVariantsUpdate(id: string, active?: boolean, axes?: object, code?: string, externalId?: string, externalRefs?: object, familyId?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string): Promise<Models.FamilyVariants>;
+    productsFamilyVariantsUpdate(id: string, active?: boolean, axes?: object | any[], code?: string, externalId?: string, externalRefs?: object | any[], familyId?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.FamilyVariants>;
     productsFamilyVariantsUpdate(
-        paramsOrFirst: { id: string, active?: boolean, axes?: object, code?: string, externalId?: string, externalRefs?: object, familyId?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string } | string,
-        ...rest: [(boolean)?, (object)?, (string)?, (string)?, (object)?, (string)?, (object)?, (object)?, (object)?, (string)?]    
+        paramsOrFirst: { id: string, active?: boolean, axes?: object | any[], code?: string, externalId?: string, externalRefs?: object | any[], familyId?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (object | any[])?, (string)?, (string)?, (object | any[])?, (string)?, (object | any[])?, (object | any[])?, (object | any[])?, (string)?, (string)?]    
     ): Promise<Models.FamilyVariants> {
-        let params: { id: string, active?: boolean, axes?: object, code?: string, externalId?: string, externalRefs?: object, familyId?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+        let params: { id: string, active?: boolean, axes?: object | any[], code?: string, externalId?: string, externalRefs?: object | any[], familyId?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, axes?: object, code?: string, externalId?: string, externalRefs?: object, familyId?: string, labels?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, axes?: object | any[], code?: string, externalId?: string, externalRefs?: object | any[], familyId?: string, labels?: object | any[], metadata?: object | any[], sourceData?: object | any[], sourceSyncedAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
-                axes: rest[1] as object,
+                axes: rest[1] as object | any[],
                 code: rest[2] as string,
                 externalId: rest[3] as string,
-                externalRefs: rest[4] as object,
+                externalRefs: rest[4] as object | any[],
                 familyId: rest[5] as string,
-                labels: rest[6] as object,
-                metadata: rest[7] as object,
-                sourceData: rest[8] as object,
-                sourceSyncedAt: rest[9] as string            
+                labels: rest[6] as object | any[],
+                metadata: rest[7] as object | any[],
+                sourceData: rest[8] as object | any[],
+                sourceSyncedAt: rest[9] as string,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -5149,12 +5360,13 @@ export class ProductsDataModel {
         const metadata = params.metadata;
         const sourceData = params.sourceData;
         const sourceSyncedAt = params.sourceSyncedAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/family_variants/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -5189,7 +5401,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -5284,42 +5500,21 @@ export class ProductsDataModel {
 
         const apiPath = '/v1/products/measurement_families';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof standardUnit !== 'undefined') {
-            apiPayload['standard_unit'] = standardUnit;
-        }
-        if (typeof units !== 'undefined') {
-            apiPayload['units'] = units;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "standard_unit", standardUnit);
+        Client.appendQuery(uri, "units", units);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -5340,12 +5535,17 @@ export class ProductsDataModel {
      * @param {string} params.code - The measurement family's stable identifier. A `measure` attribute names one and then offers that family's units.
      * @param {string} params.standardUnit - The unit every value of this family is converted to before it is compared or sorted — the unit each `convert_factor` is relative to.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} params.labels - What the measurement family is called, per language tag.
-     * @param {object} params.units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {object | any[]} params.labels - What the measurement family is called, per language tag.
+     * @param {object | any[]} params.units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MeasurementFamilies>}
      */
-    productsMeasurementFamiliesCreate(params: { code: string, standardUnit: string, active?: boolean, labels?: object, units?: object }): Promise<Models.MeasurementFamilies>;
+    productsMeasurementFamiliesCreate(params: { code: string, standardUnit: string, active?: boolean, labels?: object | any[], units?: object | any[], idempotencyKey?: string }): Promise<Models.MeasurementFamilies>;
     /**
      * Creates one measurement family and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
      * 
@@ -5356,28 +5556,34 @@ export class ProductsDataModel {
      * @param {string} code - The measurement family's stable identifier. A `measure` attribute names one and then offers that family's units.
      * @param {string} standardUnit - The unit every value of this family is converted to before it is compared or sorted — the unit each `convert_factor` is relative to.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
-     * @param {object} labels - What the measurement family is called, per language tag.
-     * @param {object} units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {object | any[]} labels - What the measurement family is called, per language tag.
+     * @param {object | any[]} units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MeasurementFamilies>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsMeasurementFamiliesCreate(code: string, standardUnit: string, active?: boolean, labels?: object, units?: object): Promise<Models.MeasurementFamilies>;
+    productsMeasurementFamiliesCreate(code: string, standardUnit: string, active?: boolean, labels?: object | any[], units?: object | any[], idempotencyKey?: string): Promise<Models.MeasurementFamilies>;
     productsMeasurementFamiliesCreate(
-        paramsOrFirst: { code: string, standardUnit: string, active?: boolean, labels?: object, units?: object } | string,
-        ...rest: [(string)?, (boolean)?, (object)?, (object)?]    
+        paramsOrFirst: { code: string, standardUnit: string, active?: boolean, labels?: object | any[], units?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (object | any[])?, (object | any[])?, (string)?]    
     ): Promise<Models.MeasurementFamilies> {
-        let params: { code: string, standardUnit: string, active?: boolean, labels?: object, units?: object };
+        let params: { code: string, standardUnit: string, active?: boolean, labels?: object | any[], units?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, standardUnit: string, active?: boolean, labels?: object, units?: object };
+            params = (paramsOrFirst || {}) as { code: string, standardUnit: string, active?: boolean, labels?: object | any[], units?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
                 standardUnit: rest[0] as string,
                 active: rest[1] as boolean,
-                labels: rest[2] as object,
-                units: rest[3] as object            
+                labels: rest[2] as object | any[],
+                units: rest[3] as object | any[],
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -5386,6 +5592,7 @@ export class ProductsDataModel {
         const active = params.active;
         const labels = params.labels;
         const units = params.units;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -5414,7 +5621,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -5433,10 +5644,15 @@ export class ProductsDataModel {
      * An id no measurement family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} params.id - The `measurement_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/measurement_families`. An id no measurement familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    productsMeasurementFamiliesDelete(params: { id: string }): Promise<{}>;
+    productsMeasurementFamiliesDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      * Deletes one measurement family by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
      * 
@@ -5445,35 +5661,47 @@ export class ProductsDataModel {
      * An id no measurement family of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one.
      *
      * @param {string} id - The `measurement_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/measurement_families`. An id no measurement familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsMeasurementFamiliesDelete(id: string): Promise<{}>;
+    productsMeasurementFamiliesDelete(id: string, idempotencyKey?: string): Promise<{}>;
     productsMeasurementFamiliesDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -5532,11 +5760,12 @@ export class ProductsDataModel {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -5557,13 +5786,18 @@ export class ProductsDataModel {
      * @param {string} params.id - The `measurement_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/measurement_families`. An id no measurement familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} params.active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} params.code - The measurement family's stable identifier. A `measure` attribute names one and then offers that family's units.
-     * @param {object} params.labels - What the measurement family is called, per language tag.
+     * @param {object | any[]} params.labels - What the measurement family is called, per language tag.
      * @param {string} params.standardUnit - The unit every value of this family is converted to before it is compared or sorted — the unit each `convert_factor` is relative to.
-     * @param {object} params.units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {object | any[]} params.units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MeasurementFamilies>}
      */
-    productsMeasurementFamiliesUpdate(params: { id: string, active?: boolean, code?: string, labels?: object, standardUnit?: string, units?: object }): Promise<Models.MeasurementFamilies>;
+    productsMeasurementFamiliesUpdate(params: { id: string, active?: boolean, code?: string, labels?: object | any[], standardUnit?: string, units?: object | any[], idempotencyKey?: string }): Promise<Models.MeasurementFamilies>;
     /**
      * Updates one measurement family by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
      * 
@@ -5574,30 +5808,36 @@ export class ProductsDataModel {
      * @param {string} id - The `measurement_families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/measurement_families`. An id no measurement familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached.
      * @param {boolean} active - False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true.
      * @param {string} code - The measurement family's stable identifier. A `measure` attribute names one and then offers that family's units.
-     * @param {object} labels - What the measurement family is called, per language tag.
+     * @param {object | any[]} labels - What the measurement family is called, per language tag.
      * @param {string} standardUnit - The unit every value of this family is converted to before it is compared or sorted — the unit each `convert_factor` is relative to.
-     * @param {object} units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {object | any[]} units - The units this family offers. `convert_factor` multiplies a value into `standard_unit`, so a gram is 0.001 kilograms; `symbol` is what a form prints next to the number.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MeasurementFamilies>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    productsMeasurementFamiliesUpdate(id: string, active?: boolean, code?: string, labels?: object, standardUnit?: string, units?: object): Promise<Models.MeasurementFamilies>;
+    productsMeasurementFamiliesUpdate(id: string, active?: boolean, code?: string, labels?: object | any[], standardUnit?: string, units?: object | any[], idempotencyKey?: string): Promise<Models.MeasurementFamilies>;
     productsMeasurementFamiliesUpdate(
-        paramsOrFirst: { id: string, active?: boolean, code?: string, labels?: object, standardUnit?: string, units?: object } | string,
-        ...rest: [(boolean)?, (string)?, (object)?, (string)?, (object)?]    
+        paramsOrFirst: { id: string, active?: boolean, code?: string, labels?: object | any[], standardUnit?: string, units?: object | any[], idempotencyKey?: string } | string,
+        ...rest: [(boolean)?, (string)?, (object | any[])?, (string)?, (object | any[])?, (string)?]    
     ): Promise<Models.MeasurementFamilies> {
-        let params: { id: string, active?: boolean, code?: string, labels?: object, standardUnit?: string, units?: object };
+        let params: { id: string, active?: boolean, code?: string, labels?: object | any[], standardUnit?: string, units?: object | any[], idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, labels?: object, standardUnit?: string, units?: object };
+            params = (paramsOrFirst || {}) as { id: string, active?: boolean, code?: string, labels?: object | any[], standardUnit?: string, units?: object | any[], idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 active: rest[0] as boolean,
                 code: rest[1] as string,
-                labels: rest[2] as object,
+                labels: rest[2] as object | any[],
                 standardUnit: rest[3] as string,
-                units: rest[4] as object            
+                units: rest[4] as object | any[],
+                idempotencyKey: rest[5] as string            
             };
         }
         
@@ -5607,12 +5847,13 @@ export class ProductsDataModel {
         const labels = params.labels;
         const standardUnit = params.standardUnit;
         const units = params.units;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/products/measurement_families/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -5632,7 +5873,11 @@ export class ProductsDataModel {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(

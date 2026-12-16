@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const promotionsRedemptions = new sdk.PromotionsRedemptions(client);
 
-const result = await promotionsRedemptions.promotionsRedemptionsSweep();
+const result = await promotionsRedemptions.promotionsRedemptionsSweep({
+    idempotencyKey: '' // optional
+});
 ```

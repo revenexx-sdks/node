@@ -10,6 +10,7 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsUnarchive({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

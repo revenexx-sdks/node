@@ -10,6 +10,7 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthLogout({
     sessionId: 'ses_5f2a91c3d7',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 });
 ```

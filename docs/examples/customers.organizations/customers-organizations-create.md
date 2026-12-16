@@ -10,7 +10,10 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsCreate({
     name: 'Beispiel Industrietechnik GmbH',
-    allowedPaymentMethods: ["novalnet","invoice"], // optional
+    allowedPaymentMethods: [
+        "novalnet",
+        "invoice"
+    ], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional
@@ -31,6 +34,9 @@ const result = await customersOrganizations.customersOrganizationsCreate({
     }, // optional
     shippingAdvice: sdk.ShippingAdvice.Partial, // optional
     status: sdk.OrganizationStatus.Active, // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 });
 ```

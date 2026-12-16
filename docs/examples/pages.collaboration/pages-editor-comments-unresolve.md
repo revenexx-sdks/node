@@ -10,6 +10,7 @@ const pagesCollaboration = new sdk.PagesCollaboration(client);
 
 const result = await pagesCollaboration.pagesEditorCommentsUnresolve({
     pageId: '',
-    uuid: ''
+    uuid: '',
+    idempotencyKey: '' // optional
 });
 ```

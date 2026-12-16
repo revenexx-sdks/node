@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
-const result = await loyaltyRewards.loyaltyRewardsPurge();
+const result = await loyaltyRewards.loyaltyRewardsPurge({
+    idempotencyKey: '' // optional
+});
 ```

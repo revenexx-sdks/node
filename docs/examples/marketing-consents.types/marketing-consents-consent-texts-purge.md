@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
-const result = await marketingConsentsTypes.marketingConsentsConsentTextsPurge();
+const result = await marketingConsentsTypes.marketingConsentsConsentTextsPurge({
+    idempotencyKey: '' // optional
+});
 ```

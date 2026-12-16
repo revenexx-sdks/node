@@ -15,6 +15,7 @@ const result = await pages.pagesPopupsUpdate({
     label: 'Newsletter-Anmeldung Winter', // optional
     metadata: {}, // optional
     popup: {}, // optional
-    tree: {} // optional
+    tree: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

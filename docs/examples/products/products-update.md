@@ -93,6 +93,7 @@ const result = await products.productsUpdate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.ProductsStatus.Draft, // optional
     taxClass: 'standard', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

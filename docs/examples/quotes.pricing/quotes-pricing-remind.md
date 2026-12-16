@@ -10,6 +10,7 @@ const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingRemind({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

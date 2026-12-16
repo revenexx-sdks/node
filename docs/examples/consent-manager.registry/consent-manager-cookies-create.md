@@ -12,7 +12,7 @@ const result = await consentManagerRegistry.consentManagerCookiesCreate({
     name: '_ga',
     vendorId: '',
     createdAt: '', // optional
-    description: {}, // optional
+    description: null, // optional
     duration: {
         "de": "2 Jahre",
         "en": "2 years"
@@ -21,6 +21,7 @@ const result = await consentManagerRegistry.consentManagerCookiesCreate({
     id: '', // optional
     kind: sdk.ConsentManagerCookiesListKind.Cookie, // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

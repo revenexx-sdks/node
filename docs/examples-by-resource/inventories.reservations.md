@@ -15,7 +15,8 @@ const client = new sdk.Client()
 const inventoriesReservations = new sdk.InventoriesReservations(client);
 
 const result = await inventoriesReservations.inventoriesCommit({
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -34,7 +35,8 @@ const client = new sdk.Client()
 const inventoriesReservations = new sdk.InventoriesReservations(client);
 
 const result = await inventoriesReservations.inventoriesRelease({
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -85,7 +87,8 @@ const client = new sdk.Client()
 const inventoriesReservations = new sdk.InventoriesReservations(client);
 
 const result = await inventoriesReservations.inventoriesReservationsSweep({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -130,6 +133,7 @@ const result = await inventoriesReservations.inventoriesReserve({
     productId: '', // optional
     quantity: 2, // optional
     shipTo: {}, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 });
 ```

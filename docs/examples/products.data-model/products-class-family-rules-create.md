@@ -11,6 +11,7 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 const result = await productsDataModel.productsClassFamilyRulesCreate({
     classCode: 'EC000062',
     familyId: '',
-    system: 'ETIM'
+    system: 'ETIM',
+    idempotencyKey: '' // optional
 });
 ```

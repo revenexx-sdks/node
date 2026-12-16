@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsPortal = new sdk.SalesRepsPortal(client);
 
 const result = await salesRepsPortal.salesRepsActingEnd({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

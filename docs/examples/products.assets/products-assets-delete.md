@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsAssets = new sdk.ProductsAssets(client);
 
 const result = await productsAssets.productsAssetsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

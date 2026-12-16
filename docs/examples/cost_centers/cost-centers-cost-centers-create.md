@@ -30,6 +30,7 @@ const result = await costCenters.costCentersCostCentersCreate({
         },
         "system": "business-central"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```

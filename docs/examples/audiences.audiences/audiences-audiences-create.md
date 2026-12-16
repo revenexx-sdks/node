@@ -19,6 +19,7 @@ const result = await audiencesAudiences.audiencesAudiencesCreate({
     metadata: null, // optional
     ruleMatch: sdk.RuleMatch.All, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```

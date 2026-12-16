@@ -10,6 +10,7 @@ const forms = new sdk.Forms(client);
 
 const result = await forms.formsPreviewGrantsRevoke({
     id: '',
-    grantId: ''
+    grantId: '',
+    idempotencyKey: '' // optional
 });
 ```

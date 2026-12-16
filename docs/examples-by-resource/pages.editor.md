@@ -37,7 +37,8 @@ const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorTranslate({
     actor: {}, // optional
-    items: [] // optional
+    items: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -74,7 +75,8 @@ const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorUserSettingsPut({
     actor: {}, // optional
-    settings: {} // optional
+    settings: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -96,7 +98,8 @@ const result = await pagesEditor.pagesEditorHistory({
     pageId: '',
     index: 1,
     actor: {}, // optional
-    langcode: 'de' // optional
+    langcode: 'de', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -138,7 +141,8 @@ const result = await pagesEditor.pagesEditorMutationStatus({
     enabled: true,
     index: 1,
     actor: {}, // optional
-    langcode: 'de' // optional
+    langcode: 'de', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -161,7 +165,8 @@ const result = await pagesEditor.pagesEditorMutate({
     plugin: 'add',
     actor: {}, // optional
     langcode: 'de', // optional
-    payload: {} // optional
+    payload: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -182,7 +187,8 @@ const pagesEditor = new sdk.PagesEditor(client);
 const result = await pagesEditor.pagesEditorPreviewGrant({
     pageId: '',
     actor: {}, // optional
-    ttlHours: 1 // optional
+    ttlHours: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -204,7 +210,9 @@ const result = await pagesEditor.pagesEditorPublish({
     pageId: '',
     actor: {}, // optional
     force: true, // optional
-    label: 'Autumn campaign' // optional
+    label: 'Autumn campaign', // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -223,7 +231,8 @@ const client = new sdk.Client()
 const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorRevert({
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -244,7 +253,8 @@ const pagesEditor = new sdk.PagesEditor(client);
 const result = await pagesEditor.pagesEditorSchedule({
     pageId: '',
     scheduledAt: '2026-01-01T12:00:00Z',
-    actor: {} // optional
+    actor: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -284,7 +294,8 @@ const client = new sdk.Client()
 const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorTakeOwnership({
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -310,7 +321,8 @@ const result = await pagesEditor.pagesEditorTemplatesCreate({
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
-    pageBundle: 'standard' // optional
+    pageBundle: 'standard', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -329,6 +341,7 @@ const client = new sdk.Client()
 const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorUnschedule({
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 });
 ```

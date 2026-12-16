@@ -12,6 +12,8 @@ const result = await pages.pagesMenusUpsert({
     label: 'Main navigation',
     menuKey: 'main',
     actor: {}, // optional
-    items: [] // optional
+    items: [], // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```

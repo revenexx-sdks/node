@@ -12,7 +12,7 @@ const result = await consentManagerRegistry.consentManagerPurposesUpdate({
     id: '',
     code: 'statistics', // optional
     createdAt: '', // optional
-    description: {}, // optional
+    description: null, // optional
     googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
     idBody: '', // optional
     isActive: true, // optional
@@ -22,6 +22,7 @@ const result = await consentManagerRegistry.consentManagerPurposesUpdate({
         "en": "Statistics"
     }, // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

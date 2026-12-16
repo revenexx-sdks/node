@@ -10,6 +10,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsWithdraw({
     id: '',
-    reason: 'Telefonischer Widerruf am 18.10.' // optional
+    reason: 'Telefonischer Widerruf am 18.10.', // optional
+    idempotencyKey: '' // optional
 });
 ```

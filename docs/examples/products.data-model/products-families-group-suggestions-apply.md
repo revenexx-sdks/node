@@ -10,6 +10,7 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamiliesGroupSuggestionsApply({
     id: '',
-    familyAttributes: [] // optional
+    familyAttributes: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

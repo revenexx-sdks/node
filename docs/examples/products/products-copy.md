@@ -11,6 +11,7 @@ const products = new sdk.Products(client);
 const result = await products.productsCopy({
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [sdk.ProductsCopyParts.Attributes, sdk.ProductsCopyParts.Images] // optional
+    parts: [sdk.ProductsCopyParts.Attributes, sdk.ProductsCopyParts.Images], // optional
+    idempotencyKey: '' // optional
 });
 ```

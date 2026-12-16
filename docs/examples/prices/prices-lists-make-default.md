@@ -10,6 +10,7 @@ const prices = new sdk.Prices(client);
 
 const result = await prices.pricesListsMakeDefault({
     listId: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

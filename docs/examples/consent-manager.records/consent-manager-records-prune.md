@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const consentManagerRecords = new sdk.ConsentManagerRecords(client);
 
 const result = await consentManagerRecords.consentManagerRecordsPrune({
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

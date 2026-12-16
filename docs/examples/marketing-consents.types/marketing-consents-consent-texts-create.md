@@ -11,6 +11,7 @@ const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 const result = await marketingConsentsTypes.marketingConsentsConsentTextsCreate({
     locale: 'de',
     subscriptionTypeId: '',
-    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.'
+    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.',
+    idempotencyKey: '' // optional
 });
 ```

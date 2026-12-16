@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const adsAccounts = new sdk.AdsAccounts(client);
 
-const result = await adsAccounts.adsAccountsEmptyTrash();
+const result = await adsAccounts.adsAccountsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```

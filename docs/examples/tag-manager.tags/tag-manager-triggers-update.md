@@ -14,6 +14,7 @@ const result = await tagManagerTags.tagManagerTriggersUpdate({
     conditions: {}, // optional
     eventName: '', // optional
     kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

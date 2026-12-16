@@ -52,7 +52,8 @@ const result = await reviewsRequests.reviewsRequestsIssue({
     journeyRef: '', // optional
     locale: '', // optional
     market: '', // optional
-    productIds: [] // optional
+    productIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -92,6 +93,7 @@ const reviewsRequests = new sdk.ReviewsRequests(client);
 const result = await reviewsRequests.reviewsRequestsSubmit({
     token: '',
     locale: '', // optional
-    reviews: [] // optional
+    reviews: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

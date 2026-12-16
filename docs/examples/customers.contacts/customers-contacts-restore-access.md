@@ -10,6 +10,7 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRestoreAccess({
     contactId: '',
-    actor: '' // optional
+    actor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

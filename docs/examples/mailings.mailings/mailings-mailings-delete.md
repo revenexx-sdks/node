@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

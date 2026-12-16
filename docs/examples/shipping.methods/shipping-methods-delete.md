@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingMethodsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -15,7 +15,8 @@ const client = new sdk.Client()
 const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationPublishPending({
-    rating: 1
+    rating: 1,
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -35,7 +36,8 @@ const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationPublish({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -55,7 +57,8 @@ const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationReject({
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -75,7 +78,8 @@ const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationReply({
     id: '',
-    reply: '' // optional
+    reply: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

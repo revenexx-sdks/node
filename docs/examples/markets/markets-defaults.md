@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const markets = new sdk.Markets(client);
 
 const result = await markets.marketsDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

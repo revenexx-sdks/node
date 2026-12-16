@@ -14,6 +14,7 @@ const result = await customersLeads.customersContactsLifecycle({
     actor: '', // optional
     leadSource: sdk.LeadSource.Form, // optional
     leadSourceRef: '', // optional
-    reason: 'Downloaded the catalogue twice' // optional
+    reason: 'Downloaded the catalogue twice', // optional
+    idempotencyKey: '' // optional
 });
 ```

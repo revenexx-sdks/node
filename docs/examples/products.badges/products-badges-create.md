@@ -41,6 +41,7 @@ const result = await productsBadges.productsBadgesCreate({
             }
         ]
     }, // optional
-    tone: sdk.BadgesTone.Sale // optional
+    tone: sdk.BadgesTone.Sale, // optional
+    idempotencyKey: '' // optional
 });
 ```

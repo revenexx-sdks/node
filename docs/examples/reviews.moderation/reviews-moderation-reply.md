@@ -10,6 +10,7 @@ const reviewsModeration = new sdk.ReviewsModeration(client);
 
 const result = await reviewsModeration.reviewsModerationReply({
     id: '',
-    reply: '' // optional
+    reply: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

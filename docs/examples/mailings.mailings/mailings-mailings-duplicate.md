@@ -10,6 +10,7 @@ const mailingsMailings = new sdk.MailingsMailings(client);
 
 const result = await mailingsMailings.mailingsMailingsDuplicate({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

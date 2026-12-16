@@ -30,6 +30,8 @@ const result = await pages.pagesPagesUpdate({
     tenantId: '', // optional
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    updatedBy: '' // optional
+    updatedBy: '', // optional
+    site: sdk.Site.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```

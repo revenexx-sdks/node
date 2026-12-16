@@ -112,7 +112,8 @@ const result = await productsAssets.productsAssetsCreate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     trashBatch: '', // optional
-    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.' // optional
+    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -130,7 +131,9 @@ const client = new sdk.Client()
 
 const productsAssets = new sdk.ProductsAssets(client);
 
-const result = await productsAssets.productsAssetsEmptyTrash();
+const result = await productsAssets.productsAssetsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## products-assets-delete
@@ -148,7 +151,8 @@ const client = new sdk.Client()
 const productsAssets = new sdk.ProductsAssets(client);
 
 const result = await productsAssets.productsAssetsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -231,7 +235,8 @@ const result = await productsAssets.productsAssetsUpdate({
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     trashBatch: '', // optional
-    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.' // optional
+    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -250,7 +255,8 @@ const client = new sdk.Client()
 const productsAssets = new sdk.ProductsAssets(client);
 
 const result = await productsAssets.productsAssetsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

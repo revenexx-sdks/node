@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const campaignsBudgets = new sdk.CampaignsBudgets(client);
 
 const result = await campaignsBudgets.campaignsBudgetsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

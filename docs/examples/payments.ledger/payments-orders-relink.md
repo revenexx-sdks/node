@@ -11,6 +11,7 @@ const paymentsLedger = new sdk.PaymentsLedger(client);
 const result = await paymentsLedger.paymentsOrdersRelink({
     after: '2026-06-14T12:38:33.246Z', // optional
     apply: true, // optional
-    limit: 100 // optional
+    limit: 100, // optional
+    idempotencyKey: '' // optional
 });
 ```

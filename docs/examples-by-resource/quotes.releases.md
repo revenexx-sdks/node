@@ -16,7 +16,8 @@ const quotesReleases = new sdk.QuotesReleases(client);
 
 const result = await quotesReleases.quotesReleasesRequest({
     id: '',
-    note: 'Competitor offered 18 %; three-year frame agreement in view.' // optional
+    note: 'Competitor offered 18 %; three-year frame agreement in view.', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -80,7 +81,8 @@ const quotesReleases = new sdk.QuotesReleases(client);
 
 const result = await quotesReleases.quotesReleasesDecline({
     id: '',
-    reason: 'Above 15 % only with a frame agreement.'
+    reason: 'Above 15 % only with a frame agreement.',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -100,6 +102,7 @@ const quotesReleases = new sdk.QuotesReleases(client);
 
 const result = await quotesReleases.quotesReleasesRelease({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

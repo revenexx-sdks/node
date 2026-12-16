@@ -10,6 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthRecovery({
     email: 'einkauf@example.com',
-    url: 'https://example.com'
+    url: 'https://example.com',
+    idempotencyKey: '' // optional
 });
 ```

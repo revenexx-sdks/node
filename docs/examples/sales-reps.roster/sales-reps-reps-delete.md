@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const salesRepsRoster = new sdk.SalesRepsRoster(client);
 
 const result = await salesRepsRoster.salesRepsRepsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

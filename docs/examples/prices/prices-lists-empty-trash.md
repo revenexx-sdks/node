@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const prices = new sdk.Prices(client);
 
 const result = await prices.pricesListsEmptyTrash({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

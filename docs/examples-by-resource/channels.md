@@ -57,7 +57,8 @@ const result = await channels.channelsCreate({
     position: 1, // optional
     status: sdk.ChannelStatus.Active, // optional
     type: 'storefront', // optional
-    unassignedVisibility: sdk.ChannelUnassignedVisibility.Inherit // optional
+    unassignedVisibility: sdk.ChannelUnassignedVisibility.Inherit, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -94,7 +95,9 @@ const client = new sdk.Client()
 
 const channels = new sdk.Channels(client);
 
-const result = await channels.channelsDefaults();
+const result = await channels.channelsDefaults({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## channels-types-list
@@ -147,7 +150,8 @@ const result = await channels.channelsTypesCreate({
         "en": "Shop"
     }, // optional
     position: 1, // optional
-    tone: sdk.ChannelTypeTone.Neutral // optional
+    tone: sdk.ChannelTypeTone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -166,7 +170,8 @@ const client = new sdk.Client()
 const channels = new sdk.Channels(client);
 
 const result = await channels.channelsTypesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -218,7 +223,8 @@ const result = await channels.channelsTypesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Product feed', // optional
-    tone: sdk.ChannelTypeTone.Neutral // optional
+    tone: sdk.ChannelTypeTone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -239,7 +245,8 @@ const channels = new sdk.Channels(client);
 const result = await channels.channelsVisibility({
     items: [],
     channel: 'shop', // optional
-    channelBody: 'shop' // optional
+    channelBody: 'shop', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -294,7 +301,8 @@ const client = new sdk.Client()
 const channels = new sdk.Channels(client);
 
 const result = await channels.channelsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -343,6 +351,7 @@ const result = await channels.channelsUpdate({
     position: 1, // optional
     status: sdk.ChannelStatus.Active, // optional
     type: 'storefront', // optional
-    unassignedVisibility: sdk.ChannelUnassignedVisibility.Inherit // optional
+    unassignedVisibility: sdk.ChannelUnassignedVisibility.Inherit, // optional
+    idempotencyKey: '' // optional
 });
 ```

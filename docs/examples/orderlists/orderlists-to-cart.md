@@ -13,6 +13,7 @@ const result = await orderlists.orderlistsToCart({
     cartId: '', // optional
     currency: '', // optional
     market: 'de', // optional
-    mode: sdk.OrderListCartMode.Append // optional
+    mode: sdk.OrderListCartMode.Append, // optional
+    idempotencyKey: '' // optional
 });
 ```

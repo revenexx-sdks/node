@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingSyncFollowUps({
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

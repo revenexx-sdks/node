@@ -28,6 +28,7 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -95,7 +96,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "host"');
         }
 
-        const apiPath = '/v1/links/hosts/{host}'.replace('{host}', String(host));
+        const apiPath = '/v1/links/hosts/{host}'.replace('{host}', encodeURIComponent(Client.simpleValue(host)));
         const apiPayload: Payload = {};
         if (typeof codeAlphabet !== 'undefined') {
             apiPayload['code_alphabet'] = codeAlphabet;
@@ -115,7 +116,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -174,21 +176,14 @@ export class Links {
 
         const apiPath = '/v1/links/links';
         const apiPayload: Payload = {};
-        if (typeof host !== 'undefined') {
-            apiPayload['host'] = host;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof q !== 'undefined') {
-            apiPayload['q'] = q;
-        }
-        if (typeof page !== 'undefined') {
-            apiPayload['page'] = page;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "host", host);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "q", q);
+        Client.appendQuery(uri, "page", page);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -318,7 +313,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -365,7 +361,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -416,11 +412,12 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -516,7 +513,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
         if (typeof campaignId !== 'undefined') {
             apiPayload['campaign_id'] = campaignId;
@@ -557,7 +554,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -576,9 +574,9 @@ export class Links {
      * @param {string} params.design - 
      * @param {string} params.size - 
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      */
-    linksLinkQr(params: { link: string, format?: string, design?: string, size?: string }): Promise<{}>;
+    linksLinkQr(params: { link: string, format?: string, design?: string, size?: string }): Promise<string>;
     /**
      * The link's QR code as SVG or PNG; it encodes the link, never the target.
      *
@@ -587,14 +585,14 @@ export class Links {
      * @param {string} design - 
      * @param {string} size - 
      * @throws {RevenexxException}
-     * @returns {Promise<{}>}
+     * @returns {Promise<string>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    linksLinkQr(link: string, format?: string, design?: string, size?: string): Promise<{}>;
+    linksLinkQr(link: string, format?: string, design?: string, size?: string): Promise<string>;
     linksLinkQr(
         paramsOrFirst: { link: string, format?: string, design?: string, size?: string } | string,
         ...rest: [(string)?, (string)?, (string)?]    
-    ): Promise<{}> {
+    ): Promise<string> {
         let params: { link: string, format?: string, design?: string, size?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
@@ -617,20 +615,15 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}/qr'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}/qr'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
-        if (typeof format !== 'undefined') {
-            apiPayload['format'] = format;
-        }
-        if (typeof design !== 'undefined') {
-            apiPayload['design'] = design;
-        }
-        if (typeof size !== 'undefined') {
-            apiPayload['size'] = size;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "format", format);
+        Client.appendQuery(uri, "design", design);
+        Client.appendQuery(uri, "size", size);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "image/svg+xml",
         }
 
         return this.client.call(
@@ -638,6 +631,7 @@ export class Links {
             uri,
             apiHeaders,
             apiPayload,
+            'text'
         );
     }
 
@@ -686,17 +680,14 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}/qr/check'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}/qr/check'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
-        if (typeof design !== 'undefined') {
-            apiPayload['design'] = design;
-        }
-        if (typeof distanceCm !== 'undefined') {
-            apiPayload['distance_cm'] = distanceCm;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "design", design);
+        Client.appendQuery(uri, "distance_cm", distanceCm);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -752,17 +743,14 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "link"');
         }
 
-        const apiPath = '/v1/links/links/{link}/stats'.replace('{link}', String(link));
+        const apiPath = '/v1/links/links/{link}/stats'.replace('{link}', encodeURIComponent(Client.simpleValue(link)));
         const apiPayload: Payload = {};
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -786,6 +774,7 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -809,6 +798,7 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -860,7 +850,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -907,7 +898,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "color"');
         }
 
-        const apiPath = '/v1/links/qr/colors/{color}'.replace('{color}', String(color));
+        const apiPath = '/v1/links/qr/colors/{color}'.replace('{color}', encodeURIComponent(Client.simpleValue(color)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -963,7 +954,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "color"');
         }
 
-        const apiPath = '/v1/links/qr/colors/{color}'.replace('{color}', String(color));
+        const apiPath = '/v1/links/qr/colors/{color}'.replace('{color}', encodeURIComponent(Client.simpleValue(color)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -971,7 +962,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -995,6 +987,7 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1046,7 +1039,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1093,7 +1087,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "design"');
         }
 
-        const apiPath = '/v1/links/qr/designs/{design}'.replace('{design}', String(design));
+        const apiPath = '/v1/links/qr/designs/{design}'.replace('{design}', encodeURIComponent(Client.simpleValue(design)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1149,7 +1143,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "design"');
         }
 
-        const apiPath = '/v1/links/qr/designs/{design}'.replace('{design}', String(design));
+        const apiPath = '/v1/links/qr/designs/{design}'.replace('{design}', encodeURIComponent(Client.simpleValue(design)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1157,7 +1151,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1204,11 +1199,12 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "design"');
         }
 
-        const apiPath = '/v1/links/qr/designs/{design}/logo'.replace('{design}', String(design));
+        const apiPath = '/v1/links/qr/designs/{design}/logo'.replace('{design}', encodeURIComponent(Client.simpleValue(design)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1247,7 +1243,7 @@ export class Links {
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
             params = (paramsOrFirst || {}) as { design: string, logo?: File };
-            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void }).onProgress as ((progress: UploadProgress) => void);
+            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void } | undefined)?.onProgress as ((progress: UploadProgress) => void);
         } else {
             params = {
                 design: paramsOrFirst as string,
@@ -1263,7 +1259,7 @@ export class Links {
             throw new RevenexxException('Missing required parameter: "design"');
         }
 
-        const apiPath = '/v1/links/qr/designs/{design}/logo'.replace('{design}', String(design));
+        const apiPath = '/v1/links/qr/designs/{design}/logo'.replace('{design}', encodeURIComponent(Client.simpleValue(design)));
         const apiPayload: Payload = {};
         if (typeof logo !== 'undefined') {
             apiPayload['logo'] = logo;
@@ -1271,7 +1267,8 @@ export class Links {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'multipart/form-data',
+            "content-type": "multipart/form-data",
+            "accept": "application/json",
         }
 
         return this.client.chunkedUpload(

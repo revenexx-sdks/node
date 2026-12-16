@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsManufacturers = new sdk.ProductsManufacturers(client);
 
 const result = await productsManufacturers.productsManufacturersRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

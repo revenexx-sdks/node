@@ -97,51 +97,24 @@ export class JourneysSteps {
 
         const apiPath = '/v1/journeys/steps';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof journeyVersionId !== 'undefined') {
-            apiPayload['journey_version_id'] = journeyVersionId;
-        }
-        if (typeof journeyId !== 'undefined') {
-            apiPayload['journey_id'] = journeyId;
-        }
-        if (typeof version !== 'undefined') {
-            apiPayload['version'] = version;
-        }
-        if (typeof key !== 'undefined') {
-            apiPayload['key'] = key;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof label !== 'undefined') {
-            apiPayload['label'] = label;
-        }
-        if (typeof nextKey !== 'undefined') {
-            apiPayload['next_key'] = nextKey;
-        }
-        if (typeof yesKey !== 'undefined') {
-            apiPayload['yes_key'] = yesKey;
-        }
-        if (typeof noKey !== 'undefined') {
-            apiPayload['no_key'] = noKey;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "journey_version_id", journeyVersionId);
+        Client.appendQuery(uri, "journey_id", journeyId);
+        Client.appendQuery(uri, "version", version);
+        Client.appendQuery(uri, "key", key);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "label", label);
+        Client.appendQuery(uri, "next_key", nextKey);
+        Client.appendQuery(uri, "yes_key", yesKey);
+        Client.appendQuery(uri, "no_key", noKey);
+        Client.appendQuery(uri, "position", position);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -186,11 +159,12 @@ export class JourneysSteps {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/journeys/steps/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/journeys/steps/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

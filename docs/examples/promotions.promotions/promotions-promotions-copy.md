@@ -11,6 +11,7 @@ const promotionsPromotions = new sdk.PromotionsPromotions(client);
 const result = await promotionsPromotions.promotionsPromotionsCopy({
     id: '',
     code: '',
-    parts: [sdk.PromotionsPromotionsCopyParts.Conditions] // optional
+    parts: [sdk.PromotionsPromotionsCopyParts.Conditions], // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -16,6 +16,7 @@ const result = await prices.pricesResolve({
     currency: 'EUR', // optional
     marketId: '', // optional
     organizationId: '', // optional
-    segmentCodes: ["wholesale"] // optional
+    segmentCodes: ["wholesale"], // optional
+    idempotencyKey: '' // optional
 });
 ```

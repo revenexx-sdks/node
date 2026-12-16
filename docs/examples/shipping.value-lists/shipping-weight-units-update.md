@@ -24,6 +24,7 @@ const result = await shippingValueLists.shippingWeightUnitsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

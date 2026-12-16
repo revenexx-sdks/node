@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const adsFeeds = new sdk.AdsFeeds(client);
 
 const result = await adsFeeds.adsFeedsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

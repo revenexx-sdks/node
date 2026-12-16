@@ -114,7 +114,8 @@ const result = await loyaltyRewards.loyaltyRewardsCreate({
     minTierId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -132,7 +133,9 @@ const client = new sdk.Client()
 
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
-const result = await loyaltyRewards.loyaltyRewardsEmptyTrash();
+const result = await loyaltyRewards.loyaltyRewardsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-rewards-purge
@@ -149,7 +152,9 @@ const client = new sdk.Client()
 
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
-const result = await loyaltyRewards.loyaltyRewardsPurge();
+const result = await loyaltyRewards.loyaltyRewardsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-rewards-delete
@@ -167,7 +172,8 @@ const client = new sdk.Client()
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
 const result = await loyaltyRewards.loyaltyRewardsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -219,7 +225,8 @@ const result = await loyaltyRewards.loyaltyRewardsUpdate({
     promotionId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -242,7 +249,8 @@ const result = await loyaltyRewards.loyaltyRewardsRedeem({
     contactId: '', // optional
     key: '', // optional
     membershipId: '', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -261,6 +269,7 @@ const client = new sdk.Client()
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
 const result = await loyaltyRewards.loyaltyRewardsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

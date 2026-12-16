@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const orders = new sdk.Orders(client);
 
-const result = await orders.ordersNumberRangesDefaults();
+const result = await orders.ordersNumberRangesDefaults({
+    idempotencyKey: '' // optional
+});
 ```

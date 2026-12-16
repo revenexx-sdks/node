@@ -15,7 +15,8 @@ const client = new sdk.Client()
 const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingExpire({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -34,7 +35,8 @@ const client = new sdk.Client()
 const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingSyncFollowUps({
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -54,7 +56,8 @@ const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingRemoveItem({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -75,7 +78,8 @@ const quotesPricing = new sdk.QuotesPricing(client);
 const result = await quotesPricing.quotesPricingFollowUp({
     id: '',
     assignee: 'VK-04711', // optional
-    followUpAt: '2026-10-25' // optional
+    followUpAt: '2026-10-25', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -121,7 +125,8 @@ const result = await quotesPricing.quotesPricingAddItem({
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     taxRate: 19, // optional
-    unit: '' // optional
+    unit: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -148,7 +153,8 @@ const result = await quotesPricing.quotesPricingItem({
     priceReason: sdk.PriceReason.Volume, // optional
     quantity: 12, // optional
     quotedPrice: 980, // optional
-    unitPrice: 980 // optional
+    unitPrice: 980, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -186,7 +192,8 @@ const result = await quotesPricing.quotesPricingPrice({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    validUntil: '2026-01-01T12:00:00Z' // optional
+    validUntil: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -206,7 +213,8 @@ const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingReview({
     id: '',
-    ownerId: '' // optional
+    ownerId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -226,6 +234,7 @@ const quotesPricing = new sdk.QuotesPricing(client);
 
 const result = await quotesPricing.quotesPricingRemind({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,8 +9,8 @@ const client = new sdk.Client()
 const io = new sdk.Io(client);
 
 const result = await io.listBulkJobs({
-    type: null, // optional
-    status: null, // optional
+    type: sdk.ListBulkJobsType.Import, // optional
+    status: sdk.ListBulkJobsStatus.Pending, // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional

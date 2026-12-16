@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const paymentsLedger = new sdk.PaymentsLedger(client);
 
 const result = await paymentsLedger.paymentsOrdersCapture({
-    orderRef: 'ORD-10042'
+    orderRef: 'ORD-10042',
+    idempotencyKey: '' // optional
 });
 ```

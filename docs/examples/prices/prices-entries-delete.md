@@ -10,6 +10,7 @@ const prices = new sdk.Prices(client);
 
 const result = await prices.pricesEntriesDelete({
     listId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const audiencesRules = new sdk.AudiencesRules(client);
 
 const result = await audiencesRules.audiencesRulesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

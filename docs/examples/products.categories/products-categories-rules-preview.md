@@ -11,6 +11,7 @@ const productsCategories = new sdk.ProductsCategories(client);
 const result = await productsCategories.productsCategoriesRulesPreview({
     categoryId: '',
     conditions: [],
-    ruleMatch: sdk.CategoryRuleMatch.All // optional
+    ruleMatch: sdk.CategoryRuleMatch.All, // optional
+    idempotencyKey: '' // optional
 });
 ```

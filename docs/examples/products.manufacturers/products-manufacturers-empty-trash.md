@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const productsManufacturers = new sdk.ProductsManufacturers(client);
 
-const result = await productsManufacturers.productsManufacturersEmptyTrash();
+const result = await productsManufacturers.productsManufacturersEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```

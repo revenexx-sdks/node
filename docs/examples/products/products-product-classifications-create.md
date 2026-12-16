@@ -14,6 +14,7 @@ const result = await products.productsProductClassificationsCreate({
     system: 'ETIM',
     position: 1, // optional
     release: '10.0', // optional
-    source: sdk.ProductClassificationsSource.Import // optional
+    source: sdk.ProductClassificationsSource.Import, // optional
+    idempotencyKey: '' // optional
 });
 ```

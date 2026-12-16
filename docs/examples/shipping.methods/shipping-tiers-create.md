@@ -12,6 +12,7 @@ const result = await shippingMethods.shippingTiersCreate({
     methodId: '',
     fromValue: 10, // optional
     position: 1, // optional
-    price: 6.9 // optional
+    price: 6.9, // optional
+    idempotencyKey: '' // optional
 });
 ```

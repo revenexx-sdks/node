@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const paymentsMethods = new sdk.PaymentsMethods(client);
 
 const result = await paymentsMethods.paymentsMethodsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

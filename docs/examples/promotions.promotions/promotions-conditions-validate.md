@@ -8,5 +8,15 @@ const client = new sdk.Client()
 
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
-const result = await promotionsPromotions.promotionsConditionsValidate();
+const result = await promotionsPromotions.promotionsConditionsValidate({
+    compareValue: null, // optional
+    compareValueTo: null, // optional
+    comparison: '', // optional
+    depth: 1, // optional
+    kind: sdk.AudiencesRulesCreateKind.Group, // optional
+    matchMode: sdk.MatchMode.All, // optional
+    rightSubject: '', // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
+});
 ```

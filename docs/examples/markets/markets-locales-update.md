@@ -16,6 +16,7 @@ const result = await markets.marketsLocalesUpdate({
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: 'active' // optional
+    status: 'active', // optional
+    idempotencyKey: '' // optional
 });
 ```

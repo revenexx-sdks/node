@@ -11,6 +11,7 @@ const pagesDelivery = new sdk.PagesDelivery(client);
 const result = await pagesDelivery.pagesDeliveryMenus({
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```

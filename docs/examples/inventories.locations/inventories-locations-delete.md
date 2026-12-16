@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const inventoriesLocations = new sdk.InventoriesLocations(client);
 
 const result = await inventoriesLocations.inventoriesLocationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -11,6 +11,7 @@ const procurement = new sdk.Procurement(client);
 const result = await procurement.procurementPurchaseRequestsImport({
     rows: [],
     dryRun: true, // optional
-    unmatched: sdk.Unmatched.Reject // optional
+    unmatched: sdk.Unmatched.Reject, // optional
+    idempotencyKey: '' // optional
 });
 ```

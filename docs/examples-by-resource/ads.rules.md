@@ -52,7 +52,8 @@ const result = await adsRules.adsRulesCreate({
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: sdk.ValueSource.OrderNet // optional
+    valueSource: sdk.ValueSource.OrderNet, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -71,7 +72,8 @@ const client = new sdk.Client()
 const adsRules = new sdk.AdsRules(client);
 
 const result = await adsRules.adsRulesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -118,6 +120,7 @@ const result = await adsRules.adsRulesUpdate({
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: sdk.ValueSource.OrderNet // optional
+    valueSource: sdk.ValueSource.OrderNet, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -16,6 +16,7 @@ const reviewsPrivacy = new sdk.ReviewsPrivacy(client);
 
 const result = await reviewsPrivacy.reviewsPrivacyAnonymise({
     contactId: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

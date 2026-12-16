@@ -12,6 +12,7 @@ const result = await salesRepsSignIn.salesRepsRepsInvite({
     id: '',
     inviter: 'Jana Berger', // optional
     team: 'Außendienst Süd', // optional
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 });
 ```

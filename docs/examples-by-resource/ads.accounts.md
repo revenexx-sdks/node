@@ -65,7 +65,8 @@ const result = await adsAccounts.adsAccountsCreate({
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    spendTotal: 9.99 // optional
+    spendTotal: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -83,7 +84,9 @@ const client = new sdk.Client()
 
 const adsAccounts = new sdk.AdsAccounts(client);
 
-const result = await adsAccounts.adsAccountsEmptyTrash();
+const result = await adsAccounts.adsAccountsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## ads-accounts-purge
@@ -100,7 +103,9 @@ const client = new sdk.Client()
 
 const adsAccounts = new sdk.AdsAccounts(client);
 
-const result = await adsAccounts.adsAccountsPurge();
+const result = await adsAccounts.adsAccountsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## ads-accounts-delete
@@ -118,7 +123,8 @@ const client = new sdk.Client()
 const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -171,7 +177,8 @@ const result = await adsAccounts.adsAccountsUpdate({
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    spendTotal: 9.99 // optional
+    spendTotal: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -190,7 +197,8 @@ const client = new sdk.Client()
 const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -211,6 +219,7 @@ const adsAccounts = new sdk.AdsAccounts(client);
 const result = await adsAccounts.adsAccountsStatus({
     id: '',
     status: sdk.Status.Connected,
-    error: '' // optional
+    error: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

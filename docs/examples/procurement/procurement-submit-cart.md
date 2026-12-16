@@ -11,6 +11,7 @@ const procurement = new sdk.Procurement(client);
 const result = await procurement.procurementSubmitCart({
     cartId: '',
     costCenterId: '', // optional
-    customerOrderNumber: '' // optional
+    customerOrderNumber: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

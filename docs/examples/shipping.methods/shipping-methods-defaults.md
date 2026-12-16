@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const shippingMethods = new sdk.ShippingMethods(client);
 
-const result = await shippingMethods.shippingMethodsDefaults();
+const result = await shippingMethods.shippingMethodsDefaults({
+    idempotencyKey: '' // optional
+});
 ```

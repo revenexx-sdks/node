@@ -36,6 +36,7 @@ const result = await salesRepsRoster.salesRepsRepsUpdate({
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     teamCode: 'NORD', // optional
-    territory: 'Nordbayern' // optional
+    territory: 'Nordbayern', // optional
+    idempotencyKey: '' // optional
 });
 ```

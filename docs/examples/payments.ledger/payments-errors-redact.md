@@ -10,6 +10,7 @@ const paymentsLedger = new sdk.PaymentsLedger(client);
 
 const result = await paymentsLedger.paymentsErrorsRedact({
     apply: true, // optional
-    limit: 500 // optional
+    limit: 500, // optional
+    idempotencyKey: '' // optional
 });
 ```

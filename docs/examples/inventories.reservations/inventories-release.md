@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const inventoriesReservations = new sdk.InventoriesReservations(client);
 
 const result = await inventoriesReservations.inventoriesRelease({
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 });
 ```

@@ -22,6 +22,7 @@ export class TagManagerDelivery {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -68,11 +69,12 @@ export class TagManagerDelivery {
             throw new RevenexxException('Missing required parameter: "token"');
         }
 
-        const apiPath = '/v1/tag-manager/delivery/preview/{token}'.replace('{token}', String(token));
+        const apiPath = '/v1/tag-manager/delivery/preview/{token}'.replace('{token}', encodeURIComponent(Client.simpleValue(token)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

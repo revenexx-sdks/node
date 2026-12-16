@@ -10,6 +10,7 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesPublishSourceTranslations({
     actor: {}, // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

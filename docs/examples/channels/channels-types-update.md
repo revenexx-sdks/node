@@ -23,6 +23,7 @@ const result = await channels.channelsTypesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Product feed', // optional
-    tone: sdk.ChannelTypeTone.Neutral // optional
+    tone: sdk.ChannelTypeTone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

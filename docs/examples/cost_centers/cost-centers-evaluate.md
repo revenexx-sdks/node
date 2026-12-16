@@ -14,6 +14,7 @@ const result = await costCenters.costCentersEvaluate({
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional
-    punchoutAccountCode: '' // optional
+    punchoutAccountCode: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

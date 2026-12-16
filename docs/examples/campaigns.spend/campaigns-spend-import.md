@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const campaignsSpend = new sdk.CampaignsSpend(client);
 
 const result = await campaignsSpend.campaignsSpendImport({
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 });
 ```

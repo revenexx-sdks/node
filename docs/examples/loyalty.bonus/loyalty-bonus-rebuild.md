@@ -10,6 +10,7 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusRebuild({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

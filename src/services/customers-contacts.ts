@@ -111,54 +111,25 @@ export class CustomersContacts {
 
         const apiPath = '/v1/customers/contact_events';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof contactId !== 'undefined') {
-            apiPayload['contact_id'] = contactId;
-        }
-        if (typeof organizationId !== 'undefined') {
-            apiPayload['organization_id'] = organizationId;
-        }
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof subject !== 'undefined') {
-            apiPayload['subject'] = subject;
-        }
-        if (typeof actor !== 'undefined') {
-            apiPayload['actor'] = actor;
-        }
-        if (typeof occurredAt !== 'undefined') {
-            apiPayload['occurred_at'] = occurredAt;
-        }
-        if (typeof dueAt !== 'undefined') {
-            apiPayload['due_at'] = dueAt;
-        }
-        if (typeof assignee !== 'undefined') {
-            apiPayload['assignee'] = assignee;
-        }
-        if (typeof doneAt !== 'undefined') {
-            apiPayload['done_at'] = doneAt;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "contact_id", contactId);
+        Client.appendQuery(uri, "organization_id", organizationId);
+        Client.appendQuery(uri, "kind", kind);
+        Client.appendQuery(uri, "name", name);
+        Client.appendQuery(uri, "subject", subject);
+        Client.appendQuery(uri, "actor", actor);
+        Client.appendQuery(uri, "occurred_at", occurredAt);
+        Client.appendQuery(uri, "due_at", dueAt);
+        Client.appendQuery(uri, "assignee", assignee);
+        Client.appendQuery(uri, "done_at", doneAt);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -205,11 +176,12 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contact_events/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -432,144 +404,55 @@ export class CustomersContacts {
 
         const apiPath = '/v1/customers/contacts';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof organizationId !== 'undefined') {
-            apiPayload['organization_id'] = organizationId;
-        }
-        if (typeof email !== 'undefined') {
-            apiPayload['email'] = email;
-        }
-        if (typeof username !== 'undefined') {
-            apiPayload['username'] = username;
-        }
-        if (typeof firstName !== 'undefined') {
-            apiPayload['first_name'] = firstName;
-        }
-        if (typeof lastName !== 'undefined') {
-            apiPayload['last_name'] = lastName;
-        }
-        if (typeof phone !== 'undefined') {
-            apiPayload['phone'] = phone;
-        }
-        if (typeof jobTitle !== 'undefined') {
-            apiPayload['job_title'] = jobTitle;
-        }
-        if (typeof salutation !== 'undefined') {
-            apiPayload['salutation'] = salutation;
-        }
-        if (typeof role !== 'undefined') {
-            apiPayload['role'] = role;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof shopAccess !== 'undefined') {
-            apiPayload['shop_access'] = shopAccess;
-        }
-        if (typeof invitedAt !== 'undefined') {
-            apiPayload['invited_at'] = invitedAt;
-        }
-        if (typeof accessBlockedReason !== 'undefined') {
-            apiPayload['access_blocked_reason'] = accessBlockedReason;
-        }
-        if (typeof orderApprovalMode !== 'undefined') {
-            apiPayload['order_approval_mode'] = orderApprovalMode;
-        }
-        if (typeof orderApprovalLimit !== 'undefined') {
-            apiPayload['order_approval_limit'] = orderApprovalLimit;
-        }
-        if (typeof registrationStatus !== 'undefined') {
-            apiPayload['registration_status'] = registrationStatus;
-        }
-        if (typeof registrationDecidedAt !== 'undefined') {
-            apiPayload['registration_decided_at'] = registrationDecidedAt;
-        }
-        if (typeof registrationDecidedBy !== 'undefined') {
-            apiPayload['registration_decided_by'] = registrationDecidedBy;
-        }
-        if (typeof registrationReason !== 'undefined') {
-            apiPayload['registration_reason'] = registrationReason;
-        }
-        if (typeof locale !== 'undefined') {
-            apiPayload['locale'] = locale;
-        }
-        if (typeof consentMarketing !== 'undefined') {
-            apiPayload['consent_marketing'] = consentMarketing;
-        }
-        if (typeof lifecycleStage !== 'undefined') {
-            apiPayload['lifecycle_stage'] = lifecycleStage;
-        }
-        if (typeof lifecycleChangedAt !== 'undefined') {
-            apiPayload['lifecycle_changed_at'] = lifecycleChangedAt;
-        }
-        if (typeof leadSource !== 'undefined') {
-            apiPayload['lead_source'] = leadSource;
-        }
-        if (typeof leadSourceRef !== 'undefined') {
-            apiPayload['lead_source_ref'] = leadSourceRef;
-        }
-        if (typeof ownerId !== 'undefined') {
-            apiPayload['owner_id'] = ownerId;
-        }
-        if (typeof leadScore !== 'undefined') {
-            apiPayload['lead_score'] = leadScore;
-        }
-        if (typeof consentMarketingSyncedAt !== 'undefined') {
-            apiPayload['consent_marketing_synced_at'] = consentMarketingSyncedAt;
-        }
-        if (typeof isPrimary !== 'undefined') {
-            apiPayload['is_primary'] = isPrimary;
-        }
-        if (typeof externalUserId !== 'undefined') {
-            apiPayload['external_user_id'] = externalUserId;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
-        if (typeof sourceSyncedAt !== 'undefined') {
-            apiPayload['source_synced_at'] = sourceSyncedAt;
-        }
-        if (typeof deletedAt !== 'undefined') {
-            apiPayload['deleted_at'] = deletedAt;
-        }
-        if (typeof deletedBy !== 'undefined') {
-            apiPayload['deleted_by'] = deletedBy;
-        }
-        if (typeof deletedById !== 'undefined') {
-            apiPayload['deleted_by_id'] = deletedById;
-        }
-        if (typeof trashBatch !== 'undefined') {
-            apiPayload['trash_batch'] = trashBatch;
-        }
-        if (typeof purgeAt !== 'undefined') {
-            apiPayload['purge_at'] = purgeAt;
-        }
-        if (typeof purgeBlockedReason !== 'undefined') {
-            apiPayload['purge_blocked_reason'] = purgeBlockedReason;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof trashed !== 'undefined') {
-            apiPayload['trashed'] = trashed;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "organization_id", organizationId);
+        Client.appendQuery(uri, "email", email);
+        Client.appendQuery(uri, "username", username);
+        Client.appendQuery(uri, "first_name", firstName);
+        Client.appendQuery(uri, "last_name", lastName);
+        Client.appendQuery(uri, "phone", phone);
+        Client.appendQuery(uri, "job_title", jobTitle);
+        Client.appendQuery(uri, "salutation", salutation);
+        Client.appendQuery(uri, "role", role);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "shop_access", shopAccess);
+        Client.appendQuery(uri, "invited_at", invitedAt);
+        Client.appendQuery(uri, "access_blocked_reason", accessBlockedReason);
+        Client.appendQuery(uri, "order_approval_mode", orderApprovalMode);
+        Client.appendQuery(uri, "order_approval_limit", orderApprovalLimit);
+        Client.appendQuery(uri, "registration_status", registrationStatus);
+        Client.appendQuery(uri, "registration_decided_at", registrationDecidedAt);
+        Client.appendQuery(uri, "registration_decided_by", registrationDecidedBy);
+        Client.appendQuery(uri, "registration_reason", registrationReason);
+        Client.appendQuery(uri, "locale", locale);
+        Client.appendQuery(uri, "consent_marketing", consentMarketing);
+        Client.appendQuery(uri, "lifecycle_stage", lifecycleStage);
+        Client.appendQuery(uri, "lifecycle_changed_at", lifecycleChangedAt);
+        Client.appendQuery(uri, "lead_source", leadSource);
+        Client.appendQuery(uri, "lead_source_ref", leadSourceRef);
+        Client.appendQuery(uri, "owner_id", ownerId);
+        Client.appendQuery(uri, "lead_score", leadScore);
+        Client.appendQuery(uri, "consent_marketing_synced_at", consentMarketingSyncedAt);
+        Client.appendQuery(uri, "is_primary", isPrimary);
+        Client.appendQuery(uri, "external_user_id", externalUserId);
+        Client.appendQuery(uri, "external_id", externalId);
+        Client.appendQuery(uri, "source_synced_at", sourceSyncedAt);
+        Client.appendQuery(uri, "deleted_at", deletedAt);
+        Client.appendQuery(uri, "deleted_by", deletedBy);
+        Client.appendQuery(uri, "deleted_by_id", deletedById);
+        Client.appendQuery(uri, "trash_batch", trashBatch);
+        Client.appendQuery(uri, "purge_at", purgeAt);
+        Client.appendQuery(uri, "purge_blocked_reason", purgeBlockedReason);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "trashed", trashed);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -581,7 +464,7 @@ export class CustomersContacts {
     }
 
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL).
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL). A SALES USER creates a person at a company in their data scope for `revenexx.customers.contacts.manage` (another company is a 404), or a lead without a company under `revenexx.customers.leads.manage`: such a person starts at the stage `lead` when none is named, may not be a `customer`, and has no login. A person at a stage short of `customer` is owned by the sales user; another `owner_id` is refused. They may send the person's name, email, username, phone, job title, salutation, role, locale, `is_primary` and the pipeline fields; a registration status, an invitation, the access status, the approval limit, the consent flag, the settings, the metadata and the source keys are refused. No invitation is sent.
      *
      * @param {string} params.email - One of the things this person can sign in with, unique within the tenant where it is set. Changing it changes the platform login with it. It is OPTIONAL: B2B buyers without an address of their own are a routine case, and they sign in by username instead. Two people sharing one address is still not possible — a shared purchasing mailbox is one contact, not several.
      * @param {string} params.createdAt - When this person record was created in this app. Accepted on create only from a call naming no acting contact — an operator, an import, an ERP carrying a record over with its original date. A buyer sending it, or any update changing it, is a 400 `server_owned_field`.
@@ -599,12 +482,17 @@ export class CustomersContacts {
      * @param {string} params.role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
      * @param {string} params.salutation - How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given.
      * @param {ContactStatus} params.status - Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersContactsCreate(params: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus }): Promise<Models.Contact>;
+    customersContactsCreate(params: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
-     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL).
+     * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL). A SALES USER creates a person at a company in their data scope for `revenexx.customers.contacts.manage` (another company is a 404), or a lead without a company under `revenexx.customers.leads.manage`: such a person starts at the stage `lead` when none is named, may not be a `customer`, and has no login. A person at a stage short of `customer` is owned by the sales user; another `owner_id` is refused. They may send the person's name, email, username, phone, job title, salutation, role, locale, `is_primary` and the pipeline fields; a registration status, an invitation, the access status, the approval limit, the consent flag, the settings, the metadata and the source keys are refused. No invitation is sent.
      *
      * @param {string} email - One of the things this person can sign in with, unique within the tenant where it is set. Changing it changes the platform login with it. It is OPTIONAL: B2B buyers without an address of their own are a routine case, and they sign in by username instead. Two people sharing one address is still not possible — a shared purchasing mailbox is one contact, not several.
      * @param {string} createdAt - When this person record was created in this app. Accepted on create only from a call naming no acting contact — an operator, an import, an ERP carrying a record over with its original date. A buyer sending it, or any update changing it, is a 400 `server_owned_field`.
@@ -622,19 +510,24 @@ export class CustomersContacts {
      * @param {string} role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
      * @param {string} salutation - How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given.
      * @param {ContactStatus} status - Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsCreate(email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus): Promise<Models.Contact>;
+    customersContactsCreate(email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string): Promise<Models.Contact>;
     customersContactsCreate(
-        paramsOrFirst: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus } | string,
-        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (string)?, (string)?, (number)?, (OrderApprovalMode)?, (string)?, (string)?, (CustomersContactsCreateRegistrationStatus)?, (string)?, (string)?, (ContactStatus)?]    
+        paramsOrFirst: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (string)?, (string)?, (number)?, (OrderApprovalMode)?, (string)?, (string)?, (CustomersContactsCreateRegistrationStatus)?, (string)?, (string)?, (ContactStatus)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus };
+        let params: { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus };
+            params = (paramsOrFirst || {}) as { email: string, createdAt?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, registrationStatus?: CustomersContactsCreateRegistrationStatus, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string };
         } else {
             params = {
                 email: paramsOrFirst as string,
@@ -652,7 +545,8 @@ export class CustomersContacts {
                 registrationStatus: rest[11] as CustomersContactsCreateRegistrationStatus,
                 role: rest[12] as string,
                 salutation: rest[13] as string,
-                status: rest[14] as ContactStatus            
+                status: rest[14] as ContactStatus,
+                idempotencyKey: rest[15] as string            
             };
         }
         
@@ -672,6 +566,7 @@ export class CustomersContacts {
         const role = params.role;
         const salutation = params.salutation;
         const status = params.status;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof email === 'undefined') {
             throw new RevenexxException('Missing required parameter: "email"');
@@ -730,7 +625,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -744,16 +643,53 @@ export class CustomersContacts {
     /**
      * Deletes every contact in the trash for good, oldest first and at most fifty per call, each checked on its own exactly like a second DELETE. A contact something still blocks stays in the trash and is listed with the reason; the rest go. POST again while `more` is true. An administrator's right, never a buyer's.
      *
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactTrashEmptyResult>}
      */
-    customersContactsTrashEmpty(): Promise<Models.ContactTrashEmptyResult> {
+    customersContactsTrashEmpty(params?: { idempotencyKey?: string }): Promise<Models.ContactTrashEmptyResult>;
+    /**
+     * Deletes every contact in the trash for good, oldest first and at most fifty per call, each checked on its own exactly like a second DELETE. A contact something still blocks stays in the trash and is listed with the reason; the rest go. POST again while `more` is true. An administrator's right, never a buyer's.
+     *
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.ContactTrashEmptyResult>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    customersContactsTrashEmpty(idempotencyKey?: string): Promise<Models.ContactTrashEmptyResult>;
+    customersContactsTrashEmpty(
+        paramsOrFirst?: { idempotencyKey?: string } | string    
+    ): Promise<Models.ContactTrashEmptyResult> {
+        let params: { idempotencyKey?: string };
+        
+        if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { idempotencyKey?: string };
+        } else {
+            params = {
+                idempotencyKey: paramsOrFirst as string            
+            };
+        }
+        
+        const idempotencyKey = params.idempotencyKey;
+
 
         const apiPath = '/v1/customers/contacts/trash/empty';
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -775,10 +711,15 @@ export class CustomersContacts {
      * @param {ContactActivityKind} params.kind - What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'.
      * @param {string} params.note - The long form. Stored inside the event payload as `note`, not as a column of its own.
      * @param {string} params.occurredAt - When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEvent>}
      */
-    customersContactsEventsCreate(params: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string }): Promise<Models.ContactEvent>;
+    customersContactsEventsCreate(params: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string }): Promise<Models.ContactEvent>;
     /**
      * This is how a call, a visit, a meeting, an email or a plain note reaches one person's timeline. It writes a contact_events row with kind != 'system' and emits contact_event.created, so an activity travels on the same bus as a registration decision and a timeline is one query rather than a union. organization_id is DERIVED from the contact, never taken from the body — an activity cannot be filed under a company the person does not belong to. A SALES USER needs `revenexx.customers.activities.manage` and reaches only the people, companies and entries of the organizations in their data scope for that key, and the people they own (`owner_id` is their code) with their entries: any other one is a 404, and nothing is written.
      *
@@ -790,19 +731,24 @@ export class CustomersContacts {
      * @param {ContactActivityKind} kind - What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'.
      * @param {string} note - The long form. Stored inside the event payload as `note`, not as a column of its own.
      * @param {string} occurredAt - When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEvent>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsEventsCreate(contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string): Promise<Models.ContactEvent>;
+    customersContactsEventsCreate(contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string): Promise<Models.ContactEvent>;
     customersContactsEventsCreate(
-        paramsOrFirst: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (string)?, (ContactActivityKind)?, (string)?, (string)?]    
+        paramsOrFirst: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?, (ContactActivityKind)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.ContactEvent> {
-        let params: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string };
+        let params: { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, subject: string, actor?: string, assignee?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
@@ -812,7 +758,8 @@ export class CustomersContacts {
                 dueAt: rest[3] as string,
                 kind: rest[4] as ContactActivityKind,
                 note: rest[5] as string,
-                occurredAt: rest[6] as string            
+                occurredAt: rest[6] as string,
+                idempotencyKey: rest[7] as string            
             };
         }
         
@@ -824,6 +771,7 @@ export class CustomersContacts {
         const kind = params.kind;
         const note = params.note;
         const occurredAt = params.occurredAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
@@ -832,7 +780,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "subject"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/events'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/events'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -858,7 +806,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -874,43 +826,55 @@ export class CustomersContacts {
      *
      * @param {string} params.contactId - The person whose login is missing.
      * @param {string} params.createdBy - Who ordered the repair, for the timeline entry. An automated sweep names itself here.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactIdentityResponse>}
      */
-    customersContactsIdentity(params: { contactId: string, createdBy?: string }): Promise<Models.ContactIdentityResponse>;
+    customersContactsIdentity(params: { contactId: string, createdBy?: string, idempotencyKey?: string }): Promise<Models.ContactIdentityResponse>;
     /**
      * Repair the one contact an import leaves unable to sign in. A contact created through this API is mirrored as a platform login in the same call; a contact written straight into the record by a migration or an ERP feed is not, and reads as a customer everywhere while being able to do nothing — no password, no recovery, and "no account found for that address" as the only explanation. This call creates the missing login and links it. It is idempotent: a contact that already has one is answered with it and `created` false, and nothing is touched, so a whole import is healed with one call per contact and is safe to re-run. It takes no password — the person is handed to `POST /customers/auth/recovery` and mints their own. It mirrors the state it finds: a blocked contact, or one whose registration is still pending or rejected, gets its login created DISABLED, so a repair can never hand access to somebody who was refused it. A contact in the trash gets none and is answered 409 `in_trash`, with the address that restores it. And it delivers nothing at all — telling the person is what the invitation is for.
      *
      * @param {string} contactId - The person whose login is missing.
      * @param {string} createdBy - Who ordered the repair, for the timeline entry. An automated sweep names itself here.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactIdentityResponse>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsIdentity(contactId: string, createdBy?: string): Promise<Models.ContactIdentityResponse>;
+    customersContactsIdentity(contactId: string, createdBy?: string, idempotencyKey?: string): Promise<Models.ContactIdentityResponse>;
     customersContactsIdentity(
-        paramsOrFirst: { contactId: string, createdBy?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { contactId: string, createdBy?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.ContactIdentityResponse> {
-        let params: { contactId: string, createdBy?: string };
+        let params: { contactId: string, createdBy?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, createdBy?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, createdBy?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
-                createdBy: rest[0] as string            
+                createdBy: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const contactId = params.contactId;
         const createdBy = params.createdBy;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/identity'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/identity'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof createdBy !== 'undefined') {
             apiPayload['created_by'] = createdBy;
@@ -918,7 +882,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -935,46 +903,58 @@ export class CustomersContacts {
      * @param {string} params.contactId - The person being told. They are already a member — this only sends the message.
      * @param {string} params.invitedBy - Who did the inviting, as the recipient should read it. Absent, the company name is used — "Beispiel GmbH invited you" reads better than the name of somebody they have never heard of. Ignored on a buyer's call: the mail then names the buyer, because a name in the shop's own mail is a claim the shop makes.
      * @param {string} params.url - Where the invitation points — the storefront sign-in, normally. There is no token in it: the person is already a member and only has to sign in. Absent, the shop's first link origin is used, and `invited_at` is stamped either way.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactInviteResponse>}
      */
-    customersContactsInvite(params: { contactId: string, invitedBy?: string, url?: string }): Promise<Models.ContactInviteResponse>;
+    customersContactsInvite(params: { contactId: string, invitedBy?: string, url?: string, idempotencyKey?: string }): Promise<Models.ContactInviteResponse>;
     /**
      * Tell somebody they were added to a company. A deliberate act rather than a side effect of creating the contact: a merchant entering a colleague from a business card is not always ready to mail them, and "added" and "told" are different decisions. No secret travels — the platform team membership is confirmed as it is created, so there is nothing to accept; the message says "you are in, here is the way in". Unlike the auth mails, a failure here IS a failure: the identity service sends nothing for this occasion, so this is the only message the person gets.
      *
      * @param {string} contactId - The person being told. They are already a member — this only sends the message.
      * @param {string} invitedBy - Who did the inviting, as the recipient should read it. Absent, the company name is used — "Beispiel GmbH invited you" reads better than the name of somebody they have never heard of. Ignored on a buyer's call: the mail then names the buyer, because a name in the shop's own mail is a claim the shop makes.
      * @param {string} url - Where the invitation points — the storefront sign-in, normally. There is no token in it: the person is already a member and only has to sign in. Absent, the shop's first link origin is used, and `invited_at` is stamped either way.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactInviteResponse>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsInvite(contactId: string, invitedBy?: string, url?: string): Promise<Models.ContactInviteResponse>;
+    customersContactsInvite(contactId: string, invitedBy?: string, url?: string, idempotencyKey?: string): Promise<Models.ContactInviteResponse>;
     customersContactsInvite(
-        paramsOrFirst: { contactId: string, invitedBy?: string, url?: string } | string,
-        ...rest: [(string)?, (string)?]    
+        paramsOrFirst: { contactId: string, invitedBy?: string, url?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?]    
     ): Promise<Models.ContactInviteResponse> {
-        let params: { contactId: string, invitedBy?: string, url?: string };
+        let params: { contactId: string, invitedBy?: string, url?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, invitedBy?: string, url?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, invitedBy?: string, url?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
                 invitedBy: rest[0] as string,
-                url: rest[1] as string            
+                url: rest[1] as string,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const contactId = params.contactId;
         const invitedBy = params.invitedBy;
         const url = params.url;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/invite'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/invite'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof invitedBy !== 'undefined') {
             apiPayload['invited_by'] = invitedBy;
@@ -985,7 +965,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1032,11 +1016,12 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/permissions'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/permissions'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1052,43 +1037,55 @@ export class CustomersContacts {
      *
      * @param {string} params.contactId - The applicant. It is the CONTACT that is approved — the organization it founded is unblocked with it.
      * @param {string} params.decidedBy - Who approved it — recorded on the contact and carried in the event. Free text (operator id or email). An operator the gateway authenticated is recorded as themselves instead, so the Cockpit sends none.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersRegistrationsApprove(params: { contactId: string, decidedBy?: string }): Promise<Models.Contact>;
+    customersRegistrationsApprove(params: { contactId: string, decidedBy?: string, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * Only reachable for a contact whose registration_status is 'pending' or 'rejected' (approving a rejection reinstates it). Enables the platform user FIRST — the password the applicant chose at submit time works immediately, no new credential is issued — then sets registration_status='approved' and status='active', and un-blocks the organization this registration itself founded. Approving an already-approved registration is a no-op that emits nothing, so a retry is safe. Writes a contact_events row named 'registration.approved'.
      *
      * @param {string} contactId - The applicant. It is the CONTACT that is approved — the organization it founded is unblocked with it.
      * @param {string} decidedBy - Who approved it — recorded on the contact and carried in the event. Free text (operator id or email). An operator the gateway authenticated is recorded as themselves instead, so the Cockpit sends none.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersRegistrationsApprove(contactId: string, decidedBy?: string): Promise<Models.Contact>;
+    customersRegistrationsApprove(contactId: string, decidedBy?: string, idempotencyKey?: string): Promise<Models.Contact>;
     customersRegistrationsApprove(
-        paramsOrFirst: { contactId: string, decidedBy?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { contactId: string, decidedBy?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { contactId: string, decidedBy?: string };
+        let params: { contactId: string, decidedBy?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, decidedBy?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, decidedBy?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
-                decidedBy: rest[0] as string            
+                decidedBy: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const contactId = params.contactId;
         const decidedBy = params.decidedBy;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/registration/approve'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/registration/approve'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof decidedBy !== 'undefined') {
             apiPayload['decided_by'] = decidedBy;
@@ -1096,7 +1093,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1113,40 +1114,52 @@ export class CustomersContacts {
      * @param {string} params.contactId - The applicant being declined.
      * @param {string} params.reason - Why the application was declined. Always stored on the contact. It only reaches the APPLICANT when the tenant's registration_reason_disclosed setting is on — the event payload then carries it, and so does the 403 the login answers.
      * @param {string} params.decidedBy - Who rejected it — recorded on the contact and carried in the event. An operator the gateway authenticated is recorded as themselves instead.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersRegistrationsReject(params: { contactId: string, reason: string, decidedBy?: string }): Promise<Models.Contact>;
+    customersRegistrationsReject(params: { contactId: string, reason: string, decidedBy?: string, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * Only reachable from 'pending'. Sets registration_status='rejected' and status='blocked', keeps the platform user in place but disabled — the email must not fall free for a silent second identity, and the merchant keeps the record. Delete the contact to remove both. 'reason' is mandatory and is stored on the contact plus carried in the event payload, so the applicant can be told why. Rejecting an already-rejected registration is a no-op. Writes a contact_events row named 'registration.rejected'.
      *
      * @param {string} contactId - The applicant being declined.
      * @param {string} reason - Why the application was declined. Always stored on the contact. It only reaches the APPLICANT when the tenant's registration_reason_disclosed setting is on — the event payload then carries it, and so does the 403 the login answers.
      * @param {string} decidedBy - Who rejected it — recorded on the contact and carried in the event. An operator the gateway authenticated is recorded as themselves instead.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersRegistrationsReject(contactId: string, reason: string, decidedBy?: string): Promise<Models.Contact>;
+    customersRegistrationsReject(contactId: string, reason: string, decidedBy?: string, idempotencyKey?: string): Promise<Models.Contact>;
     customersRegistrationsReject(
-        paramsOrFirst: { contactId: string, reason: string, decidedBy?: string } | string,
-        ...rest: [(string)?, (string)?]    
+        paramsOrFirst: { contactId: string, reason: string, decidedBy?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { contactId: string, reason: string, decidedBy?: string };
+        let params: { contactId: string, reason: string, decidedBy?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, reason: string, decidedBy?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, reason: string, decidedBy?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
                 reason: rest[0] as string,
-                decidedBy: rest[1] as string            
+                decidedBy: rest[1] as string,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const contactId = params.contactId;
         const reason = params.reason;
         const decidedBy = params.decidedBy;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
@@ -1155,7 +1168,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/registration/reject'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/registration/reject'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof decidedBy !== 'undefined') {
             apiPayload['decided_by'] = decidedBy;
@@ -1166,7 +1179,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1182,43 +1199,55 @@ export class CustomersContacts {
      *
      * @param {string} params.contactId - The person whose invitation is sent again.
      * @param {string} params.url - Where the invitation points. The first link origin when absent.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersContactsReinvite(params: { contactId: string, url?: string }): Promise<Models.Contact>;
+    customersContactsReinvite(params: { contactId: string, url?: string, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * For somebody who has not taken the first invitation up: the same mail again, and `invited_at` moves. Only while the shop access says 'invited'. Without a `url` the shop's first link origin is where it points.
      *
      * @param {string} contactId - The person whose invitation is sent again.
      * @param {string} url - Where the invitation points. The first link origin when absent.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsReinvite(contactId: string, url?: string): Promise<Models.Contact>;
+    customersContactsReinvite(contactId: string, url?: string, idempotencyKey?: string): Promise<Models.Contact>;
     customersContactsReinvite(
-        paramsOrFirst: { contactId: string, url?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { contactId: string, url?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { contactId: string, url?: string };
+        let params: { contactId: string, url?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, url?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, url?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
-                url: rest[0] as string            
+                url: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const contactId = params.contactId;
         const url = params.url;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/reinvite'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/reinvite'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof url !== 'undefined') {
             apiPayload['url'] = url;
@@ -1226,7 +1255,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1242,43 +1275,55 @@ export class CustomersContacts {
      *
      * @param {string} params.contactId - The person whose access comes back.
      * @param {string} params.actor - Who gave it back.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersContactsRestoreAccess(params: { contactId: string, actor?: string }): Promise<Models.Contact>;
+    customersContactsRestoreAccess(params: { contactId: string, actor?: string, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * The status returns to 'active', the reason is cleared, and the login is switched on again — unless the person is an application nobody decided, whose login stays off until approval.
      *
      * @param {string} contactId - The person whose access comes back.
      * @param {string} actor - Who gave it back.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsRestoreAccess(contactId: string, actor?: string): Promise<Models.Contact>;
+    customersContactsRestoreAccess(contactId: string, actor?: string, idempotencyKey?: string): Promise<Models.Contact>;
     customersContactsRestoreAccess(
-        paramsOrFirst: { contactId: string, actor?: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { contactId: string, actor?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { contactId: string, actor?: string };
+        let params: { contactId: string, actor?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, actor?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, actor?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
-                actor: rest[0] as string            
+                actor: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const contactId = params.contactId;
         const actor = params.actor;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/restore-access'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/restore-access'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1286,7 +1331,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1304,10 +1353,15 @@ export class CustomersContacts {
      * @param {Reason} params.reason - Why the access is revoked. Stored as its words in the tenant's default language.
      * @param {string} params.actor - Who revoked it.
      * @param {string} params.note - What happened, in the merchant's own words. Stored on the timeline entry.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersContactsRevokeAccess(params: { contactId: string, reason: Reason, actor?: string, note?: string }): Promise<Models.Contact>;
+    customersContactsRevokeAccess(params: { contactId: string, reason: Reason, actor?: string, note?: string, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * The login is switched off, the status becomes 'blocked' with the reason, and `contact.blocked` is published — the same as an edit to 'blocked', with the reason on the record and on the timeline. The record, the role and the history stay.
      *
@@ -1315,25 +1369,31 @@ export class CustomersContacts {
      * @param {Reason} reason - Why the access is revoked. Stored as its words in the tenant's default language.
      * @param {string} actor - Who revoked it.
      * @param {string} note - What happened, in the merchant's own words. Stored on the timeline entry.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsRevokeAccess(contactId: string, reason: Reason, actor?: string, note?: string): Promise<Models.Contact>;
+    customersContactsRevokeAccess(contactId: string, reason: Reason, actor?: string, note?: string, idempotencyKey?: string): Promise<Models.Contact>;
     customersContactsRevokeAccess(
-        paramsOrFirst: { contactId: string, reason: Reason, actor?: string, note?: string } | string,
-        ...rest: [(Reason)?, (string)?, (string)?]    
+        paramsOrFirst: { contactId: string, reason: Reason, actor?: string, note?: string, idempotencyKey?: string } | string,
+        ...rest: [(Reason)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { contactId: string, reason: Reason, actor?: string, note?: string };
+        let params: { contactId: string, reason: Reason, actor?: string, note?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { contactId: string, reason: Reason, actor?: string, note?: string };
+            params = (paramsOrFirst || {}) as { contactId: string, reason: Reason, actor?: string, note?: string, idempotencyKey?: string };
         } else {
             params = {
                 contactId: paramsOrFirst as string,
                 reason: rest[0] as Reason,
                 actor: rest[1] as string,
-                note: rest[2] as string            
+                note: rest[2] as string,
+                idempotencyKey: rest[3] as string            
             };
         }
         
@@ -1341,6 +1401,7 @@ export class CustomersContacts {
         const reason = params.reason;
         const actor = params.actor;
         const note = params.note;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof contactId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "contactId"');
@@ -1349,7 +1410,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/customers/contacts/{contact_id}/revoke-access'.replace('{contact_id}', String(contactId));
+        const apiPath = '/v1/customers/contacts/{contact_id}/revoke-access'.replace('{contact_id}', encodeURIComponent(Client.simpleValue(contactId)));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1363,7 +1424,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1378,43 +1443,60 @@ export class CustomersContacts {
      * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The first DELETE moves the contact to the trash: it keeps everything that points at it, leaves every list, and can no longer sign in or be signed in for. The person's platform login is switched off and every session ended, but kept — so a restore needs no new invitation. A second DELETE on a contact already in the trash deletes it for good, with its platform user — refused while another app still holds an open order, quote, purchase request or approval, an enabled punchout account, a punchout account naming the person as its fallback contact, a customer price list, an active cost centre or a personal voucher. An app that does not answer blocks too. The daily purge runs the same delete once the tenant's trash retention has run out.
      *
      * @param {string} params.id - The contact to delete.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactDeleteResult>}
      */
-    customersContactsDelete(params: { id: string }): Promise<Models.ContactDeleteResult>;
+    customersContactsDelete(params: { id: string, idempotencyKey?: string }): Promise<Models.ContactDeleteResult>;
     /**
      * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The first DELETE moves the contact to the trash: it keeps everything that points at it, leaves every list, and can no longer sign in or be signed in for. The person's platform login is switched off and every session ended, but kept — so a restore needs no new invitation. A second DELETE on a contact already in the trash deletes it for good, with its platform user — refused while another app still holds an open order, quote, purchase request or approval, an enabled punchout account, a punchout account naming the person as its fallback contact, a customer price list, an active cost centre or a personal voucher. An app that does not answer blocks too. The daily purge runs the same delete once the tenant's trash retention has run out.
      *
      * @param {string} id - The contact to delete.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactDeleteResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsDelete(id: string): Promise<Models.ContactDeleteResult>;
+    customersContactsDelete(id: string, idempotencyKey?: string): Promise<Models.ContactDeleteResult>;
     customersContactsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.ContactDeleteResult> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1461,11 +1543,12 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1494,10 +1577,15 @@ export class CustomersContacts {
      * @param {string} params.role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
      * @param {string} params.salutation - How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given.
      * @param {ContactStatus} params.status - Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      */
-    customersContactsUpdate(params: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus }): Promise<Models.Contact>;
+    customersContactsUpdate(params: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string }): Promise<Models.Contact>;
     /**
      * A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. A partial update — send only what changes. `external_user_id` and every `registration_*` column are ignored: the link to platform auth is mirror-managed, and registration state is only ever moved by the approve and reject routes, which record why. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL). A SALES USER reaches only the people of the organizations in their data scope for `revenexx.customers.contacts.manage`, and the people they own (`owner_id` is their code): any other person is a 404. Without that key the edit is a 403 `permission_missing`, and nothing is written.
      *
@@ -1516,19 +1604,24 @@ export class CustomersContacts {
      * @param {string} role - The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400.
      * @param {string} salutation - How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given.
      * @param {ContactStatus} status - Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Contact>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsUpdate(id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus): Promise<Models.Contact>;
+    customersContactsUpdate(id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string): Promise<Models.Contact>;
     customersContactsUpdate(
-        paramsOrFirst: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus } | string,
-        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (string)?, (string)?, (number)?, (OrderApprovalMode)?, (string)?, (string)?, (string)?, (string)?, (ContactStatus)?]    
+        paramsOrFirst: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (string)?, (string)?, (number)?, (OrderApprovalMode)?, (string)?, (string)?, (string)?, (string)?, (ContactStatus)?, (string)?]    
     ): Promise<Models.Contact> {
-        let params: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus };
+        let params: { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus };
+            params = (paramsOrFirst || {}) as { id: string, email?: string, externalId?: string, firstName?: string, isPrimary?: boolean, jobTitle?: string, lastName?: string, locale?: string, orderApprovalLimit?: number, orderApprovalMode?: OrderApprovalMode, organizationId?: string, phone?: string, role?: string, salutation?: string, status?: ContactStatus, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -1545,7 +1638,8 @@ export class CustomersContacts {
                 phone: rest[10] as string,
                 role: rest[11] as string,
                 salutation: rest[12] as string,
-                status: rest[13] as ContactStatus            
+                status: rest[13] as ContactStatus,
+                idempotencyKey: rest[14] as string            
             };
         }
         
@@ -1564,12 +1658,13 @@ export class CustomersContacts {
         const role = params.role;
         const salutation = params.salutation;
         const status = params.status;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contacts/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof email !== 'undefined') {
             apiPayload['email'] = email;
@@ -1616,7 +1711,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1631,43 +1730,60 @@ export class CustomersContacts {
      * „Personendaten löschen“ — a person's erasure request under Art. 17 GDPR. It skips the trash: the contact is deleted for good right away, in the trash or not, with its platform user, its addresses and its timeline. The same checks as a final delete apply, because an open order keeps its buyer until it is closed (Art. 17(3)(b)); documents already issued keep their own snapshot in the apps that hold them. Pseudonymising the person in the record history is not done by this call yet — `history_pseudonymised` says so.
      *
      * @param {string} params.id - The person to erase.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEraseResult>}
      */
-    customersContactsErase(params: { id: string }): Promise<Models.ContactEraseResult>;
+    customersContactsErase(params: { id: string, idempotencyKey?: string }): Promise<Models.ContactEraseResult>;
     /**
      * „Personendaten löschen“ — a person's erasure request under Art. 17 GDPR. It skips the trash: the contact is deleted for good right away, in the trash or not, with its platform user, its addresses and its timeline. The same checks as a final delete apply, because an open order keeps its buyer until it is closed (Art. 17(3)(b)); documents already issued keep their own snapshot in the apps that hold them. Pseudonymising the person in the record history is not done by this call yet — `history_pseudonymised` says so.
      *
      * @param {string} id - The person to erase.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEraseResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsErase(id: string): Promise<Models.ContactEraseResult>;
+    customersContactsErase(id: string, idempotencyKey?: string): Promise<Models.ContactEraseResult>;
     customersContactsErase(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.ContactEraseResult> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}/erase'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contacts/{id}/erase'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1682,47 +1798,160 @@ export class CustomersContacts {
      * Brings a contact back from the trash and switches its login back on unless the record itself says no (blocked, or an undecided registration). Refused while its organization is in the trash: restoring the organization brings back the contacts that went with it. Needs the same right as the delete.
      *
      * @param {string} params.id - The contact to restore.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactRestoreResult>}
      */
-    customersContactsRestore(params: { id: string }): Promise<Models.ContactRestoreResult>;
+    customersContactsRestore(params: { id: string, idempotencyKey?: string }): Promise<Models.ContactRestoreResult>;
     /**
      * Brings a contact back from the trash and switches its login back on unless the record itself says no (blocked, or an undecided registration). Refused while its organization is in the trash: restoring the organization brings back the contacts that went with it. Needs the same right as the delete.
      *
      * @param {string} id - The contact to restore.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactRestoreResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersContactsRestore(id: string): Promise<Models.ContactRestoreResult>;
+    customersContactsRestore(id: string, idempotencyKey?: string): Promise<Models.ContactRestoreResult>;
     customersContactsRestore(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.ContactRestoreResult> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/customers/contacts/{id}/restore'.replace('{id}', String(id));
+        const apiPath = '/v1/customers/contacts/{id}/restore'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
             'post',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * The order preferences of the buyer the session belongs to: whether every order needs a reference, what happens to missing stock, the default order list, Quick Checkout, how the listing looks and which mails they want. Personal, not the company's: a colleague keeps their own. A buyer who never saved any is answered an empty object, and the storefront applies its own defaults.
+     *
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.BuyerPreferences>}
+     */
+    customersMyPreferencesGet(): Promise<Models.BuyerPreferences> {
+
+        const apiPath = '/v1/customers/my/preferences';
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+
+        return this.client.call(
+            'get',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * Replaces the whole set: a key left out is a preference the buyer no longer holds. Stored on the buyer's own contact, so the same preferences are there on every device they sign in on. Checked against the declared shape before anything is written.
+     *
+     * @param {{ backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }} params.preferences - The buyer's own order preferences. Every key is optional: a key left out is one the buyer never chose, and the storefront applies its own default.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.BuyerPreferences>}
+     */
+    customersMyPreferencesReplace(params: { preferences: { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }, idempotencyKey?: string }): Promise<Models.BuyerPreferences>;
+    /**
+     * Replaces the whole set: a key left out is a preference the buyer no longer holds. Stored on the buyer's own contact, so the same preferences are there on every device they sign in on. Checked against the declared shape before anything is written.
+     *
+     * @param {{ backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }} preferences - The buyer's own order preferences. Every key is optional: a key left out is one the buyer never chose, and the storefront applies its own default.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.BuyerPreferences>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    customersMyPreferencesReplace(preferences: { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }, idempotencyKey?: string): Promise<Models.BuyerPreferences>;
+    customersMyPreferencesReplace(
+        paramsOrFirst: { preferences: { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }, idempotencyKey?: string } | { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean },
+        ...rest: [(string)?]    
+    ): Promise<Models.BuyerPreferences> {
+        let params: { preferences: { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }, idempotencyKey?: string };
+        
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('preferences' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { preferences: { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean }, idempotencyKey?: string };
+        } else {
+            params = {
+                preferences: paramsOrFirst as { backorder?: 'partial' | 'complete'; default_order_list_id?: string | null; display?: { hide_prices?: boolean; layout?: 'list' | 'grid'; only_available?: boolean; per_page?: number; sort?: string | null; start_page?: string | null }; notifications?: { backorder_date_changed?: boolean; invoice?: boolean; list_item_discounted?: boolean; shipped?: boolean }; quick_checkout?: { billing_address_id?: string | null; enabled?: boolean; payment_method?: string | null; shipping_address_id?: string | null; shipping_method?: string | null }; require_reference?: boolean },
+                idempotencyKey: rest[0] as string            
+            };
+        }
+        
+        const preferences = params.preferences;
+        const idempotencyKey = params.idempotencyKey;
+
+        if (typeof preferences === 'undefined') {
+            throw new RevenexxException('Missing required parameter: "preferences"');
+        }
+
+        const apiPath = '/v1/customers/my/preferences';
+        const apiPayload: Payload = {};
+        if (typeof preferences !== 'undefined') {
+            apiPayload['preferences'] = preferences;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
+        }
+
+        return this.client.call(
+            'put',
             uri,
             apiHeaders,
             apiPayload,
@@ -1741,10 +1970,15 @@ export class CustomersContacts {
      * @param {ContactActivityKind} params.kind - What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'.
      * @param {string} params.note - The long form. Stored inside the event payload as `note`, not as a column of its own.
      * @param {string} params.occurredAt - When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEvent>}
      */
-    customersOrganizationsEventsCreate(params: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string }): Promise<Models.ContactEvent>;
+    customersOrganizationsEventsCreate(params: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string }): Promise<Models.ContactEvent>;
     /**
      * Same row as the contact route, reached from the organization. With 'contact_id' the entry is filed under that person, who must belong to THIS organization — the picker offering the contacts is not filtered, so the membership check here is what stops a call with one company being filed under someone else's person. Without 'contact_id' the entry is on the company alone and names no person: a message to a whole company, for instance (7.1.0). A SALES USER needs `revenexx.customers.activities.manage` and reaches only the people, companies and entries of the organizations in their data scope for that key, and the people they own (`owner_id` is their code) with their entries: any other one is a 404, and nothing is written.
      *
@@ -1757,19 +1991,24 @@ export class CustomersContacts {
      * @param {ContactActivityKind} kind - What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'.
      * @param {string} note - The long form. Stored inside the event payload as `note`, not as a column of its own.
      * @param {string} occurredAt - When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.ContactEvent>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    customersOrganizationsEventsCreate(organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string): Promise<Models.ContactEvent>;
+    customersOrganizationsEventsCreate(organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string): Promise<Models.ContactEvent>;
     customersOrganizationsEventsCreate(
-        paramsOrFirst: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (ContactActivityKind)?, (string)?, (string)?]    
+        paramsOrFirst: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (ContactActivityKind)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.ContactEvent> {
-        let params: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string };
+        let params: { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string };
+            params = (paramsOrFirst || {}) as { organizationId: string, subject: string, actor?: string, assignee?: string, contactId?: string, dueAt?: string, kind?: ContactActivityKind, note?: string, occurredAt?: string, idempotencyKey?: string };
         } else {
             params = {
                 organizationId: paramsOrFirst as string,
@@ -1780,7 +2019,8 @@ export class CustomersContacts {
                 dueAt: rest[4] as string,
                 kind: rest[5] as ContactActivityKind,
                 note: rest[6] as string,
-                occurredAt: rest[7] as string            
+                occurredAt: rest[7] as string,
+                idempotencyKey: rest[8] as string            
             };
         }
         
@@ -1793,6 +2033,7 @@ export class CustomersContacts {
         const kind = params.kind;
         const note = params.note;
         const occurredAt = params.occurredAt;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof organizationId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "organizationId"');
@@ -1801,7 +2042,7 @@ export class CustomersContacts {
             throw new RevenexxException('Missing required parameter: "subject"');
         }
 
-        const apiPath = '/v1/customers/organizations/{organization_id}/events'.replace('{organization_id}', String(organizationId));
+        const apiPath = '/v1/customers/organizations/{organization_id}/events'.replace('{organization_id}', encodeURIComponent(Client.simpleValue(organizationId)));
         const apiPayload: Payload = {};
         if (typeof actor !== 'undefined') {
             apiPayload['actor'] = actor;
@@ -1830,7 +2071,11 @@ export class CustomersContacts {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(

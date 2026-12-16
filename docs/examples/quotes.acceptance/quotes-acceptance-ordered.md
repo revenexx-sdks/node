@@ -11,6 +11,7 @@ const quotesAcceptance = new sdk.QuotesAcceptance(client);
 const result = await quotesAcceptance.quotesAcceptanceOrdered({
     id: '',
     orderId: '',
-    itemIds: [] // optional
+    itemIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

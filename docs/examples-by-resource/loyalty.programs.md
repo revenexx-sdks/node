@@ -65,7 +65,8 @@ const result = await loyaltyPrograms.loyaltyProgramsCreate({
     metadata: null, // optional
     period: sdk.Period.CalendarYear, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -83,7 +84,9 @@ const client = new sdk.Client()
 
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
-const result = await loyaltyPrograms.loyaltyProgramsEmptyTrash();
+const result = await loyaltyPrograms.loyaltyProgramsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-programs-purge
@@ -100,7 +103,9 @@ const client = new sdk.Client()
 
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
-const result = await loyaltyPrograms.loyaltyProgramsPurge();
+const result = await loyaltyPrograms.loyaltyProgramsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## loyalty-programs-delete
@@ -118,7 +123,8 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -170,7 +176,8 @@ const result = await loyaltyPrograms.loyaltyProgramsUpdate({
     metadata: null, // optional
     period: sdk.Period.CalendarYear, // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -252,7 +259,8 @@ const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsOpenPeriod({
     id: '',
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -292,7 +300,8 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -312,7 +321,8 @@ const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsStart({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 

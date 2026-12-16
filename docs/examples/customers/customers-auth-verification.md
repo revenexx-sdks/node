@@ -10,6 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthVerification({
     url: 'https://example.com',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 });
 ```

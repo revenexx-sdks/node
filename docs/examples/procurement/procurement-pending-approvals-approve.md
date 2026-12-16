@@ -10,6 +10,7 @@ const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementPendingApprovalsApprove({
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

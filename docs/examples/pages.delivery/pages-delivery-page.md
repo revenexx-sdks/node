@@ -13,6 +13,8 @@ const result = await pagesDelivery.pagesDeliveryPage({
     id: '', // optional
     langcode: 'de', // optional
     audiences: 'newsletter-de,stammkunden', // optional
-    consents: 'marketing,analytics' // optional
+    consents: 'marketing,analytics', // optional
+    route: '/', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```

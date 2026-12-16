@@ -10,6 +10,7 @@ const productsManufacturers = new sdk.ProductsManufacturers(client);
 
 const result = await productsManufacturers.productsManufacturersMigrate({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

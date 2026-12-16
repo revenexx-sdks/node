@@ -10,6 +10,7 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaChallengeRequest({
     sessionSecret: '',
-    factor: sdk.RepMfaFactor.Email // optional
+    factor: sdk.RepMfaFactor.Email, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerContainerRecheck({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -12,6 +12,7 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
     id: '',
     firstName: 'Anna', // optional
     lastName: 'Berger', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

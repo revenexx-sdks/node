@@ -18,6 +18,7 @@ const result = await products.productsClassificationValuesWrite({
     values: {
         "EF000007": "rot",
         "EF000008": "35 mm"
-    } // optional
+    }, // optional
+    idempotencyKey: '' // optional
 });
 ```

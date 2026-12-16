@@ -77,7 +77,8 @@ const result = await campaignsCampaigns.campaignsCampaignsCreate({
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.CampaignsCampaignsCreateStatus.Draft, // optional
     tags: null, // optional
-    utmCampaign: '' // optional
+    utmCampaign: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -95,7 +96,9 @@ const client = new sdk.Client()
 
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
-const result = await campaignsCampaigns.campaignsCampaignsEmptyTrash();
+const result = await campaignsCampaigns.campaignsCampaignsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## campaigns-campaigns-purge
@@ -112,7 +115,9 @@ const client = new sdk.Client()
 
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
-const result = await campaignsCampaigns.campaignsCampaignsPurge();
+const result = await campaignsCampaigns.campaignsCampaignsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## campaigns-campaigns-delete
@@ -130,7 +135,8 @@ const client = new sdk.Client()
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -188,7 +194,8 @@ const result = await campaignsCampaigns.campaignsCampaignsUpdate({
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: sdk.CampaignsCampaignsCreateStatus.Draft, // optional
     tags: null, // optional
-    utmCampaign: '' // optional
+    utmCampaign: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -218,7 +225,8 @@ const result = await campaignsCampaigns.campaignsCampaignsAttach({
     libraryItemId: '', // optional
     mailingId: '', // optional
     pageId: '', // optional
-    promotionId: '' // optional
+    promotionId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -238,7 +246,8 @@ const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsCollect({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -268,7 +277,8 @@ const result = await campaignsCampaigns.campaignsCampaignsDetach({
     libraryItemId: '', // optional
     mailingId: '', // optional
     pageId: '', // optional
-    promotionId: '' // optional
+    promotionId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -292,7 +302,8 @@ const result = await campaignsCampaigns.campaignsCampaignsLinks({
     url: '',
     content: '', // optional
     source: '', // optional
-    term: '' // optional
+    term: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -331,7 +342,8 @@ const client = new sdk.Client()
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

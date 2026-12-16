@@ -10,6 +10,7 @@ const products = new sdk.Products(client);
 
 const result = await products.productsThumbnailsRefresh({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

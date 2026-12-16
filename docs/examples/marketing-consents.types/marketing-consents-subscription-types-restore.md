@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
 const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

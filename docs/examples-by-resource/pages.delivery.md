@@ -17,13 +17,14 @@ const pagesDelivery = new sdk.PagesDelivery(client);
 const result = await pagesDelivery.pagesDeliveryMenus({
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
 ## pages-delivery-page
 
-Resolve a published page by slug or id
+Resolve a published page by slug, route or id
 
 ```javascript
 const sdk = require('@revenexx/node');
@@ -40,7 +41,9 @@ const result = await pagesDelivery.pagesDeliveryPage({
     id: '', // optional
     langcode: 'de', // optional
     audiences: 'newsletter-de,stammkunden', // optional
-    consents: 'marketing,analytics' // optional
+    consents: 'marketing,analytics', // optional
+    route: '/', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -63,7 +66,8 @@ const result = await pagesDelivery.pagesDeliveryPages({
     offset: 1, // optional
     order: 'created_at.desc', // optional
     bundle: 'standard', // optional
-    updatedSince: '2026-11-18T00:00:00Z' // optional
+    updatedSince: '2026-11-18T00:00:00Z', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -122,7 +126,9 @@ const client = new sdk.Client()
 
 const pagesDelivery = new sdk.PagesDelivery(client);
 
-const result = await pagesDelivery.pagesDeliverySiteSettings();
+const result = await pagesDelivery.pagesDeliverySiteSettings({
+    site: sdk.PageSite.Shop // optional
+});
 ```
 
 ## pages-delivery-template

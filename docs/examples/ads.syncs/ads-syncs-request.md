@@ -10,6 +10,7 @@ const adsSyncs = new sdk.AdsSyncs(client);
 
 const result = await adsSyncs.adsSyncsRequest({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

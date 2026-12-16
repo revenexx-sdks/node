@@ -10,6 +10,7 @@ const products = new sdk.Products(client);
 
 const result = await products.productsManufacturerAssign({
     id: '',
-    manufacturerId: ''
+    manufacturerId: '',
+    idempotencyKey: '' // optional
 });
 ```

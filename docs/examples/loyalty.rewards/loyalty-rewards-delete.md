@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const loyaltyRewards = new sdk.LoyaltyRewards(client);
 
 const result = await loyaltyRewards.loyaltyRewardsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

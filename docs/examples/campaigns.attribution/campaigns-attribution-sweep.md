@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const campaignsAttribution = new sdk.CampaignsAttribution(client);
 
 const result = await campaignsAttribution.campaignsAttributionSweep({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

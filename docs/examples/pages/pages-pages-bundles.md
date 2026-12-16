@@ -11,6 +11,7 @@ const pages = new sdk.Pages(client);
 const result = await pages.pagesPagesBundles({
     limit: 1, // optional
     offset: 1, // optional
-    deleted: sdk.Deleted.Only // optional
+    deleted: sdk.Deleted.Only, // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```

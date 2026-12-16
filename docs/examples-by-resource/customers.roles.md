@@ -57,7 +57,8 @@ const result = await customersRoles.customersRolesCreate({
     key: 'einkauf-zentrale', // optional
     labels: {}, // optional
     permissions: [], // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -76,7 +77,8 @@ const client = new sdk.Client()
 const customersRoles = new sdk.CustomersRoles(client);
 
 const result = await customersRoles.customersRolesDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -103,7 +105,8 @@ const result = await customersRoles.customersRolesUpdate({
     labels: {}, // optional
     position: 1, // optional
     title: 'Einkauf Zentrale', // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -125,7 +128,8 @@ const result = await customersRoles.customersRolesCopy({
     key: 'buyer',
     title: 'Einkäufer Werk 2',
     description: '', // optional
-    keyBody: '' // optional
+    keyBody: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -145,6 +149,7 @@ const customersRoles = new sdk.CustomersRoles(client);
 
 const result = await customersRoles.customersRolesPermissionsReplace({
     key: 'buyer',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 });
 ```

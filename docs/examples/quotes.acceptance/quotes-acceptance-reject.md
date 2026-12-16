@@ -10,6 +10,7 @@ const quotesAcceptance = new sdk.QuotesAcceptance(client);
 
 const result = await quotesAcceptance.quotesAcceptanceReject({
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 });
 ```

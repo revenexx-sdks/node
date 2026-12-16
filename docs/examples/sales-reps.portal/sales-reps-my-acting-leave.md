@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const salesRepsPortal = new sdk.SalesRepsPortal(client);
 
-const result = await salesRepsPortal.salesRepsMyActingLeave();
+const result = await salesRepsPortal.salesRepsMyActingLeave({
+    idempotencyKey: '' // optional
+});
 ```

@@ -10,6 +10,7 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthMfaAuthenticatorConfirm({
     code: '492 018',
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

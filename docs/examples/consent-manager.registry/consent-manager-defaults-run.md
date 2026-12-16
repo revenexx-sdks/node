@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 
 const result = await consentManagerRegistry.consentManagerDefaultsRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

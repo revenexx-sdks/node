@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesTemplatesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

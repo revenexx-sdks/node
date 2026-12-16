@@ -10,6 +10,7 @@ const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTagsTriggersDetach({
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 });
 ```

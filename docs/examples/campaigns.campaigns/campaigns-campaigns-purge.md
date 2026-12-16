@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
-const result = await campaignsCampaigns.campaignsCampaignsPurge();
+const result = await campaignsCampaigns.campaignsCampaignsPurge({
+    idempotencyKey: '' // optional
+});
 ```

@@ -18,6 +18,7 @@ const result = await customersSegments.customersSegmentsUpdate({
     }, // optional
     position: 1, // optional
     ruleMatch: sdk.SegmentRuleMatch.All, // optional
-    rules: {} // optional
+    rules: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

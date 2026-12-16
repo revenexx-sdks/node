@@ -23,7 +23,8 @@ const result = await cartsIo.cartsExportAll({
     limit: 1, // optional
     market: 'de', // optional
     profileId: '', // optional
-    status: null // optional
+    status: null, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -64,7 +65,8 @@ const result = await cartsIo.cartsImport({
     profileId: '', // optional
     sessionKeyBody: 'a1b2c3d4e5f6', // optional
     targetCartId: '', // optional
-    xlsx: 'UEsDBBQABgAIAAAAIQ…' // optional
+    xlsx: 'UEsDBBQABgAIAAAAIQ…', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -142,7 +144,8 @@ const result = await cartsIo.cartsIoProfilesCreate({
     format: sdk.CartIoFormat.Json, // optional
     isTemplate: true, // optional
     mapping: {}, // optional
-    options: {} // optional
+    options: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -160,7 +163,9 @@ const client = new sdk.Client()
 
 const cartsIo = new sdk.CartsIo(client);
 
-const result = await cartsIo.cartsIoProfilesDefaults();
+const result = await cartsIo.cartsIoProfilesDefaults({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## carts-io-profiles-delete
@@ -178,7 +183,8 @@ const client = new sdk.Client()
 const cartsIo = new sdk.CartsIo(client);
 
 const result = await cartsIo.cartsIoProfilesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -225,7 +231,8 @@ const result = await cartsIo.cartsIoProfilesUpdate({
     isTemplate: true, // optional
     mapping: {}, // optional
     name: 'cart-export-csv', // optional
-    options: {} // optional
+    options: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -246,7 +253,8 @@ const cartsIo = new sdk.CartsIo(client);
 const result = await cartsIo.cartsIoProfilesCopy({
     id: '',
     name: 'my-cart-import',
-    parts: [] // optional
+    parts: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -268,6 +276,7 @@ const result = await cartsIo.cartsExport({
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
     format: sdk.CartExportFormat.Json, // optional
-    profileId: '' // optional
+    profileId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

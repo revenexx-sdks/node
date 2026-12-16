@@ -11,6 +11,7 @@ const prices = new sdk.Prices(client);
 const result = await prices.pricesListsCopy({
     id: '',
     code: 'dealer-de-2027',
-    parts: [sdk.Parts.Prices] // optional
+    parts: [sdk.Parts.Prices], // optional
+    idempotencyKey: '' // optional
 });
 ```

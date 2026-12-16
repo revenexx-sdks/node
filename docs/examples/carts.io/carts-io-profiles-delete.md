@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const cartsIo = new sdk.CartsIo(client);
 
 const result = await cartsIo.cartsIoProfilesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

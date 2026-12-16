@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const consentManagerPolicy = new sdk.ConsentManagerPolicy(client);
 
 const result = await consentManagerPolicy.consentManagerPolicyPreview({
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 });
 ```

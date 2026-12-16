@@ -11,6 +11,7 @@ const costCenters = new sdk.CostCenters(client);
 const result = await costCenters.costCentersBudgetsDiscard({
     id: '',
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -138,81 +138,34 @@ export class LoyaltyBonus {
 
         const apiPath = '/v1/loyalty/bonus-agreements';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof programId !== 'undefined') {
-            apiPayload['program_id'] = programId;
-        }
-        if (typeof membershipId !== 'undefined') {
-            apiPayload['membership_id'] = membershipId;
-        }
-        if (typeof organizationId !== 'undefined') {
-            apiPayload['organization_id'] = organizationId;
-        }
-        if (typeof period !== 'undefined') {
-            apiPayload['period'] = period;
-        }
-        if (typeof periodStart !== 'undefined') {
-            apiPayload['period_start'] = periodStart;
-        }
-        if (typeof periodEnd !== 'undefined') {
-            apiPayload['period_end'] = periodEnd;
-        }
-        if (typeof baseSource !== 'undefined') {
-            apiPayload['base_source'] = baseSource;
-        }
-        if (typeof turnoverSource !== 'undefined') {
-            apiPayload['turnover_source'] = turnoverSource;
-        }
-        if (typeof reachedTierId !== 'undefined') {
-            apiPayload['reached_tier_id'] = reachedTierId;
-        }
-        if (typeof reachedTierCode !== 'undefined') {
-            apiPayload['reached_tier_code'] = reachedTierCode;
-        }
-        if (typeof projectedTierCode !== 'undefined') {
-            apiPayload['projected_tier_code'] = projectedTierCode;
-        }
-        if (typeof currency !== 'undefined') {
-            apiPayload['currency'] = currency;
-        }
-        if (typeof state !== 'undefined') {
-            apiPayload['state'] = state;
-        }
-        if (typeof receivablesCleared !== 'undefined') {
-            apiPayload['receivables_cleared'] = receivablesCleared;
-        }
-        if (typeof receivablesCheckedBy !== 'undefined') {
-            apiPayload['receivables_checked_by'] = receivablesCheckedBy;
-        }
-        if (typeof forfeitReason !== 'undefined') {
-            apiPayload['forfeit_reason'] = forfeitReason;
-        }
-        if (typeof documentRef !== 'undefined') {
-            apiPayload['document_ref'] = documentRef;
-        }
-        if (typeof payoutRef !== 'undefined') {
-            apiPayload['payout_ref'] = payoutRef;
-        }
-        if (typeof approvedBy !== 'undefined') {
-            apiPayload['approved_by'] = approvedBy;
-        }
-        if (typeof externalId !== 'undefined') {
-            apiPayload['external_id'] = externalId;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "program_id", programId);
+        Client.appendQuery(uri, "membership_id", membershipId);
+        Client.appendQuery(uri, "organization_id", organizationId);
+        Client.appendQuery(uri, "period", period);
+        Client.appendQuery(uri, "period_start", periodStart);
+        Client.appendQuery(uri, "period_end", periodEnd);
+        Client.appendQuery(uri, "base_source", baseSource);
+        Client.appendQuery(uri, "turnover_source", turnoverSource);
+        Client.appendQuery(uri, "reached_tier_id", reachedTierId);
+        Client.appendQuery(uri, "reached_tier_code", reachedTierCode);
+        Client.appendQuery(uri, "projected_tier_code", projectedTierCode);
+        Client.appendQuery(uri, "currency", currency);
+        Client.appendQuery(uri, "state", state);
+        Client.appendQuery(uri, "receivables_cleared", receivablesCleared);
+        Client.appendQuery(uri, "receivables_checked_by", receivablesCheckedBy);
+        Client.appendQuery(uri, "forfeit_reason", forfeitReason);
+        Client.appendQuery(uri, "document_ref", documentRef);
+        Client.appendQuery(uri, "payout_ref", payoutRef);
+        Client.appendQuery(uri, "approved_by", approvedBy);
+        Client.appendQuery(uri, "external_id", externalId);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -232,10 +185,15 @@ export class LoyaltyBonus {
      * @param {string} params.contactId - 
      * @param {string} params.documentRef - 
      * @param {string} params.period - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusCreate(params: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string }): Promise<Models.BonusAgreement>;
+    loyaltyBonusCreate(params: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      * Enrols the company if needed, freezes the programme tiers against the base, and reads the year so far from orders. Without `base_turnover` the base is last year: the previous agreement, else last year completed orders.
      *
@@ -245,19 +203,24 @@ export class LoyaltyBonus {
      * @param {string} contactId - 
      * @param {string} documentRef - 
      * @param {string} period - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusCreate(organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string): Promise<Models.BonusAgreement>;
+    loyaltyBonusCreate(organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusCreate(
-        paramsOrFirst: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string } | string,
-        ...rest: [(string)?, (number)?, (string)?, (string)?, (string)?]    
+        paramsOrFirst: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (number)?, (string)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string };
+        let params: { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string };
+            params = (paramsOrFirst || {}) as { organizationId: string, programId: string, baseTurnover?: number, contactId?: string, documentRef?: string, period?: string, idempotencyKey?: string };
         } else {
             params = {
                 organizationId: paramsOrFirst as string,
@@ -265,7 +228,8 @@ export class LoyaltyBonus {
                 baseTurnover: rest[1] as number,
                 contactId: rest[2] as string,
                 documentRef: rest[3] as string,
-                period: rest[4] as string            
+                period: rest[4] as string,
+                idempotencyKey: rest[5] as string            
             };
         }
         
@@ -275,6 +239,7 @@ export class LoyaltyBonus {
         const contactId = params.contactId;
         const documentRef = params.documentRef;
         const period = params.period;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof organizationId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "organizationId"');
@@ -306,7 +271,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -351,11 +320,12 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -374,10 +344,15 @@ export class LoyaltyBonus {
      * @param {string} params.documentRef - 
      * @param {any} params.metadata - Free-form data kept with the agreement, stored as given.
      * @param {TurnoverSource} params.turnoverSource - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusUpdate(params: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource }): Promise<Models.BonusAgreement>;
+    loyaltyBonusUpdate(params: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      * Changing the base re-prices the frozen tiers; only while the year runs. Everything else on an agreement is kept by this app.
      *
@@ -386,26 +361,32 @@ export class LoyaltyBonus {
      * @param {string} documentRef - 
      * @param {any} metadata - Free-form data kept with the agreement, stored as given.
      * @param {TurnoverSource} turnoverSource - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusUpdate(id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource): Promise<Models.BonusAgreement>;
+    loyaltyBonusUpdate(id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusUpdate(
-        paramsOrFirst: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource } | string,
-        ...rest: [(number)?, (string)?, (any)?, (TurnoverSource)?]    
+        paramsOrFirst: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource, idempotencyKey?: string } | string,
+        ...rest: [(number)?, (string)?, (any)?, (TurnoverSource)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource };
+        let params: { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource };
+            params = (paramsOrFirst || {}) as { id: string, baseTurnover?: number, documentRef?: string, metadata?: any, turnoverSource?: TurnoverSource, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 baseTurnover: rest[0] as number,
                 documentRef: rest[1] as string,
                 metadata: rest[2] as any,
-                turnoverSource: rest[3] as TurnoverSource            
+                turnoverSource: rest[3] as TurnoverSource,
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -414,12 +395,13 @@ export class LoyaltyBonus {
         const documentRef = params.documentRef;
         const metadata = params.metadata;
         const turnoverSource = params.turnoverSource;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof baseTurnover !== 'undefined') {
             apiPayload['base_turnover'] = baseTurnover;
@@ -436,7 +418,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -452,45 +438,57 @@ export class LoyaltyBonus {
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {string} params.checkedBy - 
      * @param {boolean} params.receivablesCleared - All receivables due at settlement are paid.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusApprove(params: { id: string, checkedBy?: string, receivablesCleared?: boolean }): Promise<Models.BonusAgreement>;
+    loyaltyBonusApprove(params: { id: string, checkedBy?: string, receivablesCleared?: boolean, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {string} checkedBy - 
      * @param {boolean} receivablesCleared - All receivables due at settlement are paid.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusApprove(id: string, checkedBy?: string, receivablesCleared?: boolean): Promise<Models.BonusAgreement>;
+    loyaltyBonusApprove(id: string, checkedBy?: string, receivablesCleared?: boolean, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusApprove(
-        paramsOrFirst: { id: string, checkedBy?: string, receivablesCleared?: boolean } | string,
-        ...rest: [(string)?, (boolean)?]    
+        paramsOrFirst: { id: string, checkedBy?: string, receivablesCleared?: boolean, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, checkedBy?: string, receivablesCleared?: boolean };
+        let params: { id: string, checkedBy?: string, receivablesCleared?: boolean, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, checkedBy?: string, receivablesCleared?: boolean };
+            params = (paramsOrFirst || {}) as { id: string, checkedBy?: string, receivablesCleared?: boolean, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 checkedBy: rest[0] as string,
-                receivablesCleared: rest[1] as boolean            
+                receivablesCleared: rest[1] as boolean,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const id = params.id;
         const checkedBy = params.checkedBy;
         const receivablesCleared = params.receivablesCleared;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/approve'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/approve'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof checkedBy !== 'undefined') {
             apiPayload['checked_by'] = checkedBy;
@@ -501,7 +499,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -517,37 +519,49 @@ export class LoyaltyBonus {
      *
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusCalculate(params: { id: string, data: object }): Promise<Models.BonusAgreement>;
+    loyaltyBonusCalculate(params: { id: string, data: object, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      * Final turnover, reached tier and bonus (that tier percentage of the whole year). Announces bonus_agreement.calculated. A calculated agreement may be calculated again after a late return.
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusCalculate(id: string, data: object): Promise<Models.BonusAgreement>;
+    loyaltyBonusCalculate(id: string, data: object, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusCalculate(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -556,7 +570,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/calculate'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/calculate'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -564,7 +578,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -579,36 +597,48 @@ export class LoyaltyBonus {
      *
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {string} params.reason - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusForfeit(params: { id: string, reason: string }): Promise<Models.BonusAgreement>;
+    loyaltyBonusForfeit(params: { id: string, reason: string, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {string} reason - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusForfeit(id: string, reason: string): Promise<Models.BonusAgreement>;
+    loyaltyBonusForfeit(id: string, reason: string, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusForfeit(
-        paramsOrFirst: { id: string, reason: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { id: string, reason: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, reason: string };
+        let params: { id: string, reason: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, reason: string };
+            params = (paramsOrFirst || {}) as { id: string, reason: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                reason: rest[0] as string            
+                reason: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const reason = params.reason;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -617,7 +647,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "reason"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/forfeit'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/forfeit'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof reason !== 'undefined') {
             apiPayload['reason'] = reason;
@@ -625,7 +655,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -642,46 +676,58 @@ export class LoyaltyBonus {
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {number} params.paidAmount - The amount paid out. Required when the payout is recorded with its amount, refused otherwise.
      * @param {string} params.payoutRef - The credit note or payment.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusPay(params: { id: string, paidAmount?: number, payoutRef?: string }): Promise<Models.BonusAgreement>;
+    loyaltyBonusPay(params: { id: string, paidAmount?: number, payoutRef?: string, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      * What is recorded follows the tenant setting `bonus_payout`: the reference (`reference`, the default), the reference and the amount paid (`amount`), or nothing (`off`: the payout is recorded outside and the route refuses).
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {number} paidAmount - The amount paid out. Required when the payout is recorded with its amount, refused otherwise.
      * @param {string} payoutRef - The credit note or payment.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusPay(id: string, paidAmount?: number, payoutRef?: string): Promise<Models.BonusAgreement>;
+    loyaltyBonusPay(id: string, paidAmount?: number, payoutRef?: string, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusPay(
-        paramsOrFirst: { id: string, paidAmount?: number, payoutRef?: string } | string,
-        ...rest: [(number)?, (string)?]    
+        paramsOrFirst: { id: string, paidAmount?: number, payoutRef?: string, idempotencyKey?: string } | string,
+        ...rest: [(number)?, (string)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, paidAmount?: number, payoutRef?: string };
+        let params: { id: string, paidAmount?: number, payoutRef?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, paidAmount?: number, payoutRef?: string };
+            params = (paramsOrFirst || {}) as { id: string, paidAmount?: number, payoutRef?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 paidAmount: rest[0] as number,
-                payoutRef: rest[1] as string            
+                payoutRef: rest[1] as string,
+                idempotencyKey: rest[2] as string            
             };
         }
         
         const id = params.id;
         const paidAmount = params.paidAmount;
         const payoutRef = params.payoutRef;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/pay'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/pay'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof paidAmount !== 'undefined') {
             apiPayload['paid_amount'] = paidAmount;
@@ -692,7 +738,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -739,11 +789,12 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/progress'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/progress'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -759,37 +810,49 @@ export class LoyaltyBonus {
      *
      * @param {string} params.id - The row id, as it came back from the list.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      */
-    loyaltyBonusRebuild(params: { id: string, data: object }): Promise<Models.BonusAgreement>;
+    loyaltyBonusRebuild(params: { id: string, data: object, idempotencyKey?: string }): Promise<Models.BonusAgreement>;
     /**
      * Adds every completed order of the year not yet counted; an order already counted is not counted twice. Not for agreements fed by ERP imports.
      *
      * @param {string} id - The row id, as it came back from the list.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.BonusAgreement>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusRebuild(id: string, data: object): Promise<Models.BonusAgreement>;
+    loyaltyBonusRebuild(id: string, data: object, idempotencyKey?: string): Promise<Models.BonusAgreement>;
     loyaltyBonusRebuild(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<Models.BonusAgreement> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -798,7 +861,7 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/loyalty/bonus-agreements/{id}/rebuild'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/bonus-agreements/{id}/rebuild'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -806,7 +869,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -885,36 +952,19 @@ export class LoyaltyBonus {
 
         const apiPath = '/v1/loyalty/turnover-entries';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof agreementId !== 'undefined') {
-            apiPayload['agreement_id'] = agreementId;
-        }
-        if (typeof entryKey !== 'undefined') {
-            apiPayload['entry_key'] = entryKey;
-        }
-        if (typeof source !== 'undefined') {
-            apiPayload['source'] = source;
-        }
-        if (typeof ref !== 'undefined') {
-            apiPayload['ref'] = ref;
-        }
-        if (typeof orderId !== 'undefined') {
-            apiPayload['order_id'] = orderId;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "agreement_id", agreementId);
+        Client.appendQuery(uri, "entry_key", entryKey);
+        Client.appendQuery(uri, "source", source);
+        Client.appendQuery(uri, "ref", ref);
+        Client.appendQuery(uri, "order_id", orderId);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -933,10 +983,15 @@ export class LoyaltyBonus {
      * @param {string} params.ref - 
      * @param {string} params.at - 
      * @param {string} params.key - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TurnoverEntry>}
      */
-    loyaltyBonusEntriesCorrect(params: { agreementId: string, amount: number, ref: string, at?: string, key?: string }): Promise<Models.TurnoverEntry>;
+    loyaltyBonusEntriesCorrect(params: { agreementId: string, amount: number, ref: string, at?: string, key?: string, idempotencyKey?: string }): Promise<Models.TurnoverEntry>;
     /**
      * A signed correction line with a reason (`ref`). A `key` makes a retry book once.
      *
@@ -945,26 +1000,32 @@ export class LoyaltyBonus {
      * @param {string} ref - 
      * @param {string} at - 
      * @param {string} key - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.TurnoverEntry>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusEntriesCorrect(agreementId: string, amount: number, ref: string, at?: string, key?: string): Promise<Models.TurnoverEntry>;
+    loyaltyBonusEntriesCorrect(agreementId: string, amount: number, ref: string, at?: string, key?: string, idempotencyKey?: string): Promise<Models.TurnoverEntry>;
     loyaltyBonusEntriesCorrect(
-        paramsOrFirst: { agreementId: string, amount: number, ref: string, at?: string, key?: string } | string,
-        ...rest: [(number)?, (string)?, (string)?, (string)?]    
+        paramsOrFirst: { agreementId: string, amount: number, ref: string, at?: string, key?: string, idempotencyKey?: string } | string,
+        ...rest: [(number)?, (string)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.TurnoverEntry> {
-        let params: { agreementId: string, amount: number, ref: string, at?: string, key?: string };
+        let params: { agreementId: string, amount: number, ref: string, at?: string, key?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { agreementId: string, amount: number, ref: string, at?: string, key?: string };
+            params = (paramsOrFirst || {}) as { agreementId: string, amount: number, ref: string, at?: string, key?: string, idempotencyKey?: string };
         } else {
             params = {
                 agreementId: paramsOrFirst as string,
                 amount: rest[0] as number,
                 ref: rest[1] as string,
                 at: rest[2] as string,
-                key: rest[3] as string            
+                key: rest[3] as string,
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -973,6 +1034,7 @@ export class LoyaltyBonus {
         const ref = params.ref;
         const at = params.at;
         const key = params.key;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof agreementId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "agreementId"');
@@ -1004,7 +1066,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1049,11 +1115,12 @@ export class LoyaltyBonus {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/loyalty/turnover-entries/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/loyalty/turnover-entries/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1067,34 +1134,47 @@ export class LoyaltyBonus {
     /**
      * At most 500 rows, each one line under its own reference. An agreement counting shop orders switches on its first imported line: to imported lines only, or to both when the tenant setting `turnover_counting` is `both`. When the tenant counts shop orders only, such a line is refused (`counts_shop_orders`). A line may name the shop order it invoices (`order_id`); counting both, that order then counts once, as the ERP states it.
      *
-     * @param {object[]} params.rows - 
+     * @param {{ agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[]} params.rows - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    loyaltyBonusImport(params: { rows: object[] }): Promise<{}>;
+    loyaltyBonusImport(params: { rows: { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[], idempotencyKey?: string }): Promise<{}>;
     /**
      * At most 500 rows, each one line under its own reference. An agreement counting shop orders switches on its first imported line: to imported lines only, or to both when the tenant setting `turnover_counting` is `both`. When the tenant counts shop orders only, such a line is refused (`counts_shop_orders`). A line may name the shop order it invoices (`order_id`); counting both, that order then counts once, as the ERP states it.
      *
-     * @param {object[]} rows - 
+     * @param {{ agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[]} rows - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    loyaltyBonusImport(rows: object[]): Promise<{}>;
+    loyaltyBonusImport(rows: { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[], idempotencyKey?: string): Promise<{}>;
     loyaltyBonusImport(
-        paramsOrFirst: { rows: object[] } | object[]    
+        paramsOrFirst: { rows: { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[], idempotencyKey?: string } | { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[],
+        ...rest: [(string)?]    
     ): Promise<{}> {
-        let params: { rows: object[] };
+        let params: { rows: { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[], idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('rows' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { rows: object[] };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('rows' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { rows: { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[], idempotencyKey?: string };
         } else {
             params = {
-                rows: paramsOrFirst as object[]            
+                rows: paramsOrFirst as { agreement_id?: string; amount: number; at?: string; order_id?: string; organization_id?: string; period?: string; program_id?: string; ref: string }[],
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const rows = params.rows;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof rows === 'undefined') {
             throw new RevenexxException('Missing required parameter: "rows"');
@@ -1108,7 +1188,11 @@ export class LoyaltyBonus {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(

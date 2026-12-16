@@ -10,7 +10,9 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSettingsSitePut({
     key: '',
-    value: {},
-    actor: {} // optional
+    value: null,
+    actor: {}, // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```

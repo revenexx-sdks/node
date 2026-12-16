@@ -10,6 +10,7 @@ const inventoriesStock = new sdk.InventoriesStock(client);
 
 const result = await inventoriesStock.inventoriesStockMigrateProducts({
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

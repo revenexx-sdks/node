@@ -22,6 +22,7 @@ const result = await procurement.procurementApprovalRulesUpdate({
     metadata: {}, // optional
     name: '', // optional
     sequence: 1, // optional
-    showCondition: true // optional
+    showCondition: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

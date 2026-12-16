@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const inventoriesLocations = new sdk.InventoriesLocations(client);
 
-const result = await inventoriesLocations.inventoriesLocationsDefaults();
+const result = await inventoriesLocations.inventoriesLocationsDefaults({
+    idempotencyKey: '' // optional
+});
 ```

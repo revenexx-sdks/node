@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const salesRepsRoster = new sdk.SalesRepsRoster(client);
 
-const result = await salesRepsRoster.salesRepsRepsRecount();
+const result = await salesRepsRoster.salesRepsRepsRecount({
+    idempotencyKey: '' // optional
+});
 ```

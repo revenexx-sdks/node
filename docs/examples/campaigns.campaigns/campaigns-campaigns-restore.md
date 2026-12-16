@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const campaignsCampaigns = new sdk.CampaignsCampaigns(client);
 
 const result = await campaignsCampaigns.campaignsCampaignsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

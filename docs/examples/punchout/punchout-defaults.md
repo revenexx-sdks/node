@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

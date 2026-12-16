@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsReferences = new sdk.ProductsReferences(client);
 
 const result = await productsReferences.productsReferenceEntitiesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

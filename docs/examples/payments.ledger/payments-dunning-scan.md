@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const paymentsLedger = new sdk.PaymentsLedger(client);
 
-const result = await paymentsLedger.paymentsDunningScan();
+const result = await paymentsLedger.paymentsDunningScan({
+    idempotencyKey: '' // optional
+});
 ```

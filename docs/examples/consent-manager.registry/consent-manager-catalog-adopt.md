@@ -11,6 +11,7 @@ const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 const result = await consentManagerRegistry.consentManagerCatalogAdopt({
     key: 'etracker',
     purposes: ["statistics"], // optional
-    refresh: true // optional
+    refresh: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

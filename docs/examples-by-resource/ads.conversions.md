@@ -74,7 +74,8 @@ const result = await adsConversions.adsConversionsResult({
     id: '',
     error: '', // optional
     externalRef: '', // optional
-    ok: true // optional
+    ok: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -94,6 +95,7 @@ const adsConversions = new sdk.AdsConversions(client);
 
 const result = await adsConversions.adsConversionsRetry({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

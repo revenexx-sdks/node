@@ -10,6 +10,7 @@ const orderlists = new sdk.Orderlists(client);
 
 const result = await orderlists.orderlistsKindsMakeDefault({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

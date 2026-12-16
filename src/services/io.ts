@@ -1,10 +1,13 @@
 import { RevenexxException, Client, type Payload, UploadProgress } from '../client';
 import type { Models } from '../models';
 
+import { ListBulkJobsType } from '../enums/list-bulk-jobs-type';
+import { ListBulkJobsStatus } from '../enums/list-bulk-jobs-status';
 import { Format } from '../enums/format';
 import { Mode } from '../enums/mode';
 import { CreateImportTarget } from '../enums/create-import-target';
 import { CreateProfileDirection } from '../enums/create-profile-direction';
+import { CreateProfileFormat } from '../enums/create-profile-format';
 import { ApplyMode } from '../enums/apply-mode';
 
 export class Io {
@@ -20,8 +23,8 @@ export class Io {
      * never here; this surface is read-only.
      * 
      *
-     * @param {any} params.type - 
-     * @param {any} params.status - 
+     * @param {ListBulkJobsType} params.type - 
+     * @param {ListBulkJobsStatus} params.status - 
      * @param {string} params.vendor - 
      * @param {string} params.app - 
      * @param {string} params.entity - 
@@ -29,15 +32,15 @@ export class Io {
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    listBulkJobs(params?: { type?: any, status?: any, vendor?: string, app?: string, entity?: string, limit?: number }): Promise<{}>;
+    listBulkJobs(params?: { type?: ListBulkJobsType, status?: ListBulkJobsStatus, vendor?: string, app?: string, entity?: string, limit?: number }): Promise<{}>;
     /**
      * The calling tenant's bulk jobs, newest first. Jobs are created by the
      * feature blocks (import / export / A/B swap / tenant copy / sample) —
      * never here; this surface is read-only.
      * 
      *
-     * @param {any} type - 
-     * @param {any} status - 
+     * @param {ListBulkJobsType} type - 
+     * @param {ListBulkJobsStatus} status - 
      * @param {string} vendor - 
      * @param {string} app - 
      * @param {string} entity - 
@@ -46,19 +49,19 @@ export class Io {
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    listBulkJobs(type?: any, status?: any, vendor?: string, app?: string, entity?: string, limit?: number): Promise<{}>;
+    listBulkJobs(type?: ListBulkJobsType, status?: ListBulkJobsStatus, vendor?: string, app?: string, entity?: string, limit?: number): Promise<{}>;
     listBulkJobs(
-        paramsOrFirst?: { type?: any, status?: any, vendor?: string, app?: string, entity?: string, limit?: number } | any,
-        ...rest: [(any)?, (string)?, (string)?, (string)?, (number)?]    
+        paramsOrFirst?: { type?: ListBulkJobsType, status?: ListBulkJobsStatus, vendor?: string, app?: string, entity?: string, limit?: number } | ListBulkJobsType,
+        ...rest: [(ListBulkJobsStatus)?, (string)?, (string)?, (string)?, (number)?]    
     ): Promise<{}> {
-        let params: { type?: any, status?: any, vendor?: string, app?: string, entity?: string, limit?: number };
+        let params: { type?: ListBulkJobsType, status?: ListBulkJobsStatus, vendor?: string, app?: string, entity?: string, limit?: number };
         
         if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('type' in paramsOrFirst || 'status' in paramsOrFirst || 'vendor' in paramsOrFirst || 'app' in paramsOrFirst || 'entity' in paramsOrFirst || 'limit' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { type?: any, status?: any, vendor?: string, app?: string, entity?: string, limit?: number };
+            params = (paramsOrFirst || {}) as { type?: ListBulkJobsType, status?: ListBulkJobsStatus, vendor?: string, app?: string, entity?: string, limit?: number };
         } else {
             params = {
-                type: paramsOrFirst as any,
-                status: rest[0] as any,
+                type: paramsOrFirst as ListBulkJobsType,
+                status: rest[0] as ListBulkJobsStatus,
                 vendor: rest[1] as string,
                 app: rest[2] as string,
                 entity: rest[3] as string,
@@ -76,27 +79,16 @@ export class Io {
 
         const apiPath = '/v1/io/bulk-jobs';
         const apiPayload: Payload = {};
-        if (typeof type !== 'undefined') {
-            apiPayload['type'] = type;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof vendor !== 'undefined') {
-            apiPayload['vendor'] = vendor;
-        }
-        if (typeof app !== 'undefined') {
-            apiPayload['app'] = app;
-        }
-        if (typeof entity !== 'undefined') {
-            apiPayload['entity'] = entity;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "type", type);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "vendor", vendor);
+        Client.appendQuery(uri, "app", app);
+        Client.appendQuery(uri, "entity", entity);
+        Client.appendQuery(uri, "limit", limit);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -153,11 +145,12 @@ export class Io {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/bulk-jobs/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/io/bulk-jobs/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -190,6 +183,7 @@ export class Io {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -287,7 +281,8 @@ export class Io {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -348,11 +343,12 @@ export class Io {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/exports/{id}/url'.replace('{id}', String(id));
+        const apiPath = '/v1/io/exports/{id}/url'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -503,7 +499,8 @@ sibling for diff + switch-over instead of writing live.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -574,11 +571,12 @@ sibling for diff + switch-over instead of writing live.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/imports/{id}/source'.replace('{id}', String(id));
+        const apiPath = '/v1/io/imports/{id}/source'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -608,6 +606,7 @@ sibling for diff + switch-over instead of writing live.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -627,11 +626,11 @@ sibling for diff + switch-over instead of writing live.
      * @param {string} params.app - 
      * @param {CreateProfileDirection} params.direction - 
      * @param {string} params.entity - 
-     * @param {string} params.format - 
+     * @param {CreateProfileFormat} params.format - 
      * @param {string} params.name - 
      * @param {string} params.vendor - 
      * @param {ApplyMode} params.applyMode - 
-     * @param {object} params.mapping - Field mapping. `fields[]` carry `target` (DB column),
+     * @param {{ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }} params.mapping - Field mapping. `fields[]` carry `target` (DB column),
 `source` (external name) and ordered `transforms`; `keys[]`
 are natural-key columns. Optional `max_rejects`/`target`
 ride along for import runs.
@@ -643,7 +642,7 @@ empty means global — offered for every market.
      * @throws {RevenexxException}
      * @returns {Promise<Models.IoProfileResource>}
      */
-    createProfile(params: { app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object }): Promise<Models.IoProfileResource>;
+    createProfile(params: { app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object }): Promise<Models.IoProfileResource>;
     /**
      * A tenant-secured, reusable mapping (field rename + transforms + keys)
      * for a direction (`import`/`export`), format, and entity. Runnable
@@ -653,11 +652,11 @@ empty means global — offered for every market.
      * @param {string} app - 
      * @param {CreateProfileDirection} direction - 
      * @param {string} entity - 
-     * @param {string} format - 
+     * @param {CreateProfileFormat} format - 
      * @param {string} name - 
      * @param {string} vendor - 
      * @param {ApplyMode} applyMode - 
-     * @param {object} mapping - Field mapping. `fields[]` carry `target` (DB column),
+     * @param {{ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }} mapping - Field mapping. `fields[]` carry `target` (DB column),
 `source` (external name) and ordered `transforms`; `keys[]`
 are natural-key columns. Optional `max_rejects`/`target`
 ride along for import runs.
@@ -670,25 +669,25 @@ empty means global — offered for every market.
      * @returns {Promise<Models.IoProfileResource>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    createProfile(app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object): Promise<Models.IoProfileResource>;
+    createProfile(app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object): Promise<Models.IoProfileResource>;
     createProfile(
-        paramsOrFirst: { app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object } | string,
-        ...rest: [(CreateProfileDirection)?, (string)?, (string)?, (string)?, (string)?, (ApplyMode)?, (object)?, (string[])?, (object)?]    
+        paramsOrFirst: { app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object } | string,
+        ...rest: [(CreateProfileDirection)?, (string)?, (CreateProfileFormat)?, (string)?, (string)?, (ApplyMode)?, ({ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] })?, (string[])?, (object)?]    
     ): Promise<Models.IoProfileResource> {
-        let params: { app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object };
+        let params: { app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object };
+            params = (paramsOrFirst || {}) as { app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object };
         } else {
             params = {
                 app: paramsOrFirst as string,
                 direction: rest[0] as CreateProfileDirection,
                 entity: rest[1] as string,
-                format: rest[2] as string,
+                format: rest[2] as CreateProfileFormat,
                 name: rest[3] as string,
                 vendor: rest[4] as string,
                 applyMode: rest[5] as ApplyMode,
-                mapping: rest[6] as object,
+                mapping: rest[6] as { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] },
                 markets: rest[7] as string[],
                 options: rest[8] as object            
             };
@@ -759,7 +758,8 @@ empty means global — offered for every market.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -814,11 +814,12 @@ empty means global — offered for every market.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -869,11 +870,12 @@ empty means global — offered for every market.
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -891,11 +893,11 @@ empty means global — offered for every market.
      * @param {string} params.app - 
      * @param {CreateProfileDirection} params.direction - 
      * @param {string} params.entity - 
-     * @param {string} params.format - 
+     * @param {CreateProfileFormat} params.format - 
      * @param {string} params.name - 
      * @param {string} params.vendor - 
      * @param {ApplyMode} params.applyMode - 
-     * @param {object} params.mapping - Field mapping. `fields[]` carry `target` (DB column),
+     * @param {{ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }} params.mapping - Field mapping. `fields[]` carry `target` (DB column),
 `source` (external name) and ordered `transforms`; `keys[]`
 are natural-key columns. Optional `max_rejects`/`target`
 ride along for import runs.
@@ -907,7 +909,7 @@ empty means global — offered for every market.
      * @throws {RevenexxException}
      * @returns {Promise<Models.IoProfileResource>}
      */
-    updateProfile(params: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object }): Promise<Models.IoProfileResource>;
+    updateProfile(params: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object }): Promise<Models.IoProfileResource>;
     /**
      * Replace a saved profile's mapping, format, or apply mode (tenant-scoped).
      *
@@ -915,11 +917,11 @@ empty means global — offered for every market.
      * @param {string} app - 
      * @param {CreateProfileDirection} direction - 
      * @param {string} entity - 
-     * @param {string} format - 
+     * @param {CreateProfileFormat} format - 
      * @param {string} name - 
      * @param {string} vendor - 
      * @param {ApplyMode} applyMode - 
-     * @param {object} mapping - Field mapping. `fields[]` carry `target` (DB column),
+     * @param {{ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }} mapping - Field mapping. `fields[]` carry `target` (DB column),
 `source` (external name) and ordered `transforms`; `keys[]`
 are natural-key columns. Optional `max_rejects`/`target`
 ride along for import runs.
@@ -932,26 +934,26 @@ empty means global — offered for every market.
      * @returns {Promise<Models.IoProfileResource>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    updateProfile(id: string, app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object): Promise<Models.IoProfileResource>;
+    updateProfile(id: string, app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object): Promise<Models.IoProfileResource>;
     updateProfile(
-        paramsOrFirst: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object } | string,
-        ...rest: [(string)?, (CreateProfileDirection)?, (string)?, (string)?, (string)?, (string)?, (ApplyMode)?, (object)?, (string[])?, (object)?]    
+        paramsOrFirst: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object } | string,
+        ...rest: [(string)?, (CreateProfileDirection)?, (string)?, (CreateProfileFormat)?, (string)?, (string)?, (ApplyMode)?, ({ bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] })?, (string[])?, (object)?]    
     ): Promise<Models.IoProfileResource> {
-        let params: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object };
+        let params: { id: string, app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, app: string, direction: CreateProfileDirection, entity: string, format: string, name: string, vendor: string, applyMode?: ApplyMode, mapping?: object, markets?: string[], options?: object };
+            params = (paramsOrFirst || {}) as { id: string, app: string, direction: CreateProfileDirection, entity: string, format: CreateProfileFormat, name: string, vendor: string, applyMode?: ApplyMode, mapping?: { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] }, markets?: string[], options?: object };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 app: rest[0] as string,
                 direction: rest[1] as CreateProfileDirection,
                 entity: rest[2] as string,
-                format: rest[3] as string,
+                format: rest[3] as CreateProfileFormat,
                 name: rest[4] as string,
                 vendor: rest[5] as string,
                 applyMode: rest[6] as ApplyMode,
-                mapping: rest[7] as object,
+                mapping: rest[7] as { bmecat?: { classifications?: { chunk?: number; family?: { fixed: string } | { by_class: Record<string, string>; default?: string }; systems: string[] }; locale?: string; locales?: Record<string, string> }; delimiter?: string; fields?: { separator?: string; source?: string; sources?: string[]; target?: string; transforms?: string[] }[]; joins?: { alias: string; entity: string; fk: string; parent_key?: string }[]; keys?: string[]; locale_merge?: 'merge' | 'replace_locales' | 'replace'; max_rejects?: number; quote?: string; target?: 'live' | 'shadow'; targets?: { entity: string; fields: { source: string; target: string; transforms?: string[] }[]; keys: string[]; relations?: { fk: string; parent: string; parent_keys: string[]; parent_pk?: string; source_keys: string[] }[] }[] },
                 markets: rest[8] as string[],
                 options: rest[9] as object            
             };
@@ -991,7 +993,7 @@ empty means global — offered for every market.
             throw new RevenexxException('Missing required parameter: "vendor"');
         }
 
-        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/io/profiles/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof app !== 'undefined') {
             apiPayload['app'] = app;
@@ -1026,7 +1028,8 @@ empty means global — offered for every market.
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1112,7 +1115,7 @@ key. Omitting it on an import answers `422` with
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/io/profiles/{id}/run'.replace('{id}', String(id));
+        const apiPath = '/v1/io/profiles/{id}/run'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof dryRun !== 'undefined') {
             apiPayload['dry_run'] = dryRun;
@@ -1126,7 +1129,8 @@ key. Omitting it on an import answers `422` with
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1186,7 +1190,8 @@ key. Omitting it on an import answers `422` with
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(

@@ -72,7 +72,8 @@ const result = await carts.cartsCreate({
     }, // optional
     name: 'Weekly order', // optional
     organizationId: '', // optional
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -95,7 +96,8 @@ const result = await carts.cartsClaim({
     sessionKey: 'a1b2c3d4e5f6',
     organizationId: '', // optional
     strategy: sdk.CartMergeStrategy.Merge, // optional
-    targetCartId: '' // optional
+    targetCartId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -136,7 +138,8 @@ const client = new sdk.Client()
 const carts = new sdk.Carts(client);
 
 const result = await carts.cartsMaintenanceRun({
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -157,7 +160,8 @@ const carts = new sdk.Carts(client);
 const result = await carts.cartsMerge({
     sourceCartId: '',
     targetCartId: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -182,7 +186,8 @@ const result = await carts.cartsOnBehalf({
     currency: 'EUR', // optional
     name: 'Phone order', // optional
     note: 'Call back at 2 pm, deliver to plant north', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -238,7 +243,8 @@ const carts = new sdk.Carts(client);
 
 const result = await carts.cartsDelete({
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -292,7 +298,8 @@ const result = await carts.cartsUpdate({
     organizationId: '', // optional
     shippingMethod: 'Standard', // optional
     shippingTotal: 4.9, // optional
-    voucherCodes: ["FRUEHJAHR25","B2B-10"] // optional
+    voucherCodes: ["FRUEHJAHR25","B2B-10"], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -312,7 +319,8 @@ const carts = new sdk.Carts(client);
 
 const result = await carts.cartsAbandon({
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -332,7 +340,8 @@ const carts = new sdk.Carts(client);
 
 const result = await carts.cartsActivate({
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -353,7 +362,8 @@ const carts = new sdk.Carts(client);
 const result = await carts.cartsMergeInto({
     id: '',
     targetCartId: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -374,7 +384,8 @@ const carts = new sdk.Carts(client);
 const result = await carts.cartsOrder({
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
-    orderRef: 'SO-10042' // optional
+    orderRef: 'SO-10042', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -394,6 +405,7 @@ const carts = new sdk.Carts(client);
 
 const result = await carts.cartsReopen({
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 });
 ```

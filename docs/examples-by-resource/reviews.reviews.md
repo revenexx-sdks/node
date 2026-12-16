@@ -56,7 +56,7 @@ const reviewsReviews = new sdk.ReviewsReviews(client);
 
 const result = await reviewsReviews.reviewsReviewsCreate({
     productId: '',
-    rating: 1,
+    rating: '1',
     authorFirstName: '', // optional
     authorLastName: '', // optional
     body: '', // optional
@@ -73,7 +73,8 @@ const result = await reviewsReviews.reviewsReviewsCreate({
     sourceData: {}, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     state: sdk.ReviewsReviewsCreateState.Pending, // optional
-    title: '' // optional
+    title: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -93,7 +94,8 @@ const reviewsReviews = new sdk.ReviewsReviews(client);
 
 const result = await reviewsReviews.reviewsReviewsBackfillProducts({
     after: '', // optional
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -111,7 +113,9 @@ const client = new sdk.Client()
 
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
-const result = await reviewsReviews.reviewsReviewsEmptyTrash();
+const result = await reviewsReviews.reviewsReviewsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## reviews-reviews-purge
@@ -128,7 +132,9 @@ const client = new sdk.Client()
 
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
-const result = await reviewsReviews.reviewsReviewsPurge();
+const result = await reviewsReviews.reviewsReviewsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## reviews-reviews-delete
@@ -146,7 +152,8 @@ const client = new sdk.Client()
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
 const result = await reviewsReviews.reviewsReviewsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -184,6 +191,7 @@ const client = new sdk.Client()
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
 const result = await reviewsReviews.reviewsReviewsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

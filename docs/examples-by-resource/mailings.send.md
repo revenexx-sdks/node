@@ -15,6 +15,7 @@ const client = new sdk.Client()
 const mailingsSend = new sdk.MailingsSend(client);
 
 const result = await mailingsSend.mailingsSendRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

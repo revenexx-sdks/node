@@ -10,6 +10,7 @@ const salesRepsCoverage = new sdk.SalesRepsCoverage(client);
 
 const result = await salesRepsCoverage.salesRepsAssignmentsMakePrimary({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -14,6 +14,8 @@ const result = await pages.pagesSeed({
     menus: [], // optional
     mode: sdk.PagesSeedMode.Fill, // optional
     pages: [], // optional
-    settings: {} // optional
+    settings: {}, // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```

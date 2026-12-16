@@ -10,6 +10,7 @@ const prices = new sdk.Prices(client);
 
 const result = await prices.pricesListsRestore({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

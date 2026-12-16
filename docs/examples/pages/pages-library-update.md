@@ -14,6 +14,7 @@ const result = await pages.pagesLibraryUpdate({
     bundle: 'teaser', // optional
     label: 'Newsletter teaser', // optional
     metadata: {}, // optional
-    tree: {} // optional
+    tree: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

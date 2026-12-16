@@ -10,6 +10,7 @@ const punchout = new sdk.Punchout(client);
 
 const result = await punchout.punchoutAccountsPreview({
     id: '',
-    cartId: ''
+    cartId: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const productsDataModel = new sdk.ProductsDataModel(client);
 
 const result = await productsDataModel.productsFamilyVariantsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

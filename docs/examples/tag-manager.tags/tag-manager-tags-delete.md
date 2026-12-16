@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const tagManagerTags = new sdk.TagManagerTags(client);
 
 const result = await tagManagerTags.tagManagerTagsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

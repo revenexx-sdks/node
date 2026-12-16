@@ -13,6 +13,7 @@ const result = await customersOrganizations.customersOrganizationsBlock({
     reason: sdk.CustomersOrganizationsBlockReason.PaymentOverdue,
     actor: '', // optional
     kind: sdk.CustomersOrganizationsBlockKind.Order, // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

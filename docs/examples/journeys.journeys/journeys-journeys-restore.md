@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const journeysJourneys = new sdk.JourneysJourneys(client);
 
 const result = await journeysJourneys.journeysJourneysRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

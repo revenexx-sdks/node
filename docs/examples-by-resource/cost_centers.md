@@ -86,7 +86,8 @@ const result = await costCenters.costCentersBudgetsCreate({
     periodStart: '2026-01-01', // optional
     recurring: true, // optional
     sequence: 1, // optional
-    takeover: {} // optional
+    takeover: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -105,7 +106,8 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersBudgetsRollover({
-    today: '' // optional
+    today: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -153,7 +155,8 @@ const result = await costCenters.costCentersBudgetsUpdate({
     periodStart: '2026-01-01', // optional
     recurring: true, // optional
     sequence: 1, // optional
-    takeover: {} // optional
+    takeover: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -177,7 +180,8 @@ const result = await costCenters.costCentersBudgetsAdjust({
     amount: 9.99, // optional
     currency: '', // optional
     note: '', // optional
-    target: 9.99 // optional
+    target: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -198,7 +202,8 @@ const costCenters = new sdk.CostCenters(client);
 const result = await costCenters.costCentersBudgetsDiscard({
     id: '',
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -222,7 +227,8 @@ const result = await costCenters.costCentersCommit({
     currency: '', // optional
     dryRun: true, // optional
     note: '', // optional
-    orderId: '' // optional
+    orderId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -245,7 +251,8 @@ const result = await costCenters.costCentersConfirm({
     allocations: [], // optional
     currency: '', // optional
     note: '', // optional
-    orderId: '' // optional
+    orderId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -288,7 +295,8 @@ const result = await costCenters.costCentersContactLimitsCreate({
     contactId: '',
     currency: '', // optional
     metadata: {}, // optional
-    monetaryLimit: 9.99 // optional
+    monetaryLimit: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -307,7 +315,8 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersContactLimitsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -349,7 +358,8 @@ const result = await costCenters.costCentersContactLimitsUpdate({
     contactId: '', // optional
     currency: '', // optional
     metadata: {}, // optional
-    monetaryLimit: 9.99 // optional
+    monetaryLimit: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -412,7 +422,8 @@ const result = await costCenters.costCentersCostCentersCreate({
         },
         "system": "business-central"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -431,7 +442,8 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersCostCentersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -491,7 +503,8 @@ const result = await costCenters.costCentersCostCentersUpdate({
         },
         "system": "business-central"
     }, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -510,7 +523,8 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersCostCentersArchive({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -535,7 +549,8 @@ const result = await costCenters.costCentersCostCentersConsume({
     currency: '', // optional
     note: '', // optional
     orderId: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -559,7 +574,8 @@ const result = await costCenters.costCentersEvaluate({
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional
-    punchoutAccountCode: '' // optional
+    punchoutAccountCode: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -583,7 +599,8 @@ const result = await costCenters.costCentersRelease({
     allocations: [], // optional
     contactId: '', // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -607,7 +624,8 @@ const result = await costCenters.costCentersReserve({
     currency: '', // optional
     dryRun: true, // optional
     note: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -630,7 +648,8 @@ const result = await costCenters.costCentersReserveAdjust({
     purchaseRequestId: '',
     contactId: '', // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -673,7 +692,8 @@ const result = await costCenters.costCentersRestrictionsCreate({
     costCenterId: '',
     parameters: {},
     type: sdk.CostCentersRestrictionsCreateType.Contact,
-    active: true // optional
+    active: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -692,7 +712,8 @@ const client = new sdk.Client()
 const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersRestrictionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -734,7 +755,8 @@ const result = await costCenters.costCentersRestrictionsUpdate({
     active: true, // optional
     costCenterId: '', // optional
     parameters: {}, // optional
-    type: sdk.CostCentersRestrictionsCreateType.Contact // optional
+    type: sdk.CostCentersRestrictionsCreateType.Contact, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -757,7 +779,8 @@ const result = await costCenters.costCentersUsable({
     organizationId: '',
     contactId: '', // optional
     punchoutAccountCode: '', // optional
-    roles: [] // optional
+    roles: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -815,6 +838,7 @@ const result = await costCenters.costCentersWithdraw({
     purchaseRequestId: '',
     allocations: [], // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

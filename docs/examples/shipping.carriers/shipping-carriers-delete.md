@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const shippingCarriers = new sdk.ShippingCarriers(client);
 
 const result = await shippingCarriers.shippingCarriersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -15,6 +15,7 @@ const result = await campaignsBudgets.campaignsBudgetsUpdate({
     line: '', // optional
     notes: '', // optional
     planned: 9.99, // optional
-    spent: 9.99 // optional
+    spent: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -35,7 +35,9 @@ const result = await salesRepsRoster.salesRepsRepsList({
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    photoPath: '/cdn/sales-user-3f9a0c41d2b7e8a915c06d4e.jpg', // optional
+    photoAssetId: 'ast_01JF2Q8V4M3N7K5T9W2X6Y8Z0A' // optional
 });
 ```
 
@@ -80,7 +82,8 @@ const result = await salesRepsRoster.salesRepsRepsCreate({
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     teamCode: 'NORD', // optional
-    territory: 'Nordbayern' // optional
+    territory: 'Nordbayern', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -98,7 +101,9 @@ const client = new sdk.Client()
 
 const salesRepsRoster = new sdk.SalesRepsRoster(client);
 
-const result = await salesRepsRoster.salesRepsRepsRecount();
+const result = await salesRepsRoster.salesRepsRepsRecount({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## sales-reps-reps-delete
@@ -116,7 +121,8 @@ const client = new sdk.Client()
 const salesRepsRoster = new sdk.SalesRepsRoster(client);
 
 const result = await salesRepsRoster.salesRepsRepsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -181,6 +187,7 @@ const result = await salesRepsRoster.salesRepsRepsUpdate({
     }, // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     teamCode: 'NORD', // optional
-    territory: 'Nordbayern' // optional
+    territory: 'Nordbayern', // optional
+    idempotencyKey: '' // optional
 });
 ```

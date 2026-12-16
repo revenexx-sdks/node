@@ -10,6 +10,7 @@ const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
 const result = await salesRepsSignIn.salesRepsAuthLogin({
     email: 'jana.berger@example.com',
-    password: ''
+    password: '',
+    idempotencyKey: '' // optional
 });
 ```

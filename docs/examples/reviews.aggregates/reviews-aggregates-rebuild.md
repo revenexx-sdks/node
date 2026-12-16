@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const reviewsAggregates = new sdk.ReviewsAggregates(client);
 
 const result = await reviewsAggregates.reviewsAggregatesRebuild({
-    productIds: [] // optional
+    productIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

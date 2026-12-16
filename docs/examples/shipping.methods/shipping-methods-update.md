@@ -52,6 +52,7 @@ const result = await shippingMethods.shippingMethodsUpdate({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    taxClass: 'reduced' // optional
+    taxClass: 'reduced', // optional
+    idempotencyKey: '' // optional
 });
 ```

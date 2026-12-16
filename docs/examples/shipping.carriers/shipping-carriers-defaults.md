@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const shippingCarriers = new sdk.ShippingCarriers(client);
 
-const result = await shippingCarriers.shippingCarriersDefaults();
+const result = await shippingCarriers.shippingCarriersDefaults({
+    idempotencyKey: '' // optional
+});
 ```

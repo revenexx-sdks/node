@@ -12,6 +12,7 @@ const result = await salesRepsSignIn.salesRepsAuthApprovalsAnswer({
     id: '',
     decision: sdk.RepSignInDecision.Approve,
     code: '492018', // optional
-    number: 47 // optional
+    number: 47, // optional
+    idempotencyKey: '' // optional
 });
 ```

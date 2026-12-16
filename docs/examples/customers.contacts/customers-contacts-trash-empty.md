@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const customersContacts = new sdk.CustomersContacts(client);
 
-const result = await customersContacts.customersContactsTrashEmpty();
+const result = await customersContacts.customersContactsTrashEmpty({
+    idempotencyKey: '' // optional
+});
 ```

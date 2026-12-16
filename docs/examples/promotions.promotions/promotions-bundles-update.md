@@ -15,6 +15,7 @@ const result = await promotionsPromotions.promotionsBundlesUpdate({
     name: '', // optional
     promotionId: '', // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

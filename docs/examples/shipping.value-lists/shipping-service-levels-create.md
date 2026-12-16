@@ -23,6 +23,7 @@ const result = await shippingValueLists.shippingServiceLevelsCreate({
         "en": "Night courier"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

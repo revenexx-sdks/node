@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const loyaltyBonus = new sdk.LoyaltyBonus(client);
 
 const result = await loyaltyBonus.loyaltyBonusImport({
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 });
 ```

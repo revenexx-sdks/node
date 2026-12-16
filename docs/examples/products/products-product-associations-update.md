@@ -14,6 +14,7 @@ const result = await products.productsProductAssociationsUpdate({
     position: 1, // optional
     productId: '', // optional
     quantity: 4, // optional
-    targetProductId: '' // optional
+    targetProductId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

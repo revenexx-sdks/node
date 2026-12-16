@@ -10,6 +10,7 @@ const loyaltyReferrals = new sdk.LoyaltyReferrals(client);
 
 const result = await loyaltyReferrals.loyaltyReferralsCodesDeactivate({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -10,6 +10,7 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsSetAccountManager({
     id: '',
-    repCode: ''
+    repCode: '',
+    idempotencyKey: '' // optional
 });
 ```

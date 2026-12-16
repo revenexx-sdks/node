@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentMembersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

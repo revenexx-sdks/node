@@ -10,6 +10,7 @@ const audiencesAudiences = new sdk.AudiencesAudiences(client);
 
 const result = await audiencesAudiences.audiencesAudiencesRecompute({
     id: '',
-    restart: true // optional
+    restart: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

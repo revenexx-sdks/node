@@ -17,6 +17,7 @@ const result = await customersRoles.customersRolesUpdate({
     labels: {}, // optional
     position: 1, // optional
     title: 'Einkauf Zentrale', // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

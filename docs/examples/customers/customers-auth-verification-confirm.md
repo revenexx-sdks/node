@@ -10,6 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthVerificationConfirm({
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 });
 ```

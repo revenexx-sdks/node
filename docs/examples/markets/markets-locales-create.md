@@ -15,6 +15,7 @@ const result = await markets.marketsLocalesCreate({
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: sdk.MarketsLocalesCreateStatus.Active // optional
+    status: sdk.MarketsLocalesCreateStatus.Active, // optional
+    idempotencyKey: '' // optional
 });
 ```

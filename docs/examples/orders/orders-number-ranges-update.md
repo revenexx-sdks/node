@@ -26,6 +26,7 @@ const result = await orders.ordersNumberRangesUpdate({
     prefix: 'ORD-', // optional
     step: 1, // optional
     suffix: '', // optional
-    title: 'Order numbers' // optional
+    title: 'Order numbers', // optional
+    idempotencyKey: '' // optional
 });
 ```

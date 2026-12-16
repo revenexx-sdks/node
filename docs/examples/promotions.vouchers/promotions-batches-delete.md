@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const promotionsVouchers = new sdk.PromotionsVouchers(client);
 
 const result = await promotionsVouchers.promotionsBatchesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

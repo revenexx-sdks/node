@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const customersSegments = new sdk.CustomersSegments(client);
 
-const result = await customersSegments.customersSegmentsTrashEmpty();
+const result = await customersSegments.customersSegmentsTrashEmpty({
+    idempotencyKey: '' // optional
+});
 ```

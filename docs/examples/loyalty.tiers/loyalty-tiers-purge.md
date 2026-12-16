@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
-const result = await loyaltyTiers.loyaltyTiersPurge();
+const result = await loyaltyTiers.loyaltyTiersPurge({
+    idempotencyKey: '' // optional
+});
 ```

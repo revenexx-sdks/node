@@ -13,6 +13,7 @@ const result = await pagesCollaboration.pagesEditorCommentsCreate({
     body: '<p>Please shorten this headline.</p>',
     actor: {}, // optional
     blockUuids: [], // optional
-    parentUuid: '' // optional
+    parentUuid: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

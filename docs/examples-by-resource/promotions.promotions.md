@@ -47,7 +47,8 @@ const result = await promotionsPromotions.promotionsBundlesCreate({
     allocation: sdk.Allocation.BestForBuyer, // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -66,7 +67,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsBundlesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -110,7 +112,8 @@ const result = await promotionsPromotions.promotionsBundlesUpdate({
     name: '', // optional
     promotionId: '', // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -173,7 +176,8 @@ const result = await promotionsPromotions.promotionsConditionsCreate({
     parentId: '', // optional
     position: 1, // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -191,7 +195,17 @@ const client = new sdk.Client()
 
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
-const result = await promotionsPromotions.promotionsConditionsValidate();
+const result = await promotionsPromotions.promotionsConditionsValidate({
+    compareValue: null, // optional
+    compareValueTo: null, // optional
+    comparison: '', // optional
+    depth: 1, // optional
+    kind: sdk.AudiencesRulesCreateKind.Group, // optional
+    matchMode: sdk.MatchMode.All, // optional
+    rightSubject: '', // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
+});
 ```
 
 ## promotions-conditions-delete
@@ -209,7 +223,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsConditionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -260,7 +275,8 @@ const result = await promotionsPromotions.promotionsConditionsUpdate({
     position: 1, // optional
     promotionId: '', // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -311,7 +327,8 @@ const result = await promotionsPromotions.promotionsCustomEffectTypesCreate({
     description: null, // optional
     metadata: null, // optional
     payloadShape: null, // optional
-    title: null // optional
+    title: null, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -330,7 +347,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsCustomEffectTypesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -375,7 +393,8 @@ const result = await promotionsPromotions.promotionsCustomEffectTypesUpdate({
     metadata: null, // optional
     name: '', // optional
     payloadShape: null, // optional
-    title: null // optional
+    title: null, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -446,7 +465,8 @@ const result = await promotionsPromotions.promotionsEffectsCreate({
     targetScope: sdk.TargetScope.UnitPrice, // optional
     unitChoice: sdk.UnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage // optional
+    valueType: sdk.ValueType.Percentage, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -465,7 +485,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsEffectsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -523,7 +544,8 @@ const result = await promotionsPromotions.promotionsEffectsUpdate({
     targetScope: sdk.TargetScope.UnitPrice, // optional
     unitChoice: sdk.UnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage // optional
+    valueType: sdk.ValueType.Percentage, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -577,7 +599,8 @@ const result = await promotionsPromotions.promotionsGroupsCreate({
     metadata: null, // optional
     mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
     parentId: '', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -596,7 +619,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsGroupsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -642,7 +666,8 @@ const result = await promotionsPromotions.promotionsGroupsUpdate({
     mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
     name: '', // optional
     parentId: '', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -741,7 +766,8 @@ const result = await promotionsPromotions.promotionsPromotionsCreate({
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -776,7 +802,9 @@ const client = new sdk.Client()
 
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
-const result = await promotionsPromotions.promotionsPromotionsEmptyTrash();
+const result = await promotionsPromotions.promotionsPromotionsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## promotions-promotions-purge
@@ -793,7 +821,9 @@ const client = new sdk.Client()
 
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
-const result = await promotionsPromotions.promotionsPromotionsPurge();
+const result = await promotionsPromotions.promotionsPromotionsPurge({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## promotions-promotions-delete
@@ -811,7 +841,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -893,7 +924,8 @@ const result = await promotionsPromotions.promotionsPromotionsUpdate({
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -931,7 +963,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsConditionsCheck({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -952,7 +985,8 @@ const promotionsPromotions = new sdk.PromotionsPromotions(client);
 const result = await promotionsPromotions.promotionsPromotionsCopy({
     id: '',
     code: '',
-    parts: [sdk.PromotionsPromotionsCopyParts.Conditions] // optional
+    parts: [sdk.PromotionsPromotionsCopyParts.Conditions], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -974,7 +1008,8 @@ const result = await promotionsPromotions.promotionsPromotionsEnd({
     id: '',
     at: '2026-01-01T12:00:00Z', // optional
     honourReservations: true, // optional
-    when: sdk.When.Now // optional
+    when: sdk.When.Now, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -1031,7 +1066,8 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 

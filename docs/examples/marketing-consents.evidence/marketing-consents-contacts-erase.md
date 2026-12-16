@@ -10,6 +10,7 @@ const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsContactsErase({
     contactId: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

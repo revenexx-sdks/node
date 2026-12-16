@@ -15,8 +15,8 @@ const client = new sdk.Client()
 const io = new sdk.Io(client);
 
 const result = await io.listBulkJobs({
-    type: null, // optional
-    status: null, // optional
+    type: sdk.ListBulkJobsType.Import, // optional
+    status: sdk.ListBulkJobsStatus.Pending, // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional
@@ -185,7 +185,7 @@ const result = await io.createProfile({
     app: '',
     direction: sdk.CreateProfileDirection.Import,
     entity: '',
-    format: '',
+    format: sdk.CreateProfileFormat.Csv,
     name: '',
     vendor: '',
     applyMode: sdk.ApplyMode.Upsert, // optional
@@ -252,7 +252,7 @@ const result = await io.updateProfile({
     app: '',
     direction: sdk.CreateProfileDirection.Import,
     entity: '',
-    format: '',
+    format: sdk.CreateProfileFormat.Csv,
     name: '',
     vendor: '',
     applyMode: sdk.ApplyMode.Upsert, // optional

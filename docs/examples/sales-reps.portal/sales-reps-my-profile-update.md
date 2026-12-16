@@ -10,6 +10,7 @@ const salesRepsPortal = new sdk.SalesRepsPortal(client);
 
 const result = await salesRepsPortal.salesRepsMyProfileUpdate({
     showsEmail: false, // optional
-    showsPhone: false // optional
+    showsPhone: false, // optional
+    idempotencyKey: '' // optional
 });
 ```

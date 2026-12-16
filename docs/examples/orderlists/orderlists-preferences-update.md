@@ -10,6 +10,7 @@ const orderlists = new sdk.Orderlists(client);
 
 const result = await orderlists.orderlistsPreferencesUpdate({
     contactId: '',
-    promotionAlerts: true
+    promotionAlerts: true,
+    idempotencyKey: '' // optional
 });
 ```

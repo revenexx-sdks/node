@@ -10,6 +10,7 @@ const orderlists = new sdk.Orderlists(client);
 
 const result = await orderlists.orderlistsTransferOwner({
     id: '',
-    ownerId: ''
+    ownerId: '',
+    idempotencyKey: '' // optional
 });
 ```

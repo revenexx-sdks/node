@@ -50,7 +50,8 @@ const result = await shippingValueLists.shippingServiceLevelsCreate({
         "en": "Night courier"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -69,7 +70,8 @@ const client = new sdk.Client()
 const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingServiceLevelsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -121,7 +123,8 @@ const result = await shippingValueLists.shippingServiceLevelsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Night courier', // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -141,7 +144,8 @@ const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingServiceLevelsMakeDefault({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -232,7 +236,8 @@ const result = await shippingValueLists.shippingWeightUnitsCreate({
         "en": "Tonne"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -251,7 +256,8 @@ const client = new sdk.Client()
 const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingWeightUnitsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -304,7 +310,8 @@ const result = await shippingValueLists.shippingWeightUnitsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: sdk.Tone.Neutral // optional
+    tone: sdk.Tone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -324,7 +331,8 @@ const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingWeightUnitsMakeBase({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -344,6 +352,7 @@ const shippingValueLists = new sdk.ShippingValueLists(client);
 
 const result = await shippingValueLists.shippingWeightUnitsMakeDefault({
     id: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

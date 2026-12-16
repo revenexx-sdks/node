@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const documentsRegister = new sdk.DocumentsRegister(client);
 
 const result = await documentsRegister.documentsDocumentsLink({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

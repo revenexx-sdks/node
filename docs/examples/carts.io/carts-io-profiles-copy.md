@@ -11,6 +11,7 @@ const cartsIo = new sdk.CartsIo(client);
 const result = await cartsIo.cartsIoProfilesCopy({
     id: '',
     name: 'my-cart-import',
-    parts: [] // optional
+    parts: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

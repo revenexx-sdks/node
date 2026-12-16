@@ -13,7 +13,7 @@ const result = await io.updateProfile({
     app: '',
     direction: sdk.CreateProfileDirection.Import,
     entity: '',
-    format: '',
+    format: sdk.CreateProfileFormat.Csv,
     name: '',
     vendor: '',
     applyMode: sdk.ApplyMode.Upsert, // optional

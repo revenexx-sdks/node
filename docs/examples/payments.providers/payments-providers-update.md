@@ -22,6 +22,7 @@ const result = await paymentsProviders.paymentsProvidersUpdate({
     provider: 'stripe', // optional
     publicKey: '', // optional
     testMode: true, // optional
-    webhookSecret: '' // optional
+    webhookSecret: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

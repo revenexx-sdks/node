@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
-const result = await customersOrganizations.customersDerivedRefresh();
+const result = await customersOrganizations.customersDerivedRefresh({
+    idempotencyKey: '' // optional
+});
 ```

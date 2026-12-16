@@ -37,7 +37,8 @@ const result = await audiencesMembers.audiencesAudiencesImport({
     id: '',
     emails: '', // optional
     filename: '', // optional
-    rows: [] // optional
+    rows: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -79,7 +80,8 @@ const audiencesMembers = new sdk.AudiencesMembers(client);
 const result = await audiencesMembers.audiencesMembersAdd({
     id: '',
     contactId: '', // optional
-    contactIds: [] // optional
+    contactIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -99,7 +101,8 @@ const audiencesMembers = new sdk.AudiencesMembers(client);
 
 const result = await audiencesMembers.audiencesMembersRemove({
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -280,7 +283,8 @@ const client = new sdk.Client()
 const audiencesMembers = new sdk.AudiencesMembers(client);
 
 const result = await audiencesMembers.audiencesMembersMemberships({
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -300,6 +304,7 @@ const audiencesMembers = new sdk.AudiencesMembers(client);
 
 const result = await audiencesMembers.audiencesMembersReach({
     audienceIds: [],
-    channel: sdk.Channel.Email // optional
+    channel: sdk.Channel.Email, // optional
+    idempotencyKey: '' // optional
 });
 ```

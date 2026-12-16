@@ -32,6 +32,7 @@ const result = await cartsItems.cartsItemsCreate({
     taxRate: 19, // optional
     type: sdk.CartItemType.Product, // optional
     unit: 'pcs', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 });
 ```

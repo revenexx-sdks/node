@@ -10,6 +10,7 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsIdentity({
     contactId: '',
-    createdBy: '' // optional
+    createdBy: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

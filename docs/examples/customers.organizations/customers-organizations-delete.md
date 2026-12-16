@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -10,6 +10,7 @@ const markets = new sdk.Markets(client);
 
 const result = await markets.marketsActivate({
     id: 'northwind',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

@@ -38,7 +38,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesLibraryDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -81,7 +82,8 @@ const result = await pages.pagesLibraryUpdate({
     bundle: 'teaser', // optional
     label: 'Newsletter teaser', // optional
     metadata: {}, // optional
-    tree: {} // optional
+    tree: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -102,7 +104,8 @@ const pages = new sdk.Pages(client);
 const result = await pages.pagesMenusList({
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -124,7 +127,9 @@ const result = await pages.pagesMenusUpsert({
     label: 'Main navigation',
     menuKey: 'main',
     actor: {}, // optional
-    items: [] // optional
+    items: [], // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -143,7 +148,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesMenusDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -194,7 +200,9 @@ const result = await pages.pagesMenusUpdate({
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
-    updatedAt: '2026-01-01T12:00:00Z' // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    site: sdk.Site.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -219,7 +227,8 @@ const result = await pages.pagesPagesList({
     bundle: 'standard', // optional
     status: sdk.PageStatus.Draft, // optional
     q: 'contact', // optional
-    deleted: sdk.Deleted.Only // optional
+    deleted: sdk.Deleted.Only, // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -246,7 +255,9 @@ const result = await pages.pagesPagesCreate({
     route: '/cart', // optional
     slug: 'about-us', // optional
     sourceLanguage: 'de', // optional
-    templateId: '' // optional
+    templateId: '', // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -267,7 +278,8 @@ const pages = new sdk.Pages(client);
 const result = await pages.pagesPagesBundles({
     limit: 1, // optional
     offset: 1, // optional
-    deleted: sdk.Deleted.Only // optional
+    deleted: sdk.Deleted.Only, // optional
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -287,7 +299,8 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesPublishSourceTranslations({
     actor: {}, // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -306,7 +319,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesTrashEmpty({
-    actor: {} // optional
+    actor: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -325,7 +339,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -384,7 +399,9 @@ const result = await pages.pagesPagesUpdate({
     tenantId: '', // optional
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    updatedBy: '' // optional
+    updatedBy: '', // optional
+    site: sdk.Site.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -406,7 +423,8 @@ const result = await pages.pagesPagesDuplicate({
     id: '',
     actor: {}, // optional
     slug: 'about-us-2', // optional
-    title: 'About us (copy)' // optional
+    title: 'About us (copy)', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -426,7 +444,8 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesPurge({
     id: '',
-    actor: {} // optional
+    actor: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -445,7 +464,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesPagesRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -517,7 +537,8 @@ const result = await pages.pagesPopupsCreate({
     campaignRef: '', // optional
     metadata: {}, // optional
     popup: {}, // optional
-    tree: {} // optional
+    tree: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -542,7 +563,8 @@ const result = await pages.pagesPopupsUpdate({
     label: 'Newsletter-Anmeldung Winter', // optional
     metadata: {}, // optional
     popup: {}, // optional
-    tree: {} // optional
+    tree: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -566,7 +588,9 @@ const result = await pages.pagesSeed({
     menus: [], // optional
     mode: sdk.PagesSeedMode.Fill, // optional
     pages: [], // optional
-    settings: {} // optional
+    settings: {}, // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -584,7 +608,9 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesSettingsSiteList();
+const result = await pages.pagesSettingsSiteList({
+    site: sdk.PageSite.Shop // optional
+});
 ```
 
 ## pages-settings-site-delete
@@ -602,7 +628,9 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSettingsSiteDelete({
-    key: ''
+    key: '',
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -621,7 +649,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSettingsSiteGet({
-    key: ''
+    key: '',
+    site: sdk.PageSite.Shop // optional
 });
 ```
 
@@ -641,8 +670,10 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesSettingsSitePut({
     key: '',
-    value: {},
-    actor: {} // optional
+    value: null,
+    actor: {}, // optional
+    site: sdk.PageSite.Shop, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -685,7 +716,8 @@ const pages = new sdk.Pages(client);
 
 const result = await pages.pagesTemplateAssignmentsDelete({
     resourceType: '',
-    resourceId: ''
+    resourceId: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -707,7 +739,8 @@ const result = await pages.pagesTemplateAssignmentsPut({
     resourceType: '',
     resourceId: '',
     pageSlug: 'product-detail',
-    actor: {} // optional
+    actor: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -757,7 +790,8 @@ const client = new sdk.Client()
 const pages = new sdk.Pages(client);
 
 const result = await pages.pagesTemplatesDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -803,7 +837,8 @@ const result = await pages.pagesTemplatesPatch({
     isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -830,7 +865,8 @@ const result = await pages.pagesTemplatesUpdate({
     isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 });
 ```
 

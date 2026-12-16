@@ -10,6 +10,7 @@ const orders = new sdk.Orders(client);
 
 const result = await orders.ordersImport({
     rows: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

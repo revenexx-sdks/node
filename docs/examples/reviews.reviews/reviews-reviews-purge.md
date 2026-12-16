@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const reviewsReviews = new sdk.ReviewsReviews(client);
 
-const result = await reviewsReviews.reviewsReviewsPurge();
+const result = await reviewsReviews.reviewsReviewsPurge({
+    idempotencyKey: '' // optional
+});
 ```

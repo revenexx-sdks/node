@@ -12,6 +12,7 @@ const result = await productsCategories.productsProductCategoriesCreate({
     categoryId: '',
     productId: '',
     position: 1, // optional
-    source: sdk.ProductCategoriesSource.Manual // optional
+    source: sdk.ProductCategoriesSource.Manual, // optional
+    idempotencyKey: '' // optional
 });
 ```

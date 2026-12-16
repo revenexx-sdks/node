@@ -17,6 +17,7 @@ const result = await cartsIo.cartsExportAll({
     limit: 1, // optional
     market: 'de', // optional
     profileId: '', // optional
-    status: null // optional
+    status: null, // optional
+    idempotencyKey: '' // optional
 });
 ```

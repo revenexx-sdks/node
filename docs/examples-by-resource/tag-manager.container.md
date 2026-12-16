@@ -112,7 +112,8 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerContainerPublish({
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -131,7 +132,8 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerContainerRecheck({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -150,7 +152,8 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerContainerRollback({
-    version: 1
+    version: 1,
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -186,7 +189,8 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerContainerValidate({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -205,6 +209,7 @@ const client = new sdk.Client()
 const tagManagerContainer = new sdk.TagManagerContainer(client);
 
 const result = await tagManagerContainer.tagManagerPreviewCreate({
-    ttlMinutes: 1 // optional
+    ttlMinutes: 1, // optional
+    idempotencyKey: '' // optional
 });
 ```

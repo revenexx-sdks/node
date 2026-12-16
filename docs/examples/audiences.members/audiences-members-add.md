@@ -11,6 +11,7 @@ const audiencesMembers = new sdk.AudiencesMembers(client);
 const result = await audiencesMembers.audiencesMembersAdd({
     id: '',
     contactId: '', // optional
-    contactIds: [] // optional
+    contactIds: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

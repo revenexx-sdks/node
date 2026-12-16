@@ -145,7 +145,8 @@ const result = await customersContacts.customersContactsCreate({
     registrationStatus: sdk.CustomersContactsCreateRegistrationStatus.Pending, // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
-    status: sdk.ContactStatus.Invited // optional
+    status: sdk.ContactStatus.Invited, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -163,7 +164,9 @@ const client = new sdk.Client()
 
 const customersContacts = new sdk.CustomersContacts(client);
 
-const result = await customersContacts.customersContactsTrashEmpty();
+const result = await customersContacts.customersContactsTrashEmpty({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## customers-contacts-events-create
@@ -188,7 +191,8 @@ const result = await customersContacts.customersContactsEventsCreate({
     dueAt: '2026-01-01T12:00:00Z', // optional
     kind: sdk.ContactActivityKind.Note, // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
-    occurredAt: '2026-01-01T12:00:00Z' // optional
+    occurredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -208,7 +212,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsIdentity({
     contactId: '',
-    createdBy: '' // optional
+    createdBy: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -229,7 +234,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 const result = await customersContacts.customersContactsInvite({
     contactId: '',
     invitedBy: '', // optional
-    url: 'https://shop.example.com/anmelden' // optional
+    url: 'https://shop.example.com/anmelden', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -268,7 +274,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersRegistrationsApprove({
     contactId: '',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -289,7 +296,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 const result = await customersContacts.customersRegistrationsReject({
     contactId: '',
     reason: 'Could not be verified as a commercial buyer.',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -309,7 +317,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsReinvite({
     contactId: '',
-    url: 'https://example.com' // optional
+    url: 'https://example.com', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -329,7 +338,8 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRestoreAccess({
     contactId: '',
-    actor: '' // optional
+    actor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -351,7 +361,8 @@ const result = await customersContacts.customersContactsRevokeAccess({
     contactId: '',
     reason: sdk.Reason.LeftCompany,
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -370,7 +381,8 @@ const client = new sdk.Client()
 const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -422,7 +434,8 @@ const result = await customersContacts.customersContactsUpdate({
     phone: '+49 30 5550123', // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
-    status: sdk.ContactStatus.Invited // optional
+    status: sdk.ContactStatus.Invited, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -441,7 +454,8 @@ const client = new sdk.Client()
 const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsErase({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -460,7 +474,45 @@ const client = new sdk.Client()
 const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
+});
+```
+
+## customers-my-preferences-get
+
+Read the signed-in buyer's order preferences
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const customersContacts = new sdk.CustomersContacts(client);
+
+const result = await customersContacts.customersMyPreferencesGet();
+```
+
+## customers-my-preferences-replace
+
+Replace the signed-in buyer's order preferences
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const customersContacts = new sdk.CustomersContacts(client);
+
+const result = await customersContacts.customersMyPreferencesReplace({
+    preferences: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -487,6 +539,7 @@ const result = await customersContacts.customersOrganizationsEventsCreate({
     dueAt: '2026-01-01T12:00:00Z', // optional
     kind: sdk.ContactActivityKind.Note, // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
-    occurredAt: '2026-01-01T12:00:00Z' // optional
+    occurredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 });
 ```

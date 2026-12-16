@@ -30,11 +30,12 @@ export class Markets {
      * @param {string} params.updatedAt - Exact match on `updated_at`. When the market row was last written. Set by the database on every update; never writable.
      * @param {number} params.limit - Page size (default 50, max 200). Out of range is CLAMPED, not refused — ?limit=999 answers 200 with 200 rows, and `page.limit` says so.
      * @param {number} params.offset - Row offset for pagination (default 0). A negative offset is clamped to 0 rather than refused.
-     * @param {string} params.order - Sort as 'column' | 'column.asc' | 'column.desc'. The direction is lower case, and the column has to exist: id, code, name, labels, currency, ship_from_country, ship_from_country_review, status, is_default, position, created_at, updated_at.
+     * @param {string} params.order - Sort as 'column' | 'column.asc' | 'column.desc'. The direction is lower case, and the column has to exist: id, code, name, labels, currency, ship_from_country, ship_from_country_review, seller, status, is_default, position, created_at, updated_at.
+     * @param {string} params.seller - Exact match on `seller`. The legal entity this market sells as, by its key in Ledger (GET /v1/company/entities lists them). Null means the market follows the tenant's default legal entity. A domain that names a seller of its own wins over its market's. The key is stored as written and not checked against Ledger: a key Ledger does not know falls back to the default when it is resolved.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketList>}
      */
-    marketsList(params?: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string }): Promise<Models.MarketList>;
+    marketsList(params?: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string, seller?: string }): Promise<Models.MarketList>;
     /**
      * Every column is an exact-match filter and they combine with AND (?code=northwind); each one is declared as a query parameter above. A `?column=value` this entity does not have is DROPPED rather than refused — the call answers 200 with the unfiltered list — and `filter` echoes what was actually applied, which is the only way to tell that apart from a filter that matched nothing.
      *
@@ -52,20 +53,21 @@ export class Markets {
      * @param {string} updatedAt - Exact match on `updated_at`. When the market row was last written. Set by the database on every update; never writable.
      * @param {number} limit - Page size (default 50, max 200). Out of range is CLAMPED, not refused — ?limit=999 answers 200 with 200 rows, and `page.limit` says so.
      * @param {number} offset - Row offset for pagination (default 0). A negative offset is clamped to 0 rather than refused.
-     * @param {string} order - Sort as 'column' | 'column.asc' | 'column.desc'. The direction is lower case, and the column has to exist: id, code, name, labels, currency, ship_from_country, ship_from_country_review, status, is_default, position, created_at, updated_at.
+     * @param {string} order - Sort as 'column' | 'column.asc' | 'column.desc'. The direction is lower case, and the column has to exist: id, code, name, labels, currency, ship_from_country, ship_from_country_review, seller, status, is_default, position, created_at, updated_at.
+     * @param {string} seller - Exact match on `seller`. The legal entity this market sells as, by its key in Ledger (GET /v1/company/entities lists them). Null means the market follows the tenant's default legal entity. A domain that names a seller of its own wins over its market's. The key is stored as written and not checked against Ledger: a key Ledger does not know falls back to the default when it is resolved.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsList(id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string): Promise<Models.MarketList>;
+    marketsList(id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string, seller?: string): Promise<Models.MarketList>;
     marketsList(
-        paramsOrFirst?: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (boolean)?, (MarketsListStatus)?, (boolean)?, (number)?, (string)?, (string)?, (number)?, (number)?, (string)?]    
+        paramsOrFirst?: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string, seller?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (string)?, (string)?, (boolean)?, (MarketsListStatus)?, (boolean)?, (number)?, (string)?, (string)?, (number)?, (number)?, (string)?, (string)?]    
     ): Promise<Models.MarketList> {
-        let params: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string };
+        let params: { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string, seller?: string };
         
         if (!paramsOrFirst || (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string };
+            params = (paramsOrFirst || {}) as { id?: string, code?: string, name?: string, labels?: string, currency?: string, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketsListStatus, isDefault?: boolean, position?: number, createdAt?: string, updatedAt?: string, limit?: number, offset?: number, order?: string, seller?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -82,7 +84,8 @@ export class Markets {
                 updatedAt: rest[10] as string,
                 limit: rest[11] as number,
                 offset: rest[12] as number,
-                order: rest[13] as string            
+                order: rest[13] as string,
+                seller: rest[14] as string            
             };
         }
         
@@ -101,58 +104,31 @@ export class Markets {
         const limit = params.limit;
         const offset = params.offset;
         const order = params.order;
+        const seller = params.seller;
 
 
         const apiPath = '/v1/markets';
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof currency !== 'undefined') {
-            apiPayload['currency'] = currency;
-        }
-        if (typeof shipFromCountry !== 'undefined') {
-            apiPayload['ship_from_country'] = shipFromCountry;
-        }
-        if (typeof shipFromCountryReview !== 'undefined') {
-            apiPayload['ship_from_country_review'] = shipFromCountryReview;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof isDefault !== 'undefined') {
-            apiPayload['is_default'] = isDefault;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "name", name);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "currency", currency);
+        Client.appendQuery(uri, "ship_from_country", shipFromCountry);
+        Client.appendQuery(uri, "ship_from_country_review", shipFromCountryReview);
+        Client.appendQuery(uri, "seller", seller);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "is_default", isDefault);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -175,10 +151,16 @@ export class Markets {
      * @param {string} params.shipFromCountry - Upper-case ISO 3166-1 alpha-2 country this market ships from, checked against the assigned codes (400 `invalid_country` otherwise — it is not uppercased for you). On a create it may be omitted only when the code is a country code, and is then taken from it (`de` → DE); otherwise 400 `ship_from_country_required`. On an update it cannot be cleared. Naming it confirms it and clears `ship_from_country_review`.
      * @param {boolean} params.shipFromCountryReview - Set by the backfill only. A body may send back `false` or the stored value; anything else is refused with 400 `server_owned_field`.
      * @param {MarketStatus} params.status - Default 'active'. Only an active market serves a storefront; 'inactive' keeps the market and all its configuration but takes it out of service. Readiness reports an active market that cannot trade as `serving: true, ready: false` — live and broken.
+     * @param {string} params.seller - Key of the legal entity this market sells as: lowercase letters, digits and hyphens, starting with a letter, 2 to 32 characters (400 `invalid_seller` otherwise). Omitted on a create or sent as null, the market follows the tenant's default legal entity. Whether Ledger knows the key is not checked.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      */
-    marketsCreate(params: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus }): Promise<Models.Market>;
+    marketsCreate(params: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string }): Promise<Models.Market>;
     /**
      * A market needs a 'code' and a 'name' — currency defaults to EUR. A tenant's first market starts active unless the body names a status, and becomes the default market unless the body sends `is_default: false` or creates it inactive; `is_default: true` on an inactive market is refused with 409 `default_market_inactive`. Every later market starts inactive unless the body names a status, because it still needs its locales, currencies and tax classes before it sells. To get a market that can actually trade, clone an existing one instead: POST /markets/{id}/clone.
      *
@@ -191,19 +173,25 @@ export class Markets {
      * @param {string} shipFromCountry - Upper-case ISO 3166-1 alpha-2 country this market ships from, checked against the assigned codes (400 `invalid_country` otherwise — it is not uppercased for you). On a create it may be omitted only when the code is a country code, and is then taken from it (`de` → DE); otherwise 400 `ship_from_country_required`. On an update it cannot be cleared. Naming it confirms it and clears `ship_from_country_review`.
      * @param {boolean} shipFromCountryReview - Set by the backfill only. A body may send back `false` or the stored value; anything else is refused with 400 `server_owned_field`.
      * @param {MarketStatus} status - Default 'active'. Only an active market serves a storefront; 'inactive' keeps the market and all its configuration but takes it out of service. Readiness reports an active market that cannot trade as `serving: true, ready: false` — live and broken.
+     * @param {string} seller - Key of the legal entity this market sells as: lowercase letters, digits and hyphens, starting with a letter, 2 to 32 characters (400 `invalid_seller` otherwise). Omitted on a create or sent as null, the market follows the tenant's default legal entity. Whether Ledger knows the key is not checked.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsCreate(code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus): Promise<Models.Market>;
+    marketsCreate(code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string): Promise<Models.Market>;
     marketsCreate(
-        paramsOrFirst: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus } | string,
-        ...rest: [(string)?, (string)?, (boolean)?, (object)?, (number)?, (string)?, (boolean)?, (MarketStatus)?]    
+        paramsOrFirst: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (boolean)?, (object)?, (number)?, (string)?, (boolean)?, (MarketStatus)?, (string)?, (string)?]    
     ): Promise<Models.Market> {
-        let params: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus };
+        let params: { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus };
+            params = (paramsOrFirst || {}) as { code: string, name: string, currency?: string, isDefault?: boolean, labels?: object, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string };
         } else {
             params = {
                 code: paramsOrFirst as string,
@@ -214,7 +202,9 @@ export class Markets {
                 position: rest[4] as number,
                 shipFromCountry: rest[5] as string,
                 shipFromCountryReview: rest[6] as boolean,
-                status: rest[7] as MarketStatus            
+                status: rest[7] as MarketStatus,
+                seller: rest[8] as string,
+                idempotencyKey: rest[9] as string            
             };
         }
         
@@ -227,6 +217,8 @@ export class Markets {
         const shipFromCountry = params.shipFromCountry;
         const shipFromCountryReview = params.shipFromCountryReview;
         const status = params.status;
+        const seller = params.seller;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof code === 'undefined') {
             throw new RevenexxException('Missing required parameter: "code"');
@@ -255,6 +247,9 @@ export class Markets {
         if (typeof position !== 'undefined') {
             apiPayload['position'] = position;
         }
+        if (typeof seller !== 'undefined') {
+            apiPayload['seller'] = seller;
+        }
         if (typeof shipFromCountry !== 'undefined') {
             apiPayload['ship_from_country'] = shipFromCountry;
         }
@@ -267,7 +262,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -282,33 +281,46 @@ export class Markets {
      * Stores, for this tenant, every setting the app needs STORED rather than merely declared and that the tenant has not stored yet — today `locale_granularity`, which the search service refuses to publish without. The value is the declared default, and a value the tenant already stored is never touched, so the call is idempotent and safe to repeat. The app does the same by itself whenever a market's locales change. Answers what was written, what was already stored, and why nothing was written when nothing was.
      *
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketsStoredDefaults>}
      */
-    marketsDefaults(params: { data: object }): Promise<Models.MarketsStoredDefaults>;
+    marketsDefaults(params: { data: object, idempotencyKey?: string }): Promise<Models.MarketsStoredDefaults>;
     /**
      * Stores, for this tenant, every setting the app needs STORED rather than merely declared and that the tenant has not stored yet — today `locale_granularity`, which the search service refuses to publish without. The value is the declared default, and a value the tenant already stored is never touched, so the call is idempotent and safe to repeat. The app does the same by itself whenever a market's locales change. Answers what was written, what was already stored, and why nothing was written when nothing was.
      *
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketsStoredDefaults>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsDefaults(data: object): Promise<Models.MarketsStoredDefaults>;
+    marketsDefaults(data: object, idempotencyKey?: string): Promise<Models.MarketsStoredDefaults>;
     marketsDefaults(
-        paramsOrFirst: { data: object } | object    
+        paramsOrFirst: { data: object, idempotencyKey?: string } | object,
+        ...rest: [(string)?]    
     ): Promise<Models.MarketsStoredDefaults> {
-        let params: { data: object };
+        let params: { data: object, idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { data: object };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('data' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { data: object, idempotencyKey?: string };
         } else {
             params = {
-                data: paramsOrFirst as object            
+                data: paramsOrFirst as object,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof data === 'undefined') {
             throw new RevenexxException('Missing required parameter: "data"');
@@ -322,7 +334,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -346,6 +362,7 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -369,6 +386,7 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -392,6 +410,7 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -438,11 +457,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/markets/vocabularies/{name}'.replace('{name}', String(name));
+        const apiPath = '/v1/markets/vocabularies/{name}'.replace('{name}', encodeURIComponent(Client.simpleValue(name)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -457,43 +477,60 @@ export class Markets {
      * Deleting a market takes its locales, currencies and tax classes with it: all three carry an ON DELETE CASCADE onto markets.id, so this is never refused for having children. The tenant's default market is not deleted (409 `default_market`) — move the flag first.
      *
      * @param {string} params.id - The market, by its primary key. A uuid — this route does not resolve a market code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketDeleted>}
      */
-    marketsDelete(params: { id: string }): Promise<Models.MarketDeleted>;
+    marketsDelete(params: { id: string, idempotencyKey?: string }): Promise<Models.MarketDeleted>;
     /**
      * Deleting a market takes its locales, currencies and tax classes with it: all three carry an ON DELETE CASCADE onto markets.id, so this is never refused for having children. The tenant's default market is not deleted (409 `default_market`) — move the flag first.
      *
      * @param {string} id - The market, by its primary key. A uuid — this route does not resolve a market code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketDeleted>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsDelete(id: string): Promise<Models.MarketDeleted>;
+    marketsDelete(id: string, idempotencyKey?: string): Promise<Models.MarketDeleted>;
     marketsDelete(
-        paramsOrFirst: { id: string } | string    
+        paramsOrFirst: { id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?]    
     ): Promise<Models.MarketDeleted> {
-        let params: { id: string };
+        let params: { id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string };
+            params = (paramsOrFirst || {}) as { id: string, idempotencyKey?: string };
         } else {
             params = {
-                id: paramsOrFirst as string            
+                id: paramsOrFirst as string,
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -540,11 +577,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -568,10 +606,16 @@ export class Markets {
      * @param {string} params.shipFromCountry - Upper-case ISO 3166-1 alpha-2 country this market ships from, checked against the assigned codes (400 `invalid_country` otherwise — it is not uppercased for you). On a create it may be omitted only when the code is a country code, and is then taken from it (`de` → DE); otherwise 400 `ship_from_country_required`. On an update it cannot be cleared. Naming it confirms it and clears `ship_from_country_review`.
      * @param {boolean} params.shipFromCountryReview - Set by the backfill only. A body may send back `false` or the stored value; anything else is refused with 400 `server_owned_field`.
      * @param {MarketStatus} params.status - Default 'active'. Only an active market serves a storefront; 'inactive' keeps the market and all its configuration but takes it out of service. Readiness reports an active market that cannot trade as `serving: true, ready: false` — live and broken.
+     * @param {string} params.seller - Key of the legal entity this market sells as: lowercase letters, digits and hyphens, starting with a letter, 2 to 32 characters (400 `invalid_seller` otherwise). Omitted on a create or sent as null, the market follows the tenant's default legal entity. Whether Ledger knows the key is not checked.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      */
-    marketsUpdate(params: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus }): Promise<Models.Market>;
+    marketsUpdate(params: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string }): Promise<Models.Market>;
     /**
      * Partial: omitted fields keep their value.
      *
@@ -585,19 +629,25 @@ export class Markets {
      * @param {string} shipFromCountry - Upper-case ISO 3166-1 alpha-2 country this market ships from, checked against the assigned codes (400 `invalid_country` otherwise — it is not uppercased for you). On a create it may be omitted only when the code is a country code, and is then taken from it (`de` → DE); otherwise 400 `ship_from_country_required`. On an update it cannot be cleared. Naming it confirms it and clears `ship_from_country_review`.
      * @param {boolean} shipFromCountryReview - Set by the backfill only. A body may send back `false` or the stored value; anything else is refused with 400 `server_owned_field`.
      * @param {MarketStatus} status - Default 'active'. Only an active market serves a storefront; 'inactive' keeps the market and all its configuration but takes it out of service. Readiness reports an active market that cannot trade as `serving: true, ready: false` — live and broken.
+     * @param {string} seller - Key of the legal entity this market sells as: lowercase letters, digits and hyphens, starting with a letter, 2 to 32 characters (400 `invalid_seller` otherwise). Omitted on a create or sent as null, the market follows the tenant's default legal entity. Whether Ledger knows the key is not checked.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsUpdate(id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus): Promise<Models.Market>;
+    marketsUpdate(id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string): Promise<Models.Market>;
     marketsUpdate(
-        paramsOrFirst: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus } | string,
-        ...rest: [(string)?, (string)?, (boolean)?, (object)?, (string)?, (number)?, (string)?, (boolean)?, (MarketStatus)?]    
+        paramsOrFirst: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (boolean)?, (object)?, (string)?, (number)?, (string)?, (boolean)?, (MarketStatus)?, (string)?, (string)?]    
     ): Promise<Models.Market> {
-        let params: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus };
+        let params: { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus };
+            params = (paramsOrFirst || {}) as { id: string, code?: string, currency?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, shipFromCountry?: string, shipFromCountryReview?: boolean, status?: MarketStatus, seller?: string, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -609,7 +659,9 @@ export class Markets {
                 position: rest[5] as number,
                 shipFromCountry: rest[6] as string,
                 shipFromCountryReview: rest[7] as boolean,
-                status: rest[8] as MarketStatus            
+                status: rest[8] as MarketStatus,
+                seller: rest[9] as string,
+                idempotencyKey: rest[10] as string            
             };
         }
         
@@ -623,12 +675,14 @@ export class Markets {
         const shipFromCountry = params.shipFromCountry;
         const shipFromCountryReview = params.shipFromCountryReview;
         const status = params.status;
+        const seller = params.seller;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -648,6 +702,9 @@ export class Markets {
         if (typeof position !== 'undefined') {
             apiPayload['position'] = position;
         }
+        if (typeof seller !== 'undefined') {
+            apiPayload['seller'] = seller;
+        }
         if (typeof shipFromCountry !== 'undefined') {
             apiPayload['ship_from_country'] = shipFromCountry;
         }
@@ -660,7 +717,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -676,37 +737,49 @@ export class Markets {
      *
      * @param {string} params.id - The market to switch on — a uuid or a market code.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      */
-    marketsActivate(params: { id: string, data: object }): Promise<Models.Market>;
+    marketsActivate(params: { id: string, data: object, idempotencyKey?: string }): Promise<Models.Market>;
     /**
      * Switches an inactive market to `active`, but only while its readiness verdict is green — the same verdict `GET /markets/{id}/readiness` answers, so a guided setup's last step cannot disagree with the readiness tile. A market that is not ready is refused with 409 `market_not_ready`, and `details.blocking` names what blocks it. An active market is answered unchanged and nothing is written. Accepts an id or a market CODE. `PUT /markets/{id}` with `status: active` is unchanged: this is the guarded way to switch a market on, not the only one.
      *
      * @param {string} id - The market to switch on — a uuid or a market code.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsActivate(id: string, data: object): Promise<Models.Market>;
+    marketsActivate(id: string, data: object, idempotencyKey?: string): Promise<Models.Market>;
     marketsActivate(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<Models.Market> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -715,7 +788,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/activate'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/activate'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -723,7 +796,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -742,10 +819,15 @@ export class Markets {
      * @param {boolean} params.currencies - Take the source's traded currencies for codes this market does not already carry. Default true.
      * @param {boolean} params.locales - Take the source's locales for codes this market does not already carry. Default true.
      * @param {boolean} params.taxClasses - Take the source's tax classes for codes this market does not already carry. An existing code keeps ITS rate — a backfill never re-rates a class the merchant already set. Default true.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketBackfillResult>}
      */
-    marketsBackfill(params: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean }): Promise<Models.MarketBackfillResult>;
+    marketsBackfill(params: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean, idempotencyKey?: string }): Promise<Models.MarketBackfillResult>;
     /**
      * Repairs the market in the path out of a source market that is already right. The two are compared by CODE, collection by collection, and only the codes this market does not already carry are added — so a locale, a currency or a tax class it already holds is left exactly as the merchant left it, rate included, and is never overwritten. Both the path id and `source` are resolved by uuid OR by market code. Idempotent: running it twice adds nothing the second time.
      *
@@ -754,26 +836,32 @@ export class Markets {
      * @param {boolean} currencies - Take the source's traded currencies for codes this market does not already carry. Default true.
      * @param {boolean} locales - Take the source's locales for codes this market does not already carry. Default true.
      * @param {boolean} taxClasses - Take the source's tax classes for codes this market does not already carry. An existing code keeps ITS rate — a backfill never re-rates a class the merchant already set. Default true.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketBackfillResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsBackfill(id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean): Promise<Models.MarketBackfillResult>;
+    marketsBackfill(id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean, idempotencyKey?: string): Promise<Models.MarketBackfillResult>;
     marketsBackfill(
-        paramsOrFirst: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean } | string,
-        ...rest: [(string)?, (boolean)?, (boolean)?, (boolean)?]    
+        paramsOrFirst: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (boolean)?, (boolean)?, (string)?]    
     ): Promise<Models.MarketBackfillResult> {
-        let params: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean };
+        let params: { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean };
+            params = (paramsOrFirst || {}) as { id: string, source: string, currencies?: boolean, locales?: boolean, taxClasses?: boolean, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
                 source: rest[0] as string,
                 currencies: rest[1] as boolean,
                 locales: rest[2] as boolean,
-                taxClasses: rest[3] as boolean            
+                taxClasses: rest[3] as boolean,
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -782,6 +870,7 @@ export class Markets {
         const currencies = params.currencies;
         const locales = params.locales;
         const taxClasses = params.taxClasses;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -790,7 +879,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "source"');
         }
 
-        const apiPath = '/v1/markets/{id}/backfill'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/backfill'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof currencies !== 'undefined') {
             apiPayload['currencies'] = currencies;
@@ -807,7 +896,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -819,7 +912,7 @@ export class Markets {
     }
 
     /**
-     * Creates a NEW market out of an existing one, taking its locales, its traded currencies and its tax classes with it in a single call. That is the difference between this and POST /markets: a plain create leaves a row that cannot serve anybody, while what comes back here is a market with a language to render in, a currency to price in and a rate to tax with. The path id is the SOURCE market, resolved by uuid OR by market code.
+     * Creates a NEW market out of an existing one, taking its locales, its traded currencies, its tax classes and its seller with it in a single call. That is the difference between this and POST /markets: a plain create leaves a row that cannot serve anybody, while what comes back here is a market with a language to render in, a currency to price in and a rate to tax with. The path id is the SOURCE market, resolved by uuid OR by market code.
      *
      * @param {string} params.id - The SOURCE market to copy — a uuid or a market code.
      * @param {string} params.code - Code of the NEW market (unique per tenant). Lowercase letters, digits and underscores, starting with a letter, at most 63 characters (400 `invalid_market_code`).
@@ -830,12 +923,17 @@ export class Markets {
      * @param {string} params.name - Display name of the new market. Defaults to its code.
      * @param {string} params.shipFromCountry - Country the new market ships from, upper-case ISO 3166-1 alpha-2 (400 `invalid_country`). Defaults to the country the new code names when it is a country code, else to the source market's; a clone that ends up with none is refused with 400 `ship_from_country_required`.
      * @param {MarketStatus} params.status - Status of the new market. Defaults to 'inactive', so it is checked and built out before it serves anyone; send 'active' to put it live with the call.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCloneResult>}
      */
-    marketsClone(params: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus }): Promise<Models.MarketCloneResult>;
+    marketsClone(params: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus, idempotencyKey?: string }): Promise<Models.MarketCloneResult>;
     /**
-     * Creates a NEW market out of an existing one, taking its locales, its traded currencies and its tax classes with it in a single call. That is the difference between this and POST /markets: a plain create leaves a row that cannot serve anybody, while what comes back here is a market with a language to render in, a currency to price in and a rate to tax with. The path id is the SOURCE market, resolved by uuid OR by market code.
+     * Creates a NEW market out of an existing one, taking its locales, its traded currencies, its tax classes and its seller with it in a single call. That is the difference between this and POST /markets: a plain create leaves a row that cannot serve anybody, while what comes back here is a market with a language to render in, a currency to price in and a rate to tax with. The path id is the SOURCE market, resolved by uuid OR by market code.
      *
      * @param {string} id - The SOURCE market to copy — a uuid or a market code.
      * @param {string} code - Code of the NEW market (unique per tenant). Lowercase letters, digits and underscores, starting with a letter, at most 63 characters (400 `invalid_market_code`).
@@ -846,19 +944,24 @@ export class Markets {
      * @param {string} name - Display name of the new market. Defaults to its code.
      * @param {string} shipFromCountry - Country the new market ships from, upper-case ISO 3166-1 alpha-2 (400 `invalid_country`). Defaults to the country the new code names when it is a country code, else to the source market's; a clone that ends up with none is refused with 400 `ship_from_country_required`.
      * @param {MarketStatus} status - Status of the new market. Defaults to 'inactive', so it is checked and built out before it serves anyone; send 'active' to put it live with the call.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCloneResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsClone(id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus): Promise<Models.MarketCloneResult>;
+    marketsClone(id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus, idempotencyKey?: string): Promise<Models.MarketCloneResult>;
     marketsClone(
-        paramsOrFirst: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus } | string,
-        ...rest: [(string)?, (boolean)?, (boolean)?, (boolean)?, (string)?, (string)?, (string)?, (MarketStatus)?]    
+        paramsOrFirst: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (boolean)?, (boolean)?, (string)?, (string)?, (string)?, (MarketStatus)?, (string)?]    
     ): Promise<Models.MarketCloneResult> {
-        let params: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus };
+        let params: { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus };
+            params = (paramsOrFirst || {}) as { id: string, code: string, copyCurrencies?: boolean, copyLocales?: boolean, copyTaxClasses?: boolean, currency?: string, name?: string, shipFromCountry?: string, status?: MarketStatus, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
@@ -869,7 +972,8 @@ export class Markets {
                 currency: rest[4] as string,
                 name: rest[5] as string,
                 shipFromCountry: rest[6] as string,
-                status: rest[7] as MarketStatus            
+                status: rest[7] as MarketStatus,
+                idempotencyKey: rest[8] as string            
             };
         }
         
@@ -882,6 +986,7 @@ export class Markets {
         const name = params.name;
         const shipFromCountry = params.shipFromCountry;
         const status = params.status;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -890,7 +995,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{id}/clone'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/clone'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -919,7 +1024,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -935,37 +1044,49 @@ export class Markets {
      *
      * @param {string} params.id - The market whose ship-from country is confirmed — a uuid or a market code.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      */
-    marketsConfirmShipFrom(params: { id: string, data: object }): Promise<Models.Market>;
+    marketsConfirmShipFrom(params: { id: string, data: object, idempotencyKey?: string }): Promise<Models.Market>;
     /**
      * Clears `ship_from_country_review`, the flag the RAD-246 backfill set on a market whose ship-from country it had to guess. Editing the market clears it only when the country actually changes, because an edit form posts the stored value back and that confirms nothing; this is the call for "the guessed country is right as it is". Accepts an id or a market CODE. Answers the market; a market that carries no flag is answered unchanged and nothing is written.
      *
      * @param {string} id - The market whose ship-from country is confirmed — a uuid or a market code.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.Market>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsConfirmShipFrom(id: string, data: object): Promise<Models.Market>;
+    marketsConfirmShipFrom(id: string, data: object, idempotencyKey?: string): Promise<Models.Market>;
     marketsConfirmShipFrom(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<Models.Market> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -974,7 +1095,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/confirm-ship-from'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/confirm-ship-from'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -982,7 +1103,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1029,11 +1154,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}/context'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/context'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1049,37 +1175,49 @@ export class Markets {
      *
      * @param {string} params.id - The market to promote — a uuid or a market code.
      * @param {object} params.data - Request body
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketMakeDefaultResponse>}
      */
-    marketsMakeDefault(params: { id: string, data: object }): Promise<Models.MarketMakeDefaultResponse>;
+    marketsMakeDefault(params: { id: string, data: object, idempotencyKey?: string }): Promise<Models.MarketMakeDefaultResponse>;
     /**
      * A tenant has ONE default market: it is what every call naming none falls back to. Moving the flag from a client was promote-then-demote, two PATCHes that leave two defaults when the second does not land and none when the first does. This is the one call instead — it promotes the market in the path and demotes whoever held the flag in the same operation, writing once per row that was actually wrong and not touching the rest. Accepts an id or a market CODE. Answers the market plus the codes it demoted; repeating the call writes nothing.
      *
      * @param {string} id - The market to promote — a uuid or a market code.
      * @param {object} data - Request body
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketMakeDefaultResponse>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsMakeDefault(id: string, data: object): Promise<Models.MarketMakeDefaultResponse>;
+    marketsMakeDefault(id: string, data: object, idempotencyKey?: string): Promise<Models.MarketMakeDefaultResponse>;
     marketsMakeDefault(
-        paramsOrFirst: { id: string, data: object } | string,
-        ...rest: [(object)?]    
+        paramsOrFirst: { id: string, data: object, idempotencyKey?: string } | string,
+        ...rest: [(object)?, (string)?]    
     ): Promise<Models.MarketMakeDefaultResponse> {
-        let params: { id: string, data: object };
+        let params: { id: string, data: object, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { id: string, data: object };
+            params = (paramsOrFirst || {}) as { id: string, data: object, idempotencyKey?: string };
         } else {
             params = {
                 id: paramsOrFirst as string,
-                data: rest[0] as object            
+                data: rest[0] as object,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const id = params.id;
         const data = params.data;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof id === 'undefined') {
             throw new RevenexxException('Missing required parameter: "id"');
@@ -1088,7 +1226,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "data"');
         }
 
-        const apiPath = '/v1/markets/{id}/make-default'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/make-default'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof data !== 'undefined') {
             Object.assign(apiPayload, data);
@@ -1096,7 +1234,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1143,11 +1285,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{id}/readiness'.replace('{id}', String(id));
+        const apiPath = '/v1/markets/{id}/readiness'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1235,41 +1378,22 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof isDefault !== 'undefined') {
-            apiPayload['is_default'] = isDefault;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "is_default", isDefault);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1288,10 +1412,15 @@ export class Markets {
      * @param {boolean} params.active - False takes the currency out of the choices for new records; records that already carry it keep it. The default currency cannot be deactivated (409 `default_must_stay_active`), nor the market's booking currency (409 `booking_currency`, naming the market).
      * @param {boolean} params.isDefault - Flag this currency as the market's default. The flag MOVES: every other currency of the market loses it in the same call. An inactive currency cannot be flagged (409 `inactive_cannot_be_default`).
      * @param {number} params.position - Sort position among this market's currencies, ascending, default 0 — the order a currency switcher lists them in.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrency>}
      */
-    marketsCurrenciesCreate(params: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number }): Promise<Models.MarketCurrency>;
+    marketsCurrenciesCreate(params: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number, idempotencyKey?: string }): Promise<Models.MarketCurrency>;
     /**
      * The owning market comes from the path and overrides anything in the body.
      *
@@ -1300,26 +1429,32 @@ export class Markets {
      * @param {boolean} active - False takes the currency out of the choices for new records; records that already carry it keep it. The default currency cannot be deactivated (409 `default_must_stay_active`), nor the market's booking currency (409 `booking_currency`, naming the market).
      * @param {boolean} isDefault - Flag this currency as the market's default. The flag MOVES: every other currency of the market loses it in the same call. An inactive currency cannot be flagged (409 `inactive_cannot_be_default`).
      * @param {number} position - Sort position among this market's currencies, ascending, default 0 — the order a currency switcher lists them in.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrency>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsCurrenciesCreate(marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number): Promise<Models.MarketCurrency>;
+    marketsCurrenciesCreate(marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number, idempotencyKey?: string): Promise<Models.MarketCurrency>;
     marketsCurrenciesCreate(
-        paramsOrFirst: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number } | string,
-        ...rest: [(string)?, (boolean)?, (boolean)?, (number)?]    
+        paramsOrFirst: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (boolean)?, (number)?, (string)?]    
     ): Promise<Models.MarketCurrency> {
-        let params: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number };
+        let params: { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number };
+            params = (paramsOrFirst || {}) as { marketId: string, code: string, active?: boolean, isDefault?: boolean, position?: number, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
                 code: rest[0] as string,
                 active: rest[1] as boolean,
                 isDefault: rest[2] as boolean,
-                position: rest[3] as number            
+                position: rest[3] as number,
+                idempotencyKey: rest[4] as string            
             };
         }
         
@@ -1328,6 +1463,7 @@ export class Markets {
         const active = params.active;
         const isDefault = params.isDefault;
         const position = params.position;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1336,7 +1472,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/currencies'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1353,7 +1489,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1369,37 +1509,49 @@ export class Markets {
      *
      * @param {string} params.marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} params.id - The currency of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrencyDeleted>}
      */
-    marketsCurrenciesDelete(params: { marketId: string, id: string }): Promise<Models.MarketCurrencyDeleted>;
+    marketsCurrenciesDelete(params: { marketId: string, id: string, idempotencyKey?: string }): Promise<Models.MarketCurrencyDeleted>;
     /**
      * Scoped to the market in the path — a row belonging to another market is a 404 here, and is never deleted.
      *
      * @param {string} marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} id - The currency of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrencyDeleted>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsCurrenciesDelete(marketId: string, id: string): Promise<Models.MarketCurrencyDeleted>;
+    marketsCurrenciesDelete(marketId: string, id: string, idempotencyKey?: string): Promise<Models.MarketCurrencyDeleted>;
     marketsCurrenciesDelete(
-        paramsOrFirst: { marketId: string, id: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { marketId: string, id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.MarketCurrencyDeleted> {
-        let params: { marketId: string, id: string };
+        let params: { marketId: string, id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
-                id: rest[0] as string            
+                id: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const marketId = params.marketId;
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1408,11 +1560,15 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1467,11 +1623,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1491,10 +1648,15 @@ export class Markets {
      * @param {string} params.code - Upper-case ISO 4217 code (400 `invalid_currency` otherwise — it is not uppercased for you). Unique per market.
      * @param {boolean} params.isDefault - Flag this currency as the market's default. The flag MOVES: every other currency of the market loses it in the same call. An inactive currency cannot be flagged (409 `inactive_cannot_be_default`).
      * @param {number} params.position - Sort position among this market's currencies, ascending, default 0 — the order a currency switcher lists them in.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrency>}
      */
-    marketsCurrenciesUpdate(params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number }): Promise<Models.MarketCurrency>;
+    marketsCurrenciesUpdate(params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number, idempotencyKey?: string }): Promise<Models.MarketCurrency>;
     /**
      * Partial: omitted fields keep their value.
      *
@@ -1504,19 +1666,24 @@ export class Markets {
      * @param {string} code - Upper-case ISO 4217 code (400 `invalid_currency` otherwise — it is not uppercased for you). Unique per market.
      * @param {boolean} isDefault - Flag this currency as the market's default. The flag MOVES: every other currency of the market loses it in the same call. An inactive currency cannot be flagged (409 `inactive_cannot_be_default`).
      * @param {number} position - Sort position among this market's currencies, ascending, default 0 — the order a currency switcher lists them in.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketCurrency>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsCurrenciesUpdate(marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number): Promise<Models.MarketCurrency>;
+    marketsCurrenciesUpdate(marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number, idempotencyKey?: string): Promise<Models.MarketCurrency>;
     marketsCurrenciesUpdate(
-        paramsOrFirst: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number } | string,
-        ...rest: [(string)?, (boolean)?, (string)?, (boolean)?, (number)?]    
+        paramsOrFirst: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (string)?, (boolean)?, (number)?, (string)?]    
     ): Promise<Models.MarketCurrency> {
-        let params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number };
+        let params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, position?: number, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
@@ -1524,7 +1691,8 @@ export class Markets {
                 active: rest[1] as boolean,
                 code: rest[2] as string,
                 isDefault: rest[3] as boolean,
-                position: rest[4] as number            
+                position: rest[4] as number,
+                idempotencyKey: rest[5] as string            
             };
         }
         
@@ -1534,6 +1702,7 @@ export class Markets {
         const code = params.code;
         const isDefault = params.isDefault;
         const position = params.position;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1542,7 +1711,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/currencies/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -1559,7 +1728,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1655,47 +1828,24 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof language !== 'undefined') {
-            apiPayload['language'] = language;
-        }
-        if (typeof country !== 'undefined') {
-            apiPayload['country'] = country;
-        }
-        if (typeof isDefault !== 'undefined') {
-            apiPayload['is_default'] = isDefault;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof status !== 'undefined') {
-            apiPayload['status'] = status;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "language", language);
+        Client.appendQuery(uri, "country", country);
+        Client.appendQuery(uri, "is_default", isDefault);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "status", status);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1716,10 +1866,15 @@ export class Markets {
      * @param {string} params.language - The language half of `code`. Omit it and it is derived from the code; state it and it must agree (400 `locale_code_mismatch`).
      * @param {number} params.position - Sort position among this market's locales, ascending, default 0 — and the tie-break that picks a default when no locale is flagged.
      * @param {MarketsLocalesCreateStatus} params.status - 'preparing' or 'active' (400 `invalid_locale_status` otherwise); active when a new locale names none. Add a language as preparing, and switch it to active once its search index is ready.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocale>}
      */
-    marketsLocalesCreate(params: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus }): Promise<Models.MarketLocale>;
+    marketsLocalesCreate(params: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus, idempotencyKey?: string }): Promise<Models.MarketLocale>;
     /**
      * The owning market comes from the path and overrides anything in the body.
      *
@@ -1730,19 +1885,24 @@ export class Markets {
      * @param {string} language - The language half of `code`. Omit it and it is derived from the code; state it and it must agree (400 `locale_code_mismatch`).
      * @param {number} position - Sort position among this market's locales, ascending, default 0 — and the tie-break that picks a default when no locale is flagged.
      * @param {MarketsLocalesCreateStatus} status - 'preparing' or 'active' (400 `invalid_locale_status` otherwise); active when a new locale names none. Add a language as preparing, and switch it to active once its search index is ready.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocale>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsLocalesCreate(marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus): Promise<Models.MarketLocale>;
+    marketsLocalesCreate(marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus, idempotencyKey?: string): Promise<Models.MarketLocale>;
     marketsLocalesCreate(
-        paramsOrFirst: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus } | string,
-        ...rest: [(string)?, (string)?, (boolean)?, (string)?, (number)?, (MarketsLocalesCreateStatus)?]    
+        paramsOrFirst: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (boolean)?, (string)?, (number)?, (MarketsLocalesCreateStatus)?, (string)?]    
     ): Promise<Models.MarketLocale> {
-        let params: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus };
+        let params: { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus };
+            params = (paramsOrFirst || {}) as { marketId: string, code: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: MarketsLocalesCreateStatus, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
@@ -1751,7 +1911,8 @@ export class Markets {
                 isDefault: rest[2] as boolean,
                 language: rest[3] as string,
                 position: rest[4] as number,
-                status: rest[5] as MarketsLocalesCreateStatus            
+                status: rest[5] as MarketsLocalesCreateStatus,
+                idempotencyKey: rest[6] as string            
             };
         }
         
@@ -1762,6 +1923,7 @@ export class Markets {
         const language = params.language;
         const position = params.position;
         const status = params.status;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1770,7 +1932,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/locales'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -1793,7 +1955,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1809,37 +1975,49 @@ export class Markets {
      *
      * @param {string} params.marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} params.id - The locale of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocaleDeleted>}
      */
-    marketsLocalesDelete(params: { marketId: string, id: string }): Promise<Models.MarketLocaleDeleted>;
+    marketsLocalesDelete(params: { marketId: string, id: string, idempotencyKey?: string }): Promise<Models.MarketLocaleDeleted>;
     /**
      * Scoped to the market in the path — a row belonging to another market is a 404 here, and is never deleted.
      *
      * @param {string} marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} id - The locale of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocaleDeleted>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsLocalesDelete(marketId: string, id: string): Promise<Models.MarketLocaleDeleted>;
+    marketsLocalesDelete(marketId: string, id: string, idempotencyKey?: string): Promise<Models.MarketLocaleDeleted>;
     marketsLocalesDelete(
-        paramsOrFirst: { marketId: string, id: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { marketId: string, id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.MarketLocaleDeleted> {
-        let params: { marketId: string, id: string };
+        let params: { marketId: string, id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
-                id: rest[0] as string            
+                id: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const marketId = params.marketId;
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1848,11 +2026,15 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -1907,11 +2089,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1933,10 +2116,15 @@ export class Markets {
      * @param {string} params.language - The language half of `code`. Omit it and it is derived from the code; state it and it must agree (400 `locale_code_mismatch`).
      * @param {number} params.position - Sort position among this market's locales, ascending, default 0 — and the tie-break that picks a default when no locale is flagged.
      * @param {string} params.status - 'preparing' or 'active' (400 `invalid_locale_status` otherwise); active when a new locale names none. Add a language as preparing, and switch it to active once its search index is ready.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocale>}
      */
-    marketsLocalesUpdate(params: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string }): Promise<Models.MarketLocale>;
+    marketsLocalesUpdate(params: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string, idempotencyKey?: string }): Promise<Models.MarketLocale>;
     /**
      * Partial: omitted fields keep their value.
      *
@@ -1948,19 +2136,24 @@ export class Markets {
      * @param {string} language - The language half of `code`. Omit it and it is derived from the code; state it and it must agree (400 `locale_code_mismatch`).
      * @param {number} position - Sort position among this market's locales, ascending, default 0 — and the tie-break that picks a default when no locale is flagged.
      * @param {string} status - 'preparing' or 'active' (400 `invalid_locale_status` otherwise); active when a new locale names none. Add a language as preparing, and switch it to active once its search index is ready.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketLocale>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsLocalesUpdate(marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string): Promise<Models.MarketLocale>;
+    marketsLocalesUpdate(marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string, idempotencyKey?: string): Promise<Models.MarketLocale>;
     marketsLocalesUpdate(
-        paramsOrFirst: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string } | string,
-        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (number)?, (string)?]    
+        paramsOrFirst: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (string)?, (boolean)?, (string)?, (number)?, (string)?, (string)?]    
     ): Promise<Models.MarketLocale> {
-        let params: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string };
+        let params: { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, code?: string, country?: string, isDefault?: boolean, language?: string, position?: number, status?: string, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
@@ -1970,7 +2163,8 @@ export class Markets {
                 isDefault: rest[3] as boolean,
                 language: rest[4] as string,
                 position: rest[5] as number,
-                status: rest[6] as string            
+                status: rest[6] as string,
+                idempotencyKey: rest[7] as string            
             };
         }
         
@@ -1982,6 +2176,7 @@ export class Markets {
         const language = params.language;
         const position = params.position;
         const status = params.status;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -1990,7 +2185,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/locales/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof code !== 'undefined') {
             apiPayload['code'] = code;
@@ -2013,7 +2208,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2113,50 +2312,25 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "marketId"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof code !== 'undefined') {
-            apiPayload['code'] = code;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof labels !== 'undefined') {
-            apiPayload['labels'] = labels;
-        }
-        if (typeof rate !== 'undefined') {
-            apiPayload['rate'] = rate;
-        }
-        if (typeof isDefault !== 'undefined') {
-            apiPayload['is_default'] = isDefault;
-        }
-        if (typeof active !== 'undefined') {
-            apiPayload['active'] = active;
-        }
-        if (typeof position !== 'undefined') {
-            apiPayload['position'] = position;
-        }
-        if (typeof createdAt !== 'undefined') {
-            apiPayload['created_at'] = createdAt;
-        }
-        if (typeof updatedAt !== 'undefined') {
-            apiPayload['updated_at'] = updatedAt;
-        }
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "code", code);
+        Client.appendQuery(uri, "name", name);
+        Client.appendQuery(uri, "labels", labels);
+        Client.appendQuery(uri, "rate", rate);
+        Client.appendQuery(uri, "is_default", isDefault);
+        Client.appendQuery(uri, "active", active);
+        Client.appendQuery(uri, "position", position);
+        Client.appendQuery(uri, "created_at", createdAt);
+        Client.appendQuery(uri, "updated_at", updatedAt);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2178,10 +2352,15 @@ export class Markets {
      * @param {object} params.labels - Localized display names for storefronts and invoices, keyed by locale: a flat {locale: label} map, one level deep, string values. The key to write is the `locale_policy.write` from GET /markets/{id}/context, exactly as for a market's labels. Null means nothing is translated and `name` is all there is.
      * @param {number} params.position - Sort position among this market's tax classes, ascending, default 0 — and the tie-break that picks a class when none is flagged default.
      * @param {number} params.rate - Tax rate in PERCENT, 0–100 (default 0) — 20 means 20 %, not 0.2. Whether a stored price already contains it is a separate question, answered per market by `pricing.tax_basis` on the context.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClass>}
      */
-    marketsTaxClassesCreate(params: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number }): Promise<Models.MarketTaxClass>;
+    marketsTaxClassesCreate(params: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number, idempotencyKey?: string }): Promise<Models.MarketTaxClass>;
     /**
      * The owning market comes from the path and overrides anything in the body.
      *
@@ -2193,19 +2372,24 @@ export class Markets {
      * @param {object} labels - Localized display names for storefronts and invoices, keyed by locale: a flat {locale: label} map, one level deep, string values. The key to write is the `locale_policy.write` from GET /markets/{id}/context, exactly as for a market's labels. Null means nothing is translated and `name` is all there is.
      * @param {number} position - Sort position among this market's tax classes, ascending, default 0 — and the tie-break that picks a class when none is flagged default.
      * @param {number} rate - Tax rate in PERCENT, 0–100 (default 0) — 20 means 20 %, not 0.2. Whether a stored price already contains it is a separate question, answered per market by `pricing.tax_basis` on the context.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClass>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsTaxClassesCreate(marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number): Promise<Models.MarketTaxClass>;
+    marketsTaxClassesCreate(marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number, idempotencyKey?: string): Promise<Models.MarketTaxClass>;
     marketsTaxClassesCreate(
-        paramsOrFirst: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number } | string,
-        ...rest: [(string)?, (string)?, (boolean)?, (boolean)?, (object)?, (number)?, (number)?]    
+        paramsOrFirst: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?, (boolean)?, (boolean)?, (object)?, (number)?, (number)?, (string)?]    
     ): Promise<Models.MarketTaxClass> {
-        let params: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number };
+        let params: { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number };
+            params = (paramsOrFirst || {}) as { marketId: string, code: string, name: string, active?: boolean, isDefault?: boolean, labels?: object, position?: number, rate?: number, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
@@ -2215,7 +2399,8 @@ export class Markets {
                 isDefault: rest[3] as boolean,
                 labels: rest[4] as object,
                 position: rest[5] as number,
-                rate: rest[6] as number            
+                rate: rest[6] as number,
+                idempotencyKey: rest[7] as string            
             };
         }
         
@@ -2227,6 +2412,7 @@ export class Markets {
         const labels = params.labels;
         const position = params.position;
         const rate = params.rate;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -2238,7 +2424,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', String(marketId));
+        const apiPath = '/v1/markets/{market_id}/tax_classes'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2264,7 +2450,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2280,37 +2470,49 @@ export class Markets {
      *
      * @param {string} params.marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} params.id - The tax class of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClassDeleted>}
      */
-    marketsTaxClassesDelete(params: { marketId: string, id: string }): Promise<Models.MarketTaxClassDeleted>;
+    marketsTaxClassesDelete(params: { marketId: string, id: string, idempotencyKey?: string }): Promise<Models.MarketTaxClassDeleted>;
     /**
      * Refused with a 409 (`tax_class_in_use`) for as long as another app still points at this tax class by its code. A tax class is the source of record for a rate, and other apps name it by CODE with no foreign key behind it — a cross-app FK is what ADR-0055 forbids. So this asks shipping, products and payments what still uses the code (shipping.tax-classes.usage, products.tax-classes.usage, payments.tax-classes.usage), each in the class's own market (`x-revenexx-market`, never the caller's), and answers 409 with the counts and the first few names per app rather than leaving records quoting a rate nobody defines. The check FAILS OPEN: an app that is not installed, does not answer yet, or is unreachable does not stop the delete, and 'usage_checked' says whether every app answered.
      *
      * @param {string} marketId - The owning market. A uuid — this route does not accept a market code. An unknown market lists empty rather than 404.
      * @param {string} id - The tax class of a market, by its primary key. A uuid — this route does not resolve a code, so a segment that will not cast is a 400 before any row is read.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClassDeleted>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsTaxClassesDelete(marketId: string, id: string): Promise<Models.MarketTaxClassDeleted>;
+    marketsTaxClassesDelete(marketId: string, id: string, idempotencyKey?: string): Promise<Models.MarketTaxClassDeleted>;
     marketsTaxClassesDelete(
-        paramsOrFirst: { marketId: string, id: string } | string,
-        ...rest: [(string)?]    
+        paramsOrFirst: { marketId: string, id: string, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (string)?]    
     ): Promise<Models.MarketTaxClassDeleted> {
-        let params: { marketId: string, id: string };
+        let params: { marketId: string, id: string, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
-                id: rest[0] as string            
+                id: rest[0] as string,
+                idempotencyKey: rest[1] as string            
             };
         }
         
         const marketId = params.marketId;
         const id = params.id;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -2319,11 +2521,15 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -2378,11 +2584,12 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -2405,10 +2612,15 @@ export class Markets {
      * @param {string} params.name - Display name of the rate bucket, in the operator's own language.
      * @param {number} params.position - Sort position among this market's tax classes, ascending, default 0 — and the tie-break that picks a class when none is flagged default.
      * @param {number} params.rate - Tax rate in PERCENT, 0–100 (default 0) — 20 means 20 %, not 0.2. Whether a stored price already contains it is a separate question, answered per market by `pricing.tax_basis` on the context.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClass>}
      */
-    marketsTaxClassesUpdate(params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number }): Promise<Models.MarketTaxClass>;
+    marketsTaxClassesUpdate(params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number, idempotencyKey?: string }): Promise<Models.MarketTaxClass>;
     /**
      * Partial: omitted fields keep their value.
      *
@@ -2421,19 +2633,24 @@ export class Markets {
      * @param {string} name - Display name of the rate bucket, in the operator's own language.
      * @param {number} position - Sort position among this market's tax classes, ascending, default 0 — and the tie-break that picks a class when none is flagged default.
      * @param {number} rate - Tax rate in PERCENT, 0–100 (default 0) — 20 means 20 %, not 0.2. Whether a stored price already contains it is a separate question, answered per market by `pricing.tax_basis` on the context.
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.MarketTaxClass>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    marketsTaxClassesUpdate(marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number): Promise<Models.MarketTaxClass>;
+    marketsTaxClassesUpdate(marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number, idempotencyKey?: string): Promise<Models.MarketTaxClass>;
     marketsTaxClassesUpdate(
-        paramsOrFirst: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number } | string,
-        ...rest: [(string)?, (boolean)?, (string)?, (boolean)?, (object)?, (string)?, (number)?, (number)?]    
+        paramsOrFirst: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number, idempotencyKey?: string } | string,
+        ...rest: [(string)?, (boolean)?, (string)?, (boolean)?, (object)?, (string)?, (number)?, (number)?, (string)?]    
     ): Promise<Models.MarketTaxClass> {
-        let params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number };
+        let params: { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number, idempotencyKey?: string };
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number };
+            params = (paramsOrFirst || {}) as { marketId: string, id: string, active?: boolean, code?: string, isDefault?: boolean, labels?: object, name?: string, position?: number, rate?: number, idempotencyKey?: string };
         } else {
             params = {
                 marketId: paramsOrFirst as string,
@@ -2444,7 +2661,8 @@ export class Markets {
                 labels: rest[4] as object,
                 name: rest[5] as string,
                 position: rest[6] as number,
-                rate: rest[7] as number            
+                rate: rest[7] as number,
+                idempotencyKey: rest[8] as string            
             };
         }
         
@@ -2457,6 +2675,7 @@ export class Markets {
         const name = params.name;
         const position = params.position;
         const rate = params.rate;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof marketId === 'undefined') {
             throw new RevenexxException('Missing required parameter: "marketId"');
@@ -2465,7 +2684,7 @@ export class Markets {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', String(marketId)).replace('{id}', String(id));
+        const apiPath = '/v1/markets/{market_id}/tax_classes/{id}'.replace('{market_id}', encodeURIComponent(Client.simpleValue(marketId))).replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof active !== 'undefined') {
             apiPayload['active'] = active;
@@ -2491,7 +2710,11 @@ export class Markets {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(

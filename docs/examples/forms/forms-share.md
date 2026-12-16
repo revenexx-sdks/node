@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsShare({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```

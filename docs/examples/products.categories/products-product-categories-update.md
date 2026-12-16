@@ -13,6 +13,7 @@ const result = await productsCategories.productsProductCategoriesUpdate({
     categoryId: '', // optional
     position: 1, // optional
     productId: '', // optional
-    source: sdk.ProductCategoriesSource.Manual // optional
+    source: sdk.ProductCategoriesSource.Manual, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -93,7 +93,8 @@ const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsContactsErase({
     contactId: '',
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -170,7 +171,8 @@ const result = await marketingConsentsEvidence.marketingConsentsImportsCreate({
     rows: [],
     subscriptionType: 'newsletter',
     channel: sdk.AudiencesRulesCreateChannel.Email, // optional
-    fileRef: 'newsletter-export-2026-09.csv' // optional
+    fileRef: 'newsletter-export-2026-09.csv', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -208,7 +210,8 @@ const client = new sdk.Client()
 const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsIpRetentionRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -227,7 +230,8 @@ const client = new sdk.Client()
 const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsLapseRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -246,6 +250,7 @@ const client = new sdk.Client()
 const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsSweepRun({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```

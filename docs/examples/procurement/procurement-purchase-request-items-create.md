@@ -39,6 +39,7 @@ const result = await procurement.procurementPurchaseRequestItemsCreate({
     type: sdk.ProcurementPurchaseRequestItemsCreateType.Product, // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
-    userData: {} // optional
+    userData: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

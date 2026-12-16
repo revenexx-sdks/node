@@ -13,6 +13,7 @@ const result = await loyaltyBonus.loyaltyBonusUpdate({
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
     metadata: null, // optional
-    turnoverSource: sdk.TurnoverSource.Orders // optional
+    turnoverSource: sdk.TurnoverSource.Orders, // optional
+    idempotencyKey: '' // optional
 });
 ```

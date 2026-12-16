@@ -45,12 +45,11 @@ export class Marketplace {
 
         const apiPath = '/v1/marketplace/installed';
         const apiPayload: Payload = {};
-        if (typeof kind !== 'undefined') {
-            apiPayload['kind'] = kind;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "kind", kind);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

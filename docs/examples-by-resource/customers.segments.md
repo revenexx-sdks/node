@@ -45,7 +45,8 @@ const result = await customersSegments.customersSegmentMembersCreate({
     organizationId: '',
     segmentId: '',
     createdAt: '2026-01-01T12:00:00Z', // optional
-    source: sdk.SegmentMemberSource.Manual // optional
+    source: sdk.SegmentMemberSource.Manual, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -64,7 +65,8 @@ const client = new sdk.Client()
 const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentMembersDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -105,7 +107,8 @@ const result = await customersSegments.customersSegmentMembersUpdate({
     id: '',
     organizationId: '', // optional
     segmentId: '', // optional
-    source: sdk.SegmentMemberSource.Manual // optional
+    source: sdk.SegmentMemberSource.Manual, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -172,7 +175,8 @@ const result = await customersSegments.customersSegmentsCreate({
     }, // optional
     position: 1, // optional
     ruleMatch: sdk.SegmentRuleMatch.All, // optional
-    rules: {} // optional
+    rules: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -191,7 +195,8 @@ const client = new sdk.Client()
 const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentsRulesRecomputeAll({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -209,7 +214,9 @@ const client = new sdk.Client()
 
 const customersSegments = new sdk.CustomersSegments(client);
 
-const result = await customersSegments.customersSegmentsTrashEmpty();
+const result = await customersSegments.customersSegmentsTrashEmpty({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## customers-segments-delete
@@ -227,7 +234,8 @@ const client = new sdk.Client()
 const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -274,7 +282,8 @@ const result = await customersSegments.customersSegmentsUpdate({
     }, // optional
     position: 1, // optional
     ruleMatch: sdk.SegmentRuleMatch.All, // optional
-    rules: {} // optional
+    rules: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -293,7 +302,8 @@ const client = new sdk.Client()
 const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentsRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -315,7 +325,8 @@ const result = await customersSegments.customersSegmentsRulesPreview({
     segmentId: '',
     conditions: [],
     ruleMatch: sdk.RuleMatch.All, // optional
-    target: sdk.Target.Organizations // optional
+    target: sdk.Target.Organizations, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -335,6 +346,7 @@ const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentsRulesRecompute({
     segmentId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

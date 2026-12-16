@@ -25,7 +25,8 @@ const result = await promotionsRedemptions.promotionsRedemptionsCommit({
     organizationId: '', // optional
     promotions: [], // optional
     redeemedBy: '', // optional
-    terms: {} // optional
+    terms: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -43,7 +44,9 @@ const client = new sdk.Client()
 
 const promotionsRedemptions = new sdk.PromotionsRedemptions(client);
 
-const result = await promotionsRedemptions.promotionsRedemptionsSweep();
+const result = await promotionsRedemptions.promotionsRedemptionsSweep({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## promotions-redemptions-list
@@ -115,7 +118,8 @@ const promotionsRedemptions = new sdk.PromotionsRedemptions(client);
 const result = await promotionsRedemptions.promotionsRedemptionsRelease({
     cartId: '', // optional
     orderId: '', // optional
-    reason: sdk.PromotionsRedemptionsReleaseReason.CartReleased // optional
+    reason: sdk.PromotionsRedemptionsReleaseReason.CartReleased, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -140,7 +144,8 @@ const result = await promotionsRedemptions.promotionsRedemptionsReserve({
     fromCartId: '', // optional
     organizationId: '', // optional
     promotions: [], // optional
-    redeemedBy: '' // optional
+    redeemedBy: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -164,7 +169,8 @@ const result = await promotionsRedemptions.promotionsRedemptionsReturns({
     lines: [], // optional
     remainingAmounts: {}, // optional
     remainingLines: [], // optional
-    returnRef: '' // optional
+    returnRef: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

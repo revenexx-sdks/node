@@ -13,6 +13,7 @@ const result = await costCenters.costCentersUsable({
     organizationId: '',
     contactId: '', // optional
     punchoutAccountCode: '', // optional
-    roles: [] // optional
+    roles: [], // optional
+    idempotencyKey: '' // optional
 });
 ```

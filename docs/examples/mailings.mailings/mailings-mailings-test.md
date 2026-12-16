@@ -13,6 +13,7 @@ const result = await mailingsMailings.mailingsMailingsTest({
     locale: '', // optional
     market: '', // optional
     recipients: [], // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

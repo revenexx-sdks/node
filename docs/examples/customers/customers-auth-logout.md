@@ -10,6 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthLogout({
     sessionId: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 });
 ```

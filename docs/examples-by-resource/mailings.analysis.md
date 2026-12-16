@@ -185,7 +185,8 @@ const client = new sdk.Client()
 const mailingsAnalysis = new sdk.MailingsAnalysis(client);
 
 const result = await mailingsAnalysis.mailingsAnalysisSweep({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 

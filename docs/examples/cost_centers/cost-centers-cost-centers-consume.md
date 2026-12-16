@@ -15,6 +15,7 @@ const result = await costCenters.costCentersCostCentersConsume({
     currency: '', // optional
     note: '', // optional
     orderId: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

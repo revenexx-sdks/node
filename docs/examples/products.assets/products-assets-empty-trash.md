@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const productsAssets = new sdk.ProductsAssets(client);
 
-const result = await productsAssets.productsAssetsEmptyTrash();
+const result = await productsAssets.productsAssetsEmptyTrash({
+    idempotencyKey: '' // optional
+});
 ```

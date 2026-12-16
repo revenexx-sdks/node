@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const forms = new sdk.Forms(client);
 
 const result = await forms.formsAfterSubmit({
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 });
 ```

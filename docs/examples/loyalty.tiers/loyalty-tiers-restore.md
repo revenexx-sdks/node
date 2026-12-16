@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const loyaltyTiers = new sdk.LoyaltyTiers(client);
 
 const result = await loyaltyTiers.loyaltyTiersRestore({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

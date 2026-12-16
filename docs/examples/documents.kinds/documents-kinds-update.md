@@ -24,6 +24,7 @@ const result = await documentsKinds.documentsKindsUpdate({
     }, // optional
     position: 0, // optional
     title: 'Invoice', // optional
-    tone: sdk.DocumentKindTone.Info // optional
+    tone: sdk.DocumentKindTone.Info, // optional
+    idempotencyKey: '' // optional
 });
 ```

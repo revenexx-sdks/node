@@ -56,18 +56,13 @@ export class Cubes {
 
         const apiPath = '/v1/cubes';
         const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "queries", queries);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "total", total);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -189,7 +184,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -236,7 +232,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "cubeId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -287,11 +283,12 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "cubeId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -378,7 +375,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "name"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         if (typeof enabled !== 'undefined') {
             apiPayload['enabled'] = enabled;
@@ -410,7 +407,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -470,20 +468,15 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "cubeId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/deployments'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/deployments'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "queries", queries);
+        Client.appendQuery(uri, "search", search);
+        Client.appendQuery(uri, "total", total);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -526,7 +519,7 @@ export class Cubes {
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst))) {
             params = (paramsOrFirst || {}) as { cubeId: string, code: File, activate?: boolean, releaseMode?: ReleaseMode };
-            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void }).onProgress as ((progress: UploadProgress) => void);
+            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void } | undefined)?.onProgress as ((progress: UploadProgress) => void);
         } else {
             params = {
                 cubeId: paramsOrFirst as string,
@@ -549,7 +542,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "code"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/deployments'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/deployments'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -563,7 +556,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'multipart/form-data',
+            "content-type": "multipart/form-data",
+            "accept": "application/json",
         }
 
         return this.client.chunkedUpload(
@@ -634,7 +628,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "type"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/deployments/vcs'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/deployments/vcs'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         if (typeof activate !== 'undefined') {
             apiPayload['activate'] = activate;
@@ -648,7 +642,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -703,11 +698,12 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "deploymentId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/deployments/{deploymentId}'.replace('{cubeId}', String(cubeId)).replace('{deploymentId}', String(deploymentId));
+        const apiPath = '/v1/cubes/{cubeId}/deployments/{deploymentId}'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId))).replace('{deploymentId}', encodeURIComponent(Client.simpleValue(deploymentId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -760,11 +756,12 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "cubeId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/releases'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/releases'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -828,7 +825,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "cubeId"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/releases/accept'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/releases/accept'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         if (typeof rc !== 'undefined') {
             apiPayload['rc'] = rc;
@@ -839,7 +836,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -908,7 +906,7 @@ export class Cubes {
             throw new RevenexxException('Missing required parameter: "version"');
         }
 
-        const apiPath = '/v1/cubes/{cubeId}/releases/rebuild'.replace('{cubeId}', String(cubeId));
+        const apiPath = '/v1/cubes/{cubeId}/releases/rebuild'.replace('{cubeId}', encodeURIComponent(Client.simpleValue(cubeId)));
         const apiPayload: Payload = {};
         if (typeof commit !== 'undefined') {
             apiPayload['commit'] = commit;
@@ -922,7 +920,8 @@ export class Cubes {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(

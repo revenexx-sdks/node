@@ -10,6 +10,7 @@ const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingTiersReplace({
     methodId: '',
-    tiers: []
+    tiers: [],
+    idempotencyKey: '' // optional
 });
 ```

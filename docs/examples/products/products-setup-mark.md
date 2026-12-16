@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const products = new sdk.Products(client);
 
 const result = await products.productsSetupMark({
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 });
 ```

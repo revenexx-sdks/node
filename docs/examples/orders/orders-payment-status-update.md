@@ -12,6 +12,7 @@ const result = await orders.ordersPaymentStatusUpdate({
     id: '',
     status: sdk.OrderPaymentStatus.Open,
     paymentId: 'pay_000000000001', // optional
-    transactionReference: 'pay_000000000001' // optional
+    transactionReference: 'pay_000000000001', // optional
+    idempotencyKey: '' // optional
 });
 ```

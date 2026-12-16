@@ -13,6 +13,7 @@ const result = await costCenters.costCentersRestrictionsUpdate({
     active: true, // optional
     costCenterId: '', // optional
     parameters: {}, // optional
-    type: sdk.CostCentersRestrictionsCreateType.Contact // optional
+    type: sdk.CostCentersRestrictionsCreateType.Contact, // optional
+    idempotencyKey: '' // optional
 });
 ```

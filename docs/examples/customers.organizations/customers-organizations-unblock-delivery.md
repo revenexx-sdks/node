@@ -10,6 +10,7 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsUnblockDelivery({
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 });
 ```

@@ -23,6 +23,7 @@ const result = await channels.channelsTypesCreate({
         "en": "Shop"
     }, // optional
     position: 1, // optional
-    tone: sdk.ChannelTypeTone.Neutral // optional
+    tone: sdk.ChannelTypeTone.Neutral, // optional
+    idempotencyKey: '' // optional
 });
 ```

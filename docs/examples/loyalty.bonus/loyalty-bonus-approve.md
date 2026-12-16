@@ -11,6 +11,7 @@ const loyaltyBonus = new sdk.LoyaltyBonus(client);
 const result = await loyaltyBonus.loyaltyBonusApprove({
     id: '',
     checkedBy: '', // optional
-    receivablesCleared: true // optional
+    receivablesCleared: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

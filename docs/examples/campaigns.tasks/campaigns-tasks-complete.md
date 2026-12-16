@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const campaignsTasks = new sdk.CampaignsTasks(client);
 
 const result = await campaignsTasks.campaignsTasksComplete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

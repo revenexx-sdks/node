@@ -11,6 +11,7 @@ const customers = new sdk.Customers(client);
 const result = await customers.customersAuthRecoveryConfirm({
     password: '',
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 });
 ```

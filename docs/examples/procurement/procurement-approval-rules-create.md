@@ -21,6 +21,7 @@ const result = await procurement.procurementApprovalRulesCreate({
     effectParameters: {}, // optional
     metadata: {}, // optional
     sequence: 1, // optional
-    showCondition: true // optional
+    showCondition: true, // optional
+    idempotencyKey: '' // optional
 });
 ```

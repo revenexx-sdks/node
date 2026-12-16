@@ -63,12 +63,11 @@ export class Storage {
 
         const apiPath = '/v1/storage/assets';
         const apiPayload: Payload = {};
-        if (typeof search !== 'undefined') {
-            apiPayload['search'] = search;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "search", search);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -145,7 +144,7 @@ export class Storage {
         
         if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('file' in paramsOrFirst || 'altText' in paramsOrFirst || 'description' in paramsOrFirst || 'displayName' in paramsOrFirst || 'folderId' in paramsOrFirst || 'keepArchive' in paramsOrFirst || 'tags' in paramsOrFirst || 'unpack' in paramsOrFirst || 'visibility' in paramsOrFirst || 'onProgress' in paramsOrFirst))) {
             params = (paramsOrFirst || {}) as { file: File, altText?: string, description?: string, displayName?: string, folderId?: string, keepArchive?: boolean, tags?: string[], unpack?: boolean, visibility?: AssetStoreVisibility };
-            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void }).onProgress as ((progress: UploadProgress) => void);
+            onProgress = (paramsOrFirst as { onProgress?: (progress: UploadProgress) => void } | undefined)?.onProgress as ((progress: UploadProgress) => void);
         } else {
             params = {
                 file: paramsOrFirst as File,
@@ -207,7 +206,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'multipart/form-data',
+            "content-type": "multipart/form-data",
+            "accept": "application/json",
         }
 
         return this.client.chunkedUpload(
@@ -288,7 +288,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -349,7 +350,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -408,11 +409,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -502,7 +504,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof altText !== 'undefined') {
             apiPayload['alt_text'] = altText;
@@ -528,7 +530,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -587,11 +590,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/download'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/download'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -648,7 +652,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/permanent'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/permanent'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -715,11 +719,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/reprocess'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/reprocess'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -776,11 +781,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/restore'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/restore'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -848,7 +854,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/sign'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/sign'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof ttlSeconds !== 'undefined') {
             apiPayload['ttl_seconds'] = ttlSeconds;
@@ -856,7 +862,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -936,7 +943,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/assets/{id}/unpack'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/assets/{id}/unpack'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof keepArchive !== 'undefined') {
             apiPayload['keep_archive'] = keepArchive;
@@ -947,7 +954,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -976,6 +984,7 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1052,7 +1061,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1118,12 +1128,10 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
-        if (typeof recursive !== 'undefined') {
-            apiPayload['recursive'] = recursive;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "recursive", recursive);
 
         const apiHeaders: { [header: string]: string } = {
         }
@@ -1182,11 +1190,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1260,7 +1269,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/folders/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof name !== 'undefined') {
             apiPayload['name'] = name;
@@ -1271,7 +1280,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1301,6 +1311,7 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1424,7 +1435,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1483,7 +1495,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1546,11 +1558,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1636,7 +1649,7 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/sftp/rules/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         if (typeof enabled !== 'undefined') {
             apiPayload['enabled'] = enabled;
@@ -1659,7 +1672,8 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1720,11 +1734,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/storage/sftp/rules/{id}/run'.replace('{id}', String(id));
+        const apiPath = '/v1/storage/sftp/rules/{id}/run'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1797,11 +1812,12 @@ export class Storage {
             throw new RevenexxException('Missing required parameter: "runId"');
         }
 
-        const apiPath = '/v1/storage/sftp/rules/{id}/runs/{runId}'.replace('{id}', String(id)).replace('{runId}', String(runId));
+        const apiPath = '/v1/storage/sftp/rules/{id}/runs/{runId}'.replace('{id}', encodeURIComponent(Client.simpleValue(id))).replace('{runId}', encodeURIComponent(Client.simpleValue(runId)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1878,18 +1894,13 @@ export class Storage {
 
         const apiPath = '/v1/storage/sftp/sync-history';
         const apiPayload: Payload = {};
-        if (typeof ruleId !== 'undefined') {
-            apiPayload['rule_id'] = ruleId;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "rule_id", ruleId);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1920,6 +1931,7 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -1951,6 +1963,7 @@ export class Storage {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

@@ -15,6 +15,7 @@ const result = await punchout.punchoutEntryOci({
     clientIp: '', // optional
     contentType: '', // optional
     headers: {}, // optional
-    query: {} // optional
+    query: {}, // optional
+    idempotencyKey: '' // optional
 });
 ```

@@ -24,6 +24,7 @@ const result = await carts.cartsUpdate({
     organizationId: '', // optional
     shippingMethod: 'Standard', // optional
     shippingTotal: 4.9, // optional
-    voucherCodes: ["FRUEHJAHR25","B2B-10"] // optional
+    voucherCodes: ["FRUEHJAHR25","B2B-10"], // optional
+    idempotencyKey: '' // optional
 });
 ```

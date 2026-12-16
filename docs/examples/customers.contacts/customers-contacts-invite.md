@@ -11,6 +11,7 @@ const customersContacts = new sdk.CustomersContacts(client);
 const result = await customersContacts.customersContactsInvite({
     contactId: '',
     invitedBy: '', // optional
-    url: 'https://shop.example.com/anmelden' // optional
+    url: 'https://shop.example.com/anmelden', // optional
+    idempotencyKey: '' // optional
 });
 ```

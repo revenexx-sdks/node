@@ -10,6 +10,7 @@ const customersSegments = new sdk.CustomersSegments(client);
 
 const result = await customersSegments.customersSegmentsRulesRecompute({
     segmentId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 });
 ```

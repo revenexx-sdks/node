@@ -43,7 +43,8 @@ const client = new sdk.Client()
 const journeysTemplates = new sdk.JourneysTemplates(client);
 
 const result = await journeysTemplates.journeysTemplatesDefaults({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -62,7 +63,8 @@ const client = new sdk.Client()
 const journeysTemplates = new sdk.JourneysTemplates(client);
 
 const result = await journeysTemplates.journeysTemplatesEnsure({
-    data: {}
+    data: {},
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -83,7 +85,8 @@ const journeysTemplates = new sdk.JourneysTemplates(client);
 const result = await journeysTemplates.journeysTemplatesCopy({
     code: '',
     campaignRef: '', // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const promotionsPromotions = new sdk.PromotionsPromotions(client);
 
 const result = await promotionsPromotions.promotionsPromotionsConditionsCheck({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```

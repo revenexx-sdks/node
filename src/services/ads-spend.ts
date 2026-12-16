@@ -47,11 +47,12 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/accounts/{id}/figures'.replace('{id}', String(id));
+        const apiPath = '/v1/ads/accounts/{id}/figures'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -109,18 +110,13 @@ export class AdsSpend {
 
         const apiPath = '/v1/ads/campaigns/spend';
         const apiPayload: Payload = {};
-        if (typeof campaignIds !== 'undefined') {
-            apiPayload['campaign_ids'] = campaignIds;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "campaign_ids", campaignIds);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -172,14 +168,13 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "campaignId"');
         }
 
-        const apiPath = '/v1/ads/campaigns/{campaign_id}/roas'.replace('{campaign_id}', String(campaignId));
+        const apiPath = '/v1/ads/campaigns/{campaign_id}/roas'.replace('{campaign_id}', encodeURIComponent(Client.simpleValue(campaignId)));
         const apiPayload: Payload = {};
-        if (typeof model !== 'undefined') {
-            apiPayload['model'] = model;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "model", model);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -235,17 +230,14 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "campaignId"');
         }
 
-        const apiPath = '/v1/ads/campaigns/{campaign_id}/spend'.replace('{campaign_id}', String(campaignId));
+        const apiPath = '/v1/ads/campaigns/{campaign_id}/spend'.replace('{campaign_id}', encodeURIComponent(Client.simpleValue(campaignId)));
         const apiPayload: Payload = {};
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -348,54 +340,25 @@ export class AdsSpend {
 
         const apiPath = '/v1/ads/spend';
         const apiPayload: Payload = {};
-        if (typeof limit !== 'undefined') {
-            apiPayload['limit'] = limit;
-        }
-        if (typeof offset !== 'undefined') {
-            apiPayload['offset'] = offset;
-        }
-        if (typeof order !== 'undefined') {
-            apiPayload['order'] = order;
-        }
-        if (typeof id !== 'undefined') {
-            apiPayload['id'] = id;
-        }
-        if (typeof adAccountId !== 'undefined') {
-            apiPayload['ad_account_id'] = adAccountId;
-        }
-        if (typeof externalCampaignId !== 'undefined') {
-            apiPayload['external_campaign_id'] = externalCampaignId;
-        }
-        if (typeof linkId !== 'undefined') {
-            apiPayload['link_id'] = linkId;
-        }
-        if (typeof campaignId !== 'undefined') {
-            apiPayload['campaign_id'] = campaignId;
-        }
-        if (typeof platform !== 'undefined') {
-            apiPayload['platform'] = platform;
-        }
-        if (typeof spendDate !== 'undefined') {
-            apiPayload['spend_date'] = spendDate;
-        }
-        if (typeof currency !== 'undefined') {
-            apiPayload['currency'] = currency;
-        }
-        if (typeof impressions !== 'undefined') {
-            apiPayload['impressions'] = impressions;
-        }
-        if (typeof clicks !== 'undefined') {
-            apiPayload['clicks'] = clicks;
-        }
-        if (typeof bookingState !== 'undefined') {
-            apiPayload['booking_state'] = bookingState;
-        }
-        if (typeof bookingError !== 'undefined') {
-            apiPayload['booking_error'] = bookingError;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "limit", limit);
+        Client.appendQuery(uri, "offset", offset);
+        Client.appendQuery(uri, "order", order);
+        Client.appendQuery(uri, "id", id);
+        Client.appendQuery(uri, "ad_account_id", adAccountId);
+        Client.appendQuery(uri, "external_campaign_id", externalCampaignId);
+        Client.appendQuery(uri, "link_id", linkId);
+        Client.appendQuery(uri, "campaign_id", campaignId);
+        Client.appendQuery(uri, "platform", platform);
+        Client.appendQuery(uri, "spend_date", spendDate);
+        Client.appendQuery(uri, "currency", currency);
+        Client.appendQuery(uri, "impressions", impressions);
+        Client.appendQuery(uri, "clicks", clicks);
+        Client.appendQuery(uri, "booking_state", bookingState);
+        Client.appendQuery(uri, "booking_error", bookingError);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -409,34 +372,47 @@ export class AdsSpend {
     /**
      * Called by the daily spend workflow. Each row is kept per account, ad campaign and day; a second import of a day replaces it. Mapped spend is booked into the campaign budget, summed per campaign, platform and day.
      *
-     * @param {object[]} params.rows - 
+     * @param {{ ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[]} params.rows - 
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.SpendImportResult>}
      */
-    adsSpendImport(params: { rows: object[] }): Promise<Models.SpendImportResult>;
+    adsSpendImport(params: { rows: { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[], idempotencyKey?: string }): Promise<Models.SpendImportResult>;
     /**
      * Called by the daily spend workflow. Each row is kept per account, ad campaign and day; a second import of a day replaces it. Mapped spend is booked into the campaign budget, summed per campaign, platform and day.
      *
-     * @param {object[]} rows - 
+     * @param {{ ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[]} rows - 
+     * @param {string} idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
      * @throws {RevenexxException}
      * @returns {Promise<Models.SpendImportResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    adsSpendImport(rows: object[]): Promise<Models.SpendImportResult>;
+    adsSpendImport(rows: { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[], idempotencyKey?: string): Promise<Models.SpendImportResult>;
     adsSpendImport(
-        paramsOrFirst: { rows: object[] } | object[]    
+        paramsOrFirst: { rows: { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[], idempotencyKey?: string } | { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[],
+        ...rest: [(string)?]    
     ): Promise<Models.SpendImportResult> {
-        let params: { rows: object[] };
+        let params: { rows: { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[], idempotencyKey?: string };
         
-        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('rows' in paramsOrFirst))) {
-            params = (paramsOrFirst || {}) as { rows: object[] };
+        if ((paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('rows' in paramsOrFirst || 'idempotencyKey' in paramsOrFirst))) {
+            params = (paramsOrFirst || {}) as { rows: { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[], idempotencyKey?: string };
         } else {
             params = {
-                rows: paramsOrFirst as object[]            
+                rows: paramsOrFirst as { ad_account_id: string; clicks?: number; currency?: string; date: string; external_campaign_id: string; external_name?: string; impressions?: number; spend: number }[],
+                idempotencyKey: rest[0] as string            
             };
         }
         
         const rows = params.rows;
+        const idempotencyKey = params.idempotencyKey;
 
         if (typeof rows === 'undefined') {
             throw new RevenexxException('Missing required parameter: "rows"');
@@ -450,7 +426,11 @@ export class AdsSpend {
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
-            'content-type': 'application/json',
+            "content-type": "application/json",
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
         }
 
         return this.client.call(
@@ -495,11 +475,12 @@ export class AdsSpend {
             throw new RevenexxException('Missing required parameter: "id"');
         }
 
-        const apiPath = '/v1/ads/spend/{id}'.replace('{id}', String(id));
+        const apiPath = '/v1/ads/spend/{id}'.replace('{id}', encodeURIComponent(Client.simpleValue(id)));
         const apiPayload: Payload = {};
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(
@@ -554,18 +535,13 @@ export class AdsSpend {
 
         const apiPath = '/v1/ads/summary';
         const apiPayload: Payload = {};
-        if (typeof lang !== 'undefined') {
-            apiPayload['lang'] = lang;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof to !== 'undefined') {
-            apiPayload['to'] = to;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
+        Client.appendQuery(uri, "lang", lang);
+        Client.appendQuery(uri, "from", from);
+        Client.appendQuery(uri, "to", to);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
         }
 
         return this.client.call(

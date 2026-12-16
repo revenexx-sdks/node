@@ -85,7 +85,8 @@ const result = await shippingMethods.shippingMethodsCreate({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    taxClass: 'reduced' // optional
+    taxClass: 'reduced', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -103,7 +104,9 @@ const client = new sdk.Client()
 
 const shippingMethods = new sdk.ShippingMethods(client);
 
-const result = await shippingMethods.shippingMethodsDefaults();
+const result = await shippingMethods.shippingMethodsDefaults({
+    idempotencyKey: '' // optional
+});
 ```
 
 ## shipping-methods-delete
@@ -121,7 +124,8 @@ const client = new sdk.Client()
 const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingMethodsDelete({
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -202,7 +206,8 @@ const result = await shippingMethods.shippingMethodsUpdate({
         "system": "business-central"
     }, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    taxClass: 'reduced' // optional
+    taxClass: 'reduced', // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -247,7 +252,8 @@ const result = await shippingMethods.shippingTiersCreate({
     methodId: '',
     fromValue: 10, // optional
     position: 1, // optional
-    price: 6.9 // optional
+    price: 6.9, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -267,7 +273,8 @@ const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingTiersReplace({
     methodId: '',
-    tiers: []
+    tiers: [],
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -292,7 +299,8 @@ const result = await shippingMethods.shippingTiersLadder({
     toValue: 30,
     fromValue: 0, // optional
     replace: true, // optional
-    stepPrice: 2 // optional
+    stepPrice: 2, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -312,7 +320,8 @@ const shippingMethods = new sdk.ShippingMethods(client);
 
 const result = await shippingMethods.shippingTiersDelete({
     methodId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -355,7 +364,8 @@ const result = await shippingMethods.shippingTiersUpdate({
     id: '',
     fromValue: 10, // optional
     position: 1, // optional
-    price: 6.9 // optional
+    price: 6.9, // optional
+    idempotencyKey: '' // optional
 });
 ```
 
@@ -386,7 +396,8 @@ const result = await shippingMethods.shippingRates({
     orderValueNet: 109.16, // optional
     quantity: 3, // optional
     weight: 12.5, // optional
-    weightUnit: 'kg' // optional
+    weightUnit: 'kg', // optional
+    idempotencyKey: '' // optional
 });
 ```
 

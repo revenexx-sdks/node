@@ -9,6 +9,7 @@ const client = new sdk.Client()
 const pagesEditor = new sdk.PagesEditor(client);
 
 const result = await pagesEditor.pagesEditorTakeOwnership({
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 });
 ```

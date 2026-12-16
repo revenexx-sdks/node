@@ -46,7 +46,8 @@ const client = new sdk.Client()
 const campaignsTouches = new sdk.CampaignsTouches(client);
 
 const result = await campaignsTouches.campaignsTouchesIngest({
-    touches: []
+    touches: [],
+    idempotencyKey: '' // optional
 });
 ```
 
