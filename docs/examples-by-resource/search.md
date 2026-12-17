@@ -32,7 +32,7 @@ const client = new sdk.Client()
 const search = new sdk.Search(client);
 
 const result = await search.searchGetCollection({
-    collection: sdk.Collection.Categories
+    collection: ''
 });
 ```
 
@@ -51,7 +51,7 @@ const client = new sdk.Client()
 const search = new sdk.Search(client);
 
 const result = await search.searchSearchDocumentsGet({
-    collection: sdk.Collection.Categories,
+    collection: '',
     q: '', // optional
     queryBy: '', // optional
     filterBy: '', // optional
@@ -84,7 +84,7 @@ const client = new sdk.Client()
 const search = new sdk.Search(client);
 
 const result = await search.searchSearchDocuments({
-    collection: sdk.Collection.Categories,
+    collection: '',
     excludeFields: '', // optional
     facetBy: '', // optional
     filterBy: '', // optional
@@ -117,7 +117,7 @@ const client = new sdk.Client()
 const search = new sdk.Search(client);
 
 const result = await search.searchGetDocument({
-    collection: sdk.Collection.Categories,
+    collection: '',
     documentId: ''
 });
 ```

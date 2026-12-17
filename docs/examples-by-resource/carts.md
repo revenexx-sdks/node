@@ -41,7 +41,9 @@ const result = await carts.cartsList({
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    chargeTotal: 0, // optional
+    chargeShownTotal: 0 // optional
 });
 ```
 
@@ -98,6 +100,28 @@ const result = await carts.cartsClaim({
     strategy: sdk.CartMergeStrategy.Merge, // optional
     targetCartId: '', // optional
     idempotencyKey: '' // optional
+});
+```
+
+## carts-for-organization
+
+A customer's open carts
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const carts = new sdk.Carts(client);
+
+const result = await carts.cartsForOrganization({
+    organizationId: '22222222-2222-2222-2222-222222222222',
+    status: 'active,abandoned', // optional
+    limit: 1, // optional
+    offset: 1 // optional
 });
 ```
 
@@ -339,6 +363,27 @@ const client = new sdk.Client()
 const carts = new sdk.Carts(client);
 
 const result = await carts.cartsActivate({
+    id: '',
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
+});
+```
+
+## carts-charges
+
+Ask the charge providers again
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const carts = new sdk.Carts(client);
+
+const result = await carts.cartsCharges({
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
     idempotencyKey: '' // optional

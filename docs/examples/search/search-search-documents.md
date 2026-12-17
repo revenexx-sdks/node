@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const search = new sdk.Search(client);
 
 const result = await search.searchSearchDocuments({
-    collection: sdk.Collection.Categories,
+    collection: '',
     excludeFields: '', // optional
     facetBy: '', // optional
     filterBy: '', // optional

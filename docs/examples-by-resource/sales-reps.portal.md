@@ -39,6 +39,25 @@ const result = await salesRepsPortal.salesRepsMyActingLeave({
 });
 ```
 
+## sales-reps-my-colleagues-list
+
+Colleagues by code, as a signed-in rep sees them
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsPortal = new sdk.SalesRepsPortal(client);
+
+const result = await salesRepsPortal.salesRepsMyColleaguesList({
+    code: 'VK-04711,VK-04712'
+});
+```
+
 ## sales-reps-my-customers-list
 
 The signed-in rep's worklist: the customers they carry
@@ -100,6 +119,62 @@ const result = await salesRepsPortal.salesRepsMyCustomersContactsAct({
     reason: 'placed a telephone order', // optional
     idempotencyKey: '' // optional
 });
+```
+
+## sales-reps-my-photo-delete
+
+Remove the signed-in rep's own photo
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsPortal = new sdk.SalesRepsPortal(client);
+
+const result = await salesRepsPortal.salesRepsMyPhotoDelete({
+    idempotencyKey: '' // optional
+});
+```
+
+## sales-reps-my-photo-set
+
+Upload or replace the signed-in rep's own photo
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsPortal = new sdk.SalesRepsPortal(client);
+
+const result = await salesRepsPortal.salesRepsMyPhotoSet({
+    content: '',
+    idempotencyKey: '' // optional
+});
+```
+
+## sales-reps-my-profile-read
+
+The signed-in rep's own profile, with the photo
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const salesRepsPortal = new sdk.SalesRepsPortal(client);
+
+const result = await salesRepsPortal.salesRepsMyProfileRead();
 ```
 
 ## sales-reps-my-profile-update
