@@ -132,7 +132,7 @@ function getSelfSignedDispatcher(): Promise<any> {
 }
 
 function getUserAgent() {
-    let ua = 'RevenexxNodeJSSDK/0.15.0';
+    let ua = 'RevenexxNodeJSSDK/0.16.0';
 
     // `process` is a global in Node.js, but not fully available in all runtimes.
     const platform: string[] = [];
@@ -208,7 +208,7 @@ class Client {
         'x-sdk-name': 'Revenexx Node',
         'x-sdk-platform': '',
         'x-sdk-language': 'nodejs',
-        'x-sdk-version': '0.15.0',
+        'x-sdk-version': '0.16.0',
         'user-agent' : getUserAgent(),
     };
 
@@ -1219,7 +1219,7 @@ class Client {
     getAbout(): Record<string, string> {
         return {
             name: 'Revenexx Node',
-            version: '0.15.0',
+            version: '0.16.0',
             language: 'nodejs',
             generator: 'revenexx/sdk-generator',
             generatorUrl: 'https://github.com/revenexx/sdk-generator',

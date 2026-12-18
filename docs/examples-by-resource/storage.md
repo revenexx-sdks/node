@@ -131,6 +131,44 @@ const result = await storage.assetUpdate({
 });
 ```
 
+## document-show
+
+Get the page render of a PDF
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.documentShow({
+    id: ''
+});
+```
+
+## document-store
+
+Render the pages of a PDF
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.documentStore({
+    id: ''
+});
+```
+
 ## asset-download
 
 Download an asset
@@ -509,6 +547,42 @@ const result = await storage.syncRuleHistory({
 });
 ```
 
+## tenant-settings-show
+
+Get tenant settings
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.tenantSettingsShow();
+```
+
+## tenant-settings-update
+
+Change tenant settings
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.tenantSettingsUpdate({
+    externalMediaHosts: []
+});
+```
+
 ## tenant-stats
 
 Get storage statistics
@@ -541,4 +615,107 @@ const client = new sdk.Client()
 const storage = new sdk.Storage(client);
 
 const result = await storage.tenantUsage();
+```
+
+## upload-store
+
+Start an upload in parts
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.uploadStore({
+    fileName: '',
+    sizeBytes: 1,
+    altText: '', // optional
+    description: '', // optional
+    displayName: '', // optional
+    folderId: '', // optional
+    tags: [], // optional
+    visibility: sdk.UploadStoreVisibility.Public // optional
+});
+```
+
+## upload-destroy
+
+Abort an upload
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.uploadDestroy({
+    id: ''
+});
+```
+
+## upload-show
+
+Get an upload
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.uploadShow({
+    id: ''
+});
+```
+
+## upload-complete
+
+Complete an upload
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.uploadComplete({
+    id: ''
+});
+```
+
+## upload-part
+
+Send one part
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const storage = new sdk.Storage(client);
+
+const result = await storage.uploadPart({
+    id: '',
+    number: 1
+});
 ```

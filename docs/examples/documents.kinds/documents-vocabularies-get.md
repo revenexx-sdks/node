@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const documentsKinds = new sdk.DocumentsKinds(client);
 
 const result = await documentsKinds.documentsVocabulariesGet({
-    name: sdk.DocumentVocabularyPathName.Kinds
+    name: sdk.DocumentVocabularyPathName.Catalogaccess
 });
 ```
