@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const sites = new sdk.Sites(client);
 
 const result = await sites.sitesCreate({
-    buildRuntime: sdk.BuildRuntime.Node180,
+    buildRuntime: sdk.BuildRuntime.Node18_0,
     framework: sdk.Framework.Analog,
     name: '',
     siteId: '',

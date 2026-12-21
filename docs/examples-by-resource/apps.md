@@ -38,7 +38,7 @@ const apps = new sdk.Apps(client);
 const result = await apps.appsCreate({
     functionId: '',
     name: '',
-    runtime: sdk.Runtime.Node180,
+    runtime: sdk.Runtime.Node18_0,
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -170,7 +170,7 @@ const client = new sdk.Client()
 const apps = new sdk.Apps(client);
 
 const result = await apps.appsListTemplates({
-    runtimes: [sdk.Runtimes.Node180], // optional
+    runtimes: [sdk.Runtimes.Node18_0], // optional
     useCases: [sdk.UseCases.Starter], // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -282,7 +282,7 @@ const result = await apps.appsUpdate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: sdk.Runtime.Node180, // optional
+    runtime: sdk.Runtime.Node18_0, // optional
     schedule: '0 3 * * *', // optional
     scopes: [sdk.Scopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional

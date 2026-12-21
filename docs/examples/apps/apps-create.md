@@ -11,7 +11,7 @@ const apps = new sdk.Apps(client);
 const result = await apps.appsCreate({
     functionId: '',
     name: '',
-    runtime: sdk.Runtime.Node180,
+    runtime: sdk.Runtime.Node18_0,
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional

@@ -206,7 +206,7 @@ const result = await pages.pagesMenusUpdate({
 });
 ```
 
-## pages-pages-list
+## pages-list
 
 List pages
 
@@ -220,7 +220,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesList({
+const result = await pages.pagesList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
@@ -232,7 +232,7 @@ const result = await pages.pagesPagesList({
 });
 ```
 
-## pages-pages-create
+## pages-create
 
 Create a page
 
@@ -246,7 +246,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesCreate({
+const result = await pages.pagesCreate({
     title: 'About us',
     actor: {}, // optional
     bundle: 'standard', // optional
@@ -261,7 +261,7 @@ const result = await pages.pagesPagesCreate({
 });
 ```
 
-## pages-pages-bundles
+## pages-bundles
 
 List the page types in use
 
@@ -275,7 +275,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesBundles({
+const result = await pages.pagesBundles({
     limit: 1, // optional
     offset: 1, // optional
     deleted: sdk.Deleted.Only, // optional
@@ -283,7 +283,7 @@ const result = await pages.pagesPagesBundles({
 });
 ```
 
-## pages-pages-publish-source-translations
+## pages-publish-source-translations
 
 Publish the source language of live pages
 
@@ -297,14 +297,14 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesPublishSourceTranslations({
+const result = await pages.pagesPublishSourceTranslations({
     actor: {}, // optional
     dryRun: true, // optional
     idempotencyKey: '' // optional
 });
 ```
 
-## pages-pages-trash-empty
+## pages-trash-empty
 
 Empty the page trash
 
@@ -318,13 +318,13 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesTrashEmpty({
+const result = await pages.pagesTrashEmpty({
     actor: {}, // optional
     idempotencyKey: '' // optional
 });
 ```
 
-## pages-pages-delete
+## pages-delete
 
 Soft-delete a page
 
@@ -338,13 +338,13 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesDelete({
+const result = await pages.pagesDelete({
     id: '',
     idempotencyKey: '' // optional
 });
 ```
 
-## pages-pages-get
+## pages-get
 
 Read one page by id
 
@@ -358,12 +358,12 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesGet({
+const result = await pages.pagesGet({
     id: ''
 });
 ```
 
-## pages-pages-update
+## pages-update
 
 Update page metadata
 
@@ -377,7 +377,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesUpdate({
+const result = await pages.pagesUpdate({
     id: '',
     actor: {}, // optional
     analyzeIgnored: [], // optional
@@ -405,7 +405,7 @@ const result = await pages.pagesPagesUpdate({
 });
 ```
 
-## pages-pages-duplicate
+## pages-duplicate
 
 Duplicate a page
 
@@ -419,7 +419,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesDuplicate({
+const result = await pages.pagesDuplicate({
     id: '',
     actor: {}, // optional
     slug: 'about-us-2', // optional
@@ -428,7 +428,7 @@ const result = await pages.pagesPagesDuplicate({
 });
 ```
 
-## pages-pages-purge
+## pages-purge
 
 Delete a page in the trash for good
 
@@ -442,14 +442,14 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesPurge({
+const result = await pages.pagesPurge({
     id: '',
     actor: {}, // optional
     idempotencyKey: '' // optional
 });
 ```
 
-## pages-pages-restore
+## pages-restore
 
 Restore a soft-deleted page
 
@@ -463,13 +463,13 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesRestore({
+const result = await pages.pagesRestore({
     id: '',
     idempotencyKey: '' // optional
 });
 ```
 
-## pages-pages-revisions
+## pages-revisions
 
 List a page's publish history
 
@@ -483,7 +483,7 @@ const client = new sdk.Client()
 
 const pages = new sdk.Pages(client);
 
-const result = await pages.pagesPagesRevisions({
+const result = await pages.pagesRevisions({
     id: '',
     limit: 1, // optional
     offset: 1, // optional

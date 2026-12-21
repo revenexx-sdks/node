@@ -22,7 +22,7 @@ const result = await apps.appsUpdate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: sdk.Runtime.Node180, // optional
+    runtime: sdk.Runtime.Node18_0, // optional
     schedule: '0 3 * * *', // optional
     scopes: [sdk.Scopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional

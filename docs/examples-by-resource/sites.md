@@ -36,7 +36,7 @@ const client = new sdk.Client()
 const sites = new sdk.Sites(client);
 
 const result = await sites.sitesCreate({
-    buildRuntime: sdk.BuildRuntime.Node180,
+    buildRuntime: sdk.BuildRuntime.Node18_0,
     framework: sdk.Framework.Analog,
     name: '',
     siteId: '',
@@ -151,7 +151,7 @@ const result = await sites.sitesUpdate({
     name: '',
     adapter: sdk.Adapter.Static, // optional
     buildCommand: 'npm run build', // optional
-    buildRuntime: sdk.BuildRuntime.Node180, // optional
+    buildRuntime: sdk.BuildRuntime.Node18_0, // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
     installCommand: 'npm install', // optional

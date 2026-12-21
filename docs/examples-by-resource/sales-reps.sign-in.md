@@ -421,7 +421,7 @@ const result = await salesRepsSignIn.salesRepsAuthRecoveryConfirm({
 });
 ```
 
-## sales-reps-reps-identity
+## sales-reps-identity
 
 Link or create a rep's login, mailing nothing
 
@@ -435,13 +435,13 @@ const client = new sdk.Client()
 
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
-const result = await salesRepsSignIn.salesRepsRepsIdentity({
+const result = await salesRepsSignIn.salesRepsIdentity({
     id: '',
     idempotencyKey: '' // optional
 });
 ```
 
-## sales-reps-reps-invite
+## sales-reps-invite
 
 Give a rep their login and mail the invitation
 
@@ -455,7 +455,7 @@ const client = new sdk.Client()
 
 const salesRepsSignIn = new sdk.SalesRepsSignIn(client);
 
-const result = await salesRepsSignIn.salesRepsRepsInvite({
+const result = await salesRepsSignIn.salesRepsInvite({
     id: '',
     inviter: 'Jana Berger', // optional
     team: 'Außendienst Süd', // optional

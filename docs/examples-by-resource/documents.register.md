@@ -1,6 +1,6 @@
 # documents.register
 
-## documents-documents-list
+## documents-list
 
 List the documents filed against a transaction
 
@@ -14,14 +14,14 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsList({
+const result = await documentsRegister.documentsList({
     id: '', // optional
     entityType: 'order', // optional
     entityId: '', // optional
     organizationId: '', // optional
     kind: 'invoice', // optional
     number: 'RE-2026-004711', // optional
-    source: sdk.DocumentsDocumentsListSource.Storage, // optional
+    source: sdk.DocumentsListSource.Storage, // optional
     storageAssetId: 'ast_8f2b1c4d9e', // optional
     deliveryPath: 'documents/2026/09/RE-2026-004711.pdf', // optional
     externalUrl: 'https://files.example.test/ls/LS-2026-008812.pdf', // optional
@@ -50,7 +50,7 @@ const result = await documentsRegister.documentsDocumentsList({
 });
 ```
 
-## documents-documents-create
+## documents-create
 
 Record a document, or update the one its source already filed
 
@@ -64,7 +64,7 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsCreate({
+const result = await documentsRegister.documentsCreate({
     entityId: '',
     entityType: 'order',
     filename: 'RE-2026-004711.pdf',
@@ -102,7 +102,7 @@ const result = await documentsRegister.documentsDocumentsCreate({
 });
 ```
 
-## documents-documents-empty-trash
+## documents-empty-trash
 
 Delete every document in the trash for good
 
@@ -116,13 +116,13 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsEmptyTrash({
+const result = await documentsRegister.documentsEmptyTrash({
     data: {},
     idempotencyKey: '' // optional
 });
 ```
 
-## documents-documents-purge
+## documents-purge
 
 Delete for good what outlived the trash retention
 
@@ -136,13 +136,13 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsPurge({
+const result = await documentsRegister.documentsPurge({
     data: {},
     idempotencyKey: '' // optional
 });
 ```
 
-## documents-documents-delete
+## documents-delete
 
 Move one document to the trash, or delete a trashed one for good
 
@@ -156,13 +156,13 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsDelete({
+const result = await documentsRegister.documentsDelete({
     id: '',
     idempotencyKey: '' // optional
 });
 ```
 
-## documents-documents-get
+## documents-get
 
 Read one document
 
@@ -176,12 +176,12 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsGet({
+const result = await documentsRegister.documentsGet({
     id: ''
 });
 ```
 
-## documents-documents-update
+## documents-update
 
 Edit one document
 
@@ -195,7 +195,7 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsUpdate({
+const result = await documentsRegister.documentsUpdate({
     id: '',
     byteSize: 148213, // optional
     contentType: 'application/pdf', // optional
@@ -234,7 +234,7 @@ const result = await documentsRegister.documentsDocumentsUpdate({
 });
 ```
 
-## documents-documents-link
+## documents-link
 
 Mint a short-lived link to one document's bytes
 
@@ -248,13 +248,13 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsLink({
+const result = await documentsRegister.documentsLink({
     id: '',
     idempotencyKey: '' // optional
 });
 ```
 
-## documents-documents-restore
+## documents-restore
 
 Take one document back out of the trash
 
@@ -268,7 +268,7 @@ const client = new sdk.Client()
 
 const documentsRegister = new sdk.DocumentsRegister(client);
 
-const result = await documentsRegister.documentsDocumentsRestore({
+const result = await documentsRegister.documentsRestore({
     id: '',
     idempotencyKey: '' // optional
 });

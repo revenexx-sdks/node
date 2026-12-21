@@ -1337,7 +1337,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    costCentersCostCentersList(params?: { limit?: number, offset?: number, order?: string, punchoutAccountCode?: string, externalId?: string }): Promise<{}>;
+    costCentersList(params?: { limit?: number, offset?: number, order?: string, punchoutAccountCode?: string, externalId?: string }): Promise<{}>;
     /**
      *
      * @param {number} limit - Page size (default 50, max 200).
@@ -1349,8 +1349,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersList(limit?: number, offset?: number, order?: string, punchoutAccountCode?: string, externalId?: string): Promise<{}>;
-    costCentersCostCentersList(
+    costCentersList(limit?: number, offset?: number, order?: string, punchoutAccountCode?: string, externalId?: string): Promise<{}>;
+    costCentersList(
         paramsOrFirst?: { limit?: number, offset?: number, order?: string, punchoutAccountCode?: string, externalId?: string } | number,
         ...rest: [(number)?, (string)?, (string)?, (string)?]    
     ): Promise<{}> {
@@ -1418,7 +1418,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<Models.CostCenter>}
      */
-    costCentersCostCentersCreate(params: { code: string, name: string, organizationId: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
+    costCentersCreate(params: { code: string, name: string, organizationId: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
     /**
      *
      * @param {string} code - 
@@ -1442,8 +1442,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<Models.CostCenter>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersCreate(code: string, name: string, organizationId: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.CostCenter>;
-    costCentersCostCentersCreate(
+    costCentersCreate(code: string, name: string, organizationId: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.CostCenter>;
+    costCentersCreate(
         paramsOrFirst: { code: string, name: string, organizationId: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string } | string,
         ...rest: [(string)?, (string)?, (string)?, (boolean)?, (BudgetType)?, (string)?, (string)?, (object)?, (object)?, (object)?, (string)?, (string)?]    
     ): Promise<Models.CostCenter> {
@@ -1560,7 +1560,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    costCentersCostCentersDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
+    costCentersDelete(params: { id: string, idempotencyKey?: string }): Promise<{}>;
     /**
      *
      * @param {string} id - 
@@ -1573,8 +1573,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<{}>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersDelete(id: string, idempotencyKey?: string): Promise<{}>;
-    costCentersCostCentersDelete(
+    costCentersDelete(id: string, idempotencyKey?: string): Promise<{}>;
+    costCentersDelete(
         paramsOrFirst: { id: string, idempotencyKey?: string } | string,
         ...rest: [(string)?]    
     ): Promise<{}> {
@@ -1621,7 +1621,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<Models.CostCenter>}
      */
-    costCentersCostCentersGet(params: { id: string }): Promise<Models.CostCenter>;
+    costCentersGet(params: { id: string }): Promise<Models.CostCenter>;
     /**
      *
      * @param {string} id - 
@@ -1629,8 +1629,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<Models.CostCenter>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersGet(id: string): Promise<Models.CostCenter>;
-    costCentersCostCentersGet(
+    costCentersGet(id: string): Promise<Models.CostCenter>;
+    costCentersGet(
         paramsOrFirst: { id: string } | string    
     ): Promise<Models.CostCenter> {
         let params: { id: string };
@@ -1688,7 +1688,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<Models.CostCenter>}
      */
-    costCentersCostCentersUpdate(params: { id: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, code?: string, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, name?: string, organizationId?: string, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
+    costCentersUpdate(params: { id: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, code?: string, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, name?: string, organizationId?: string, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
     /**
      *
      * @param {string} id - 
@@ -1713,8 +1713,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<Models.CostCenter>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersUpdate(id: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, code?: string, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, name?: string, organizationId?: string, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.CostCenter>;
-    costCentersCostCentersUpdate(
+    costCentersUpdate(id: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, code?: string, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, name?: string, organizationId?: string, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string): Promise<Models.CostCenter>;
+    costCentersUpdate(
         paramsOrFirst: { id: string, accountableContactId?: string, active?: boolean, budgetType?: BudgetType, code?: string, currency?: string, externalId?: string, externalRefs?: object, metadata?: object, name?: string, organizationId?: string, sourceData?: object, sourceSyncedAt?: string, idempotencyKey?: string } | string,
         ...rest: [(string)?, (boolean)?, (BudgetType)?, (string)?, (string)?, (string)?, (object)?, (object)?, (string)?, (string)?, (object)?, (string)?, (string)?]    
     ): Promise<Models.CostCenter> {
@@ -1827,7 +1827,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<Models.CostCenter>}
      */
-    costCentersCostCentersArchive(params: { id: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
+    costCentersArchive(params: { id: string, idempotencyKey?: string }): Promise<Models.CostCenter>;
     /**
      *
      * @param {string} id - 
@@ -1840,8 +1840,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<Models.CostCenter>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersArchive(id: string, idempotencyKey?: string): Promise<Models.CostCenter>;
-    costCentersCostCentersArchive(
+    costCentersArchive(id: string, idempotencyKey?: string): Promise<Models.CostCenter>;
+    costCentersArchive(
         paramsOrFirst: { id: string, idempotencyKey?: string } | string,
         ...rest: [(string)?]    
     ): Promise<Models.CostCenter> {
@@ -1899,7 +1899,7 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @throws {RevenexxException}
      * @returns {Promise<Models.CostCenterConsumeResult>}
      */
-    costCentersCostCentersConsume(params: { id: string, amount: number, actor?: string, currency?: string, note?: string, orderId?: string, purchaseRequestId?: string, idempotencyKey?: string }): Promise<Models.CostCenterConsumeResult>;
+    costCentersConsume(params: { id: string, amount: number, actor?: string, currency?: string, note?: string, orderId?: string, purchaseRequestId?: string, idempotencyKey?: string }): Promise<Models.CostCenterConsumeResult>;
     /**
      *
      * @param {string} id - 
@@ -1918,8 +1918,8 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
      * @returns {Promise<Models.CostCenterConsumeResult>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
-    costCentersCostCentersConsume(id: string, amount: number, actor?: string, currency?: string, note?: string, orderId?: string, purchaseRequestId?: string, idempotencyKey?: string): Promise<Models.CostCenterConsumeResult>;
-    costCentersCostCentersConsume(
+    costCentersConsume(id: string, amount: number, actor?: string, currency?: string, note?: string, orderId?: string, purchaseRequestId?: string, idempotencyKey?: string): Promise<Models.CostCenterConsumeResult>;
+    costCentersConsume(
         paramsOrFirst: { id: string, amount: number, actor?: string, currency?: string, note?: string, orderId?: string, purchaseRequestId?: string, idempotencyKey?: string } | string,
         ...rest: [(number)?, (string)?, (string)?, (string)?, (string)?, (string)?, (string)?]    
     ): Promise<Models.CostCenterConsumeResult> {
