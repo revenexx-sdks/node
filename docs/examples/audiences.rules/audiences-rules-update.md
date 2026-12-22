@@ -11,10 +11,10 @@ const audiencesRules = new sdk.AudiencesRules(client);
 const result = await audiencesRules.audiencesRulesUpdate({
     id: '',
     audienceId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.AudienceRulePatchChannel.Email, // optional
     field: '', // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.AudienceRulePatchKind.Group, // optional
+    matchMode: sdk.AudienceRulePatchMatchMode.All, // optional
     negate: true, // optional
     operator: '', // optional
     parentId: '', // optional

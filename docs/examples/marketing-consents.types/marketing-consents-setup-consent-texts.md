@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
 const result = await marketingConsentsTypes.marketingConsentsSetupConsentTexts({
-    locales: [sdk.Locales.De], // optional
+    locales: [sdk.SetupConsentTextsRequestLocales.De], // optional
     subscriptionTypeId: '', // optional
     idempotencyKey: '' // optional
 });

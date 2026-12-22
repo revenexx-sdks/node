@@ -11,7 +11,7 @@ const adsAccounts = new sdk.AdsAccounts(client);
 const result = await adsAccounts.adsAccountsCreate({
     externalAccountId: '',
     name: '',
-    platform: sdk.Platform.Meta,
+    platform: sdk.AdAccountWritePlatform.Meta,
     clicksTotal: 1, // optional
     connectionRef: '', // optional
     conversionValueTotal: 9.99, // optional

@@ -11,7 +11,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsUpdate({
     id: '',
     key: '', // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpChecklistChangeSurface.Shop, // optional
     title: {}, // optional
     idempotencyKey: '' // optional
 });

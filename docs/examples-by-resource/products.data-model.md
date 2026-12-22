@@ -276,11 +276,11 @@ const productsDataModel = new sdk.ProductsDataModel(client);
 const result = await productsDataModel.productsAttributeSchema({
     familyId: '', // optional
     familyCode: '', // optional
-    entityType: sdk.EntityType.Product, // optional
+    entityType: sdk.ProductsAttributeSchemaEntityType.Product, // optional
     entityRef: 'brand', // optional
     locale: 'de', // optional
     channel: 'b2b', // optional
-    kind: sdk.ProductsListKind.Simple, // optional
+    kind: sdk.ProductsKind.Simple, // optional
     system: 'ETIM', // optional
     classCode: 'EC000062', // optional
     release: '10.0' // optional

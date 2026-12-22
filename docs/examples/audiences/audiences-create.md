@@ -14,10 +14,10 @@ const result = await audiences.audiencesCreate({
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    kind: sdk.Kind.Active, // optional
+    kind: sdk.AudienceWriteKind.Active, // optional
     labels: null, // optional
     metadata: null, // optional
-    ruleMatch: sdk.RuleMatch.All, // optional
+    ruleMatch: sdk.AudienceWriteRuleMatch.All, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional

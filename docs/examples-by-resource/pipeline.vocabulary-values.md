@@ -15,7 +15,7 @@ const client = new sdk.Client()
 const pipelineVocabularyValues = new sdk.PipelineVocabularyValues(client);
 
 const result = await pipelineVocabularyValues.pipelineVocabularyValuesList({
-    vocabulary: sdk.Vocabulary.LostReasons // optional
+    vocabulary: sdk.PipelineVocabularyValuesListVocabulary.LostReasons // optional
 });
 ```
 
@@ -36,7 +36,7 @@ const pipelineVocabularyValues = new sdk.PipelineVocabularyValues(client);
 const result = await pipelineVocabularyValues.pipelineVocabularyValuesCreate({
     code: '',
     labels: {},
-    vocabulary: sdk.Vocabulary.LostReasons,
+    vocabulary: sdk.ValueCreateVocabulary.LostReasons,
     position: 1, // optional
     idempotencyKey: '' // optional
 });

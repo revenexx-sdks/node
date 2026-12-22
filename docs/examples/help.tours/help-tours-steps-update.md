@@ -10,11 +10,11 @@ const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursStepsUpdate({
     id: '',
-    advance: sdk.Advance.Next, // optional
+    advance: sdk.HelpStepChangeAdvance.Next, // optional
     anchor: '', // optional
     body: {}, // optional
     path: '', // optional
-    placement: sdk.Placement.Auto, // optional
+    placement: sdk.HelpStepChangePlacement.Auto, // optional
     position: 1, // optional
     title: {}, // optional
     tourId: '', // optional

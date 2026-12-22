@@ -18,11 +18,11 @@ const result = await productsAssets.productsAssetsList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: sdk.ProductsListTrashed.Only, // optional
+    trashed: sdk.ProductsTrashed.Only, // optional
     id: '', // optional
     assetFamilyId: '', // optional
     code: 'acme-4711-blk_packshot_1', // optional
-    source: sdk.DocumentsDocumentsListSource.Storage, // optional
+    source: sdk.ProductsAssetsListSource.Storage, // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     deliveryPath: 'packshots/acme-4711-blk_1.jpg', // optional
     externalUrl: 'https://cdn.example.com/packshots/acme-4711-blk_1.jpg', // optional
@@ -31,7 +31,7 @@ const result = await productsAssets.productsAssetsList({
     fileSize: 1, // optional
     fileSizeLabel: '2,2 MB', // optional
     rightsHolder: 'Studio Weiss, Stuttgart', // optional
-    license: sdk.License.Own, // optional
+    license: sdk.ProductsAssetsListLicense.Own, // optional
     usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
     licenseValidFrom: '2026-01-01', // optional
     licenseValidUntil: '2026-01-01', // optional

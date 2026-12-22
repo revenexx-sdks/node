@@ -10,6 +10,6 @@ const campaigns = new sdk.Campaigns(client);
 
 const result = await campaigns.campaignsPerformance({
     id: '',
-    model: sdk.CampaignsPerformanceModel.FirstTouch // optional
+    model: sdk.CampaignsModel.FirstTouch // optional
 });
 ```

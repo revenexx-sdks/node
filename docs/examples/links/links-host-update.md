@@ -10,10 +10,10 @@ const links = new sdk.Links(client);
 
 const result = await links.linksHostUpdate({
     host: '',
-    codeAlphabet: sdk.CodeAlphabet.PrintSafe, // optional
+    codeAlphabet: sdk.LinksHostSettingsCodeAlphabet.PrintSafe, // optional
     codeCaseSensitive: true, // optional
     codeLength: 4, // optional
     rootRedirect: '', // optional
-    unknownPath: sdk.UnknownPath.RedirectRoot // optional
+    unknownPath: sdk.LinksHostSettingsUnknownPath.RedirectRoot // optional
 });
 ```

@@ -11,8 +11,8 @@ const customersSegments = new sdk.CustomersSegments(client);
 const result = await customersSegments.customersSegmentsRulesPreview({
     segmentId: '',
     conditions: [],
-    ruleMatch: sdk.RuleMatch.All, // optional
-    target: sdk.Target.Organizations, // optional
+    ruleMatch: sdk.SegmentRulePreviewRequestRuleMatch.All, // optional
+    target: sdk.SegmentRulePreviewRequestTarget.Organizations, // optional
     idempotencyKey: '' // optional
 });
 ```

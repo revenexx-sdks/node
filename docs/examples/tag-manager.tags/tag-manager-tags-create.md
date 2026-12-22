@@ -15,8 +15,8 @@ const result = await tagManagerTags.tagManagerTagsCreate({
     description: '', // optional
     eventMap: {}, // optional
     isActive: true, // optional
-    kind: sdk.TagManagerTagsCreateKind.Registry, // optional
-    load: sdk.Load.Immediate, // optional
+    kind: sdk.TagManagerMarketingTagInputKind.Registry, // optional
+    load: sdk.TagManagerMarketingTagInputLoad.Immediate, // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional

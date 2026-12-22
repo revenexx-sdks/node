@@ -11,12 +11,12 @@ const io = new sdk.Io(client);
 const result = await io.updateProfile({
     id: '',
     app: '',
-    direction: sdk.CreateProfileDirection.Import,
+    direction: sdk.UpdateProfileDirection.Import,
     entity: '',
-    format: sdk.CreateProfileFormat.Csv,
+    format: sdk.UpdateProfileFormat.Csv,
     name: '',
     vendor: '',
-    applyMode: sdk.ApplyMode.Upsert, // optional
+    applyMode: sdk.UpdateProfileApplyMode.Upsert, // optional
     mapping: {}, // optional
     markets: [], // optional
     options: {} // optional

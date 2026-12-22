@@ -24,7 +24,7 @@ const result = await consentManagerRegistry.consentManagerVendorsUpdate({
     hosts: ["www.google-analytics.com"], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasisOverride: sdk.LegalBasisOverride.LegitimateInterest, // optional
+    legalBasisOverride: sdk.VendorUpdateRequestLegalBasisOverride.LegitimateInterest, // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     name: 'Google Analytics 4', // optional
     position: 1, // optional

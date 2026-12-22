@@ -41,7 +41,7 @@ const result = await quotes.quotesList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     status: '', // optional
-    origin: sdk.Origin.Buyer, // optional
+    origin: sdk.QuotesListOrigin.Buyer, // optional
     organizationId: '', // optional
     contactId: '', // optional
     ownerId: '', // optional
@@ -129,7 +129,7 @@ const quotes = new sdk.Quotes(client);
 
 const result = await quotes.quotesCopy({
     id: '',
-    parts: [sdk.QuotesCopyParts.Items], // optional
+    parts: [sdk.CopyQuoteRequestParts.Items], // optional
     idempotencyKey: '' // optional
 });
 ```

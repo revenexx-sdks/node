@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const apps = new sdk.Apps(client);
 
 const result = await apps.appsListUsage({
-    range: sdk.Range._24h // optional
+    range: sdk.AppsRange._24h // optional
 });
 ```

@@ -11,7 +11,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsCreate({
     key: '',
     title: {},
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpChecklistWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

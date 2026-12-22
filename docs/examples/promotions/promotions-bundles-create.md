@@ -11,7 +11,7 @@ const promotions = new sdk.Promotions(client);
 const result = await promotions.promotionsBundlesCreate({
     name: '',
     promotionId: '',
-    allocation: sdk.Allocation.BestForBuyer, // optional
+    allocation: sdk.PromotionBundleWriteAllocation.BestForBuyer, // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
     unitsRequired: 1, // optional

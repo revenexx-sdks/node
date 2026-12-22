@@ -10,7 +10,7 @@ const visitsTemplates = new sdk.VisitsTemplates(client);
 
 const result = await visitsTemplates.visitsVocabularyValuesCreate({
     code: '',
-    vocabulary: sdk.VisitsVocabularyValuesListVocabulary.Purpose,
+    vocabulary: sdk.VocabularyValueCreateVocabulary.Purpose,
     active: true, // optional
     labels: {}, // optional
     position: 1, // optional

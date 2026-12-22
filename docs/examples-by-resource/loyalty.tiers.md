@@ -61,7 +61,7 @@ const result = await loyaltyTiers.loyaltyTiersCreate({
     position: 1, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    thresholdKind: sdk.ThresholdKind.Absolute, // optional
+    thresholdKind: sdk.LoyaltyTierWriteThresholdKind.Absolute, // optional
     thresholdValue: 9.99, // optional
     idempotencyKey: '' // optional
 });
@@ -173,7 +173,7 @@ const result = await loyaltyTiers.loyaltyTiersUpdate({
     programId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    thresholdKind: sdk.ThresholdKind.Absolute, // optional
+    thresholdKind: sdk.LoyaltyTierPatchThresholdKind.Absolute, // optional
     thresholdValue: 9.99, // optional
     idempotencyKey: '' // optional
 });

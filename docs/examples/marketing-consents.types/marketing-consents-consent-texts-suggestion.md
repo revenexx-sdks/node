@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
 const result = await marketingConsentsTypes.marketingConsentsConsentTextsSuggestion({
-    locale: sdk.Locale.De // optional
+    locale: sdk.MarketingConsentsConsentTextsSuggestionLocale.De // optional
 });
 ```

@@ -10,7 +10,7 @@ const classificationsLabelOverrides = new sdk.ClassificationsLabelOverrides(clie
 
 const result = await classificationsLabelOverrides.classificationsLabelOverridesCreate({
     code: 'EC000062',
-    kind: sdk.ClassificationsHiddenListKind.Class,
+    kind: sdk.ClassificationsLabelOverridesCreateKind.Class,
     labels: {
         "de": "Leuchte",
         "en": "Luminaire"

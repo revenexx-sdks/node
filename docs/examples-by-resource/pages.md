@@ -201,7 +201,7 @@ const result = await pages.pagesMenusUpdate({
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    site: sdk.Site.Shop, // optional
+    site: sdk.MenuUpdateRequestSite.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -227,7 +227,7 @@ const result = await pages.pagesList({
     bundle: 'standard', // optional
     status: sdk.PageStatus.Draft, // optional
     q: 'contact', // optional
-    deleted: sdk.Deleted.Only, // optional
+    deleted: sdk.PagesDeleted.Only, // optional
     site: sdk.PageSite.Shop // optional
 });
 ```
@@ -278,7 +278,7 @@ const pages = new sdk.Pages(client);
 const result = await pages.pagesBundles({
     limit: 1, // optional
     offset: 1, // optional
-    deleted: sdk.Deleted.Only, // optional
+    deleted: sdk.PagesDeleted.Only, // optional
     site: sdk.PageSite.Shop // optional
 });
 ```
@@ -400,7 +400,7 @@ const result = await pages.pagesUpdate({
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
     updatedBy: '', // optional
-    site: sdk.Site.Shop, // optional
+    site: sdk.PageUpdateRequestSite.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -586,7 +586,7 @@ const result = await pages.pagesSeed({
     actor: {}, // optional
     library: [], // optional
     menus: [], // optional
-    mode: sdk.PagesSeedMode.Fill, // optional
+    mode: sdk.SeedRequestMode.Fill, // optional
     pages: [], // optional
     settings: {}, // optional
     site: sdk.PageSite.Shop, // optional

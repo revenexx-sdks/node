@@ -23,7 +23,7 @@ const result = await customersValueLists.customersContactEventKindsCreate({
         "en": "Phone call"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactEventKindCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

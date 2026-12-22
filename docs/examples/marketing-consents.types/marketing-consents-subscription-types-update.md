@@ -11,7 +11,7 @@ const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesUpdate({
     id: '',
     allowsExistingCustomer: true, // optional
-    channels: [sdk.Channels.Email, sdk.Channels.Sms], // optional
+    channels: [sdk.SubscriptionTypeUpdateRequestChannels.Email, sdk.SubscriptionTypeUpdateRequestChannels.Sms], // optional
     code: 'newsletter', // optional
     descriptions: {}, // optional
     labels: {

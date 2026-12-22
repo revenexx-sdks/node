@@ -13,7 +13,7 @@ const result = await newsAnnouncements.newsAnnouncementsList({
     offset: 1, // optional
     state: sdk.NewsAnnouncementsListState.Draft, // optional
     kind: sdk.NewsAnnouncementsListKind.Announcement, // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.NewsAnnouncementsListPurpose.Service, // optional
     author: '' // optional
 });
 ```

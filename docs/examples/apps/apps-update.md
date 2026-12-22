@@ -22,12 +22,12 @@ const result = await apps.appsUpdate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: sdk.Runtime.Node18_0, // optional
+    runtime: sdk.AppsUpdateRuntime.Node18_0, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [sdk.Scopes.SessionsWrite], // optional
+    scopes: [sdk.AppsUpdateScopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.AppsUpdateVcsTriggerMode.Push // optional
 });
 ```

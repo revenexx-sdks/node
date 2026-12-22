@@ -18,8 +18,8 @@ const result = await pipelinePipelines.pipelinePipelinesCreate({
     position: 1, // optional
     stages: [], // optional
     staleAfterDays: 1, // optional
-    valueBasis: sdk.ValueBasis.GoodsNet, // optional
-    wonRule: sdk.WonRule.QuoteAccepted, // optional
+    valueBasis: sdk.PipelineCreateValueBasis.GoodsNet, // optional
+    wonRule: sdk.PipelineCreateWonRule.QuoteAccepted, // optional
     idempotencyKey: '' // optional
 });
 ```

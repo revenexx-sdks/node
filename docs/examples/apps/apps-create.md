@@ -11,7 +11,7 @@ const apps = new sdk.Apps(client);
 const result = await apps.appsCreate({
     functionId: '',
     name: '',
-    runtime: sdk.Runtime.Node18_0,
+    runtime: sdk.AppsCreateRuntime.Node18_0,
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -24,10 +24,10 @@ const result = await apps.appsCreate({
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [sdk.Scopes.SessionsWrite], // optional
+    scopes: [sdk.AppsCreateScopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.AppsCreateVcsTriggerMode.Push // optional
 });
 ```

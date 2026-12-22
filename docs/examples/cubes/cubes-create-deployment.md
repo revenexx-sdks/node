@@ -13,6 +13,6 @@ const result = await cubes.cubesCreateDeployment({
     cubeId: '',
     code: InputFile.fromPath('/path/to/file', 'filename'),
     activate: true, // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.CubesCreateDeploymentReleaseMode.Deploy // optional
 });
 ```

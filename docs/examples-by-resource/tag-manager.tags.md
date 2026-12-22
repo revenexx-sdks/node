@@ -72,8 +72,8 @@ const result = await tagManagerTags.tagManagerTagsCreate({
     description: '', // optional
     eventMap: {}, // optional
     isActive: true, // optional
-    kind: sdk.TagManagerTagsCreateKind.Registry, // optional
-    load: sdk.Load.Immediate, // optional
+    kind: sdk.TagManagerMarketingTagInputKind.Registry, // optional
+    load: sdk.TagManagerMarketingTagInputLoad.Immediate, // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional
@@ -144,8 +144,8 @@ const result = await tagManagerTags.tagManagerTagsUpdate({
     description: '', // optional
     eventMap: {}, // optional
     isActive: true, // optional
-    kind: sdk.TagManagerTagsCreateKind.Registry, // optional
-    load: sdk.Load.Immediate, // optional
+    kind: sdk.TagManagerMarketingTagInputKind.Registry, // optional
+    load: sdk.TagManagerMarketingTagInputLoad.Immediate, // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional
@@ -279,7 +279,7 @@ const result = await tagManagerTags.tagManagerTriggersCreate({
     code: '', // optional
     conditions: {}, // optional
     eventName: '', // optional
-    kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
+    kind: sdk.TagManagerTriggerInputKind.PageView, // optional
     name: '', // optional
     idempotencyKey: '' // optional
 });
@@ -343,7 +343,7 @@ const result = await tagManagerTags.tagManagerTriggersUpdate({
     code: '', // optional
     conditions: {}, // optional
     eventName: '', // optional
-    kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
+    kind: sdk.TagManagerTriggerInputKind.PageView, // optional
     name: '', // optional
     idempotencyKey: '' // optional
 });
@@ -394,7 +394,7 @@ const tagManagerTags = new sdk.TagManagerTags(client);
 const result = await tagManagerTags.tagManagerVariablesCreate({
     code: '', // optional
     constantValue: null, // optional
-    kind: sdk.TagManagerVariablesCreateKind.EventField, // optional
+    kind: sdk.TagManagerVariableInputKind.EventField, // optional
     name: '', // optional
     path: '', // optional
     idempotencyKey: '' // optional
@@ -458,7 +458,7 @@ const result = await tagManagerTags.tagManagerVariablesUpdate({
     id: '',
     code: '', // optional
     constantValue: null, // optional
-    kind: sdk.TagManagerVariablesCreateKind.EventField, // optional
+    kind: sdk.TagManagerVariableInputKind.EventField, // optional
     name: '', // optional
     path: '', // optional
     idempotencyKey: '' // optional

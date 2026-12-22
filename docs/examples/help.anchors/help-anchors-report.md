@@ -11,7 +11,7 @@ const helpAnchors = new sdk.HelpAnchors(client);
 const result = await helpAnchors.helpAnchorsReport({
     found: [], // optional
     missing: [], // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.AnchorReportSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

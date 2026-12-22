@@ -18,17 +18,17 @@ const result = await promotions.promotionsEffectsCreate({
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: sdk.PromotionsEffectsCreateKind.Discount, // optional
+    kind: sdk.PromotionEffectWriteKind.Discount, // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
     position: 1, // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: sdk.TargetScope.UnitPrice, // optional
-    unitChoice: sdk.UnitChoice.Cheapest, // optional
+    targetScope: sdk.PromotionEffectWriteTargetScope.UnitPrice, // optional
+    unitChoice: sdk.PromotionEffectWriteUnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage, // optional
+    valueType: sdk.PromotionEffectWriteValueType.Percentage, // optional
     idempotencyKey: '' // optional
 });
 ```

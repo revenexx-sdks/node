@@ -18,7 +18,7 @@ const result = await products.productsProductClassificationsList({
     release: '10.0', // optional
     classCode: 'EC000062', // optional
     source: sdk.ProductsProductClassificationsListSource.Import, // optional
-    checkState: sdk.CheckState.Verified, // optional
+    checkState: sdk.ProductsProductClassificationsListCheckState.Verified, // optional
     completeness: '{}', // optional
     position: 1, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional

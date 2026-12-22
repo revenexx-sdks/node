@@ -23,7 +23,7 @@ const result = await customersValueLists.customersContactPointKindsCreate({
         "en": "Invoice"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactPointKindCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

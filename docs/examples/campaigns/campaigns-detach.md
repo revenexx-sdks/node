@@ -11,7 +11,7 @@ const campaigns = new sdk.Campaigns(client);
 const result = await campaigns.campaignsDetach({
     id: '',
     adCampaignLinkId: '', // optional
-    assetApp: sdk.AssetApp.Promotions, // optional
+    assetApp: sdk.CampaignDetachRequestAssetApp.Promotions, // optional
     assetEntity: '', // optional
     assetId: '', // optional
     formId: '', // optional

@@ -11,6 +11,6 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListRunSteps({
     workflowId: '',
     runId: '',
-    includePayloads: sdk.IncludePayloads.True // optional
+    includePayloads: sdk.IntegrationsListRunStepsIncludePayloads.True // optional
 });
 ```

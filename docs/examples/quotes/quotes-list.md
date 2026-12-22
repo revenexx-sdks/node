@@ -13,7 +13,7 @@ const result = await quotes.quotesList({
     offset: 0, // optional
     order: 'created_at.desc', // optional
     status: '', // optional
-    origin: sdk.Origin.Buyer, // optional
+    origin: sdk.QuotesListOrigin.Buyer, // optional
     organizationId: '', // optional
     contactId: '', // optional
     ownerId: '', // optional

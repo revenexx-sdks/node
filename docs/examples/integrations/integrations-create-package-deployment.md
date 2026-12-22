@@ -13,6 +13,6 @@ const result = await integrations.integrationsCreatePackageDeployment({
     packageId: '',
     code: InputFile.fromPath('/path/to/file', 'filename'),
     activate: true, // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.IntegrationsCreatePackageDeploymentReleaseMode.Deploy // optional
 });
 ```

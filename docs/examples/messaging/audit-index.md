@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const messaging = new sdk.Messaging(client);
 
 const result = await messaging.auditIndex({
-    resourceType: sdk.ResourceType.Template, // optional
+    resourceType: sdk.AuditIndexResourceType.Template, // optional
     resourceId: '', // optional
     subject: '', // optional
     limit: 1 // optional

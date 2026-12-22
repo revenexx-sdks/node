@@ -52,7 +52,7 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsCreate({
-    kind: sdk.LoyaltyProgramsCreateKind.Points,
+    kind: sdk.LoyaltyProgramWriteKind.Points,
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
@@ -61,9 +61,9 @@ const result = await loyaltyPrograms.loyaltyProgramsCreate({
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: sdk.Holder.Contact, // optional
+    holder: sdk.LoyaltyProgramWriteHolder.Contact, // optional
     metadata: null, // optional
-    period: sdk.Period.CalendarYear, // optional
+    period: sdk.LoyaltyProgramWritePeriod.CalendarYear, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -170,11 +170,11 @@ const result = await loyaltyPrograms.loyaltyProgramsUpdate({
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: sdk.Holder.Contact, // optional
-    kind: sdk.LoyaltyProgramsCreateKind.Points, // optional
+    holder: sdk.LoyaltyProgramPatchHolder.Contact, // optional
+    kind: sdk.LoyaltyProgramPatchKind.Points, // optional
     labels: null, // optional
     metadata: null, // optional
-    period: sdk.Period.CalendarYear, // optional
+    period: sdk.LoyaltyProgramPatchPeriod.CalendarYear, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -239,7 +239,7 @@ const result = await loyaltyPrograms.loyaltyProgramsNearNextTier({
     gap: 5000, // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: sdk.Order.GapAsc // optional
+    order: sdk.LoyaltyProgramsNearNextTierOrder.GapAsc // optional
 });
 ```
 

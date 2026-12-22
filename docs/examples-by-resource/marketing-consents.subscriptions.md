@@ -60,7 +60,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsEligibilityCheck({
     recipients: [],
     subscriptionType: 'newsletter',
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.EligibilityRequestChannel.Email, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -100,7 +100,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsPreferencesLinks({
     recipients: [],
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.PreferenceLinksRequestChannel.Email, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -167,12 +167,12 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsList({
     id: '', // optional
     contactId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.MarketingConsentsChannel.Email, // optional
     address: '', // optional
     addressHash: '', // optional
     subscriptionTypeId: '', // optional
     state: sdk.MarketingConsentsSubscriptionsListState.Pending, // optional
-    legalBasis: sdk.MarketingConsentsConsentEventsListLegalBasis.ConsentDoi, // optional
+    legalBasis: sdk.MarketingConsentsLegalBasis.ConsentDoi, // optional
     consentTextId: '', // optional
     locale: '', // optional
     market: '', // optional
@@ -226,7 +226,7 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
         "utm_source": "google"
     }, // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.SubscriptionRequestChannel.Email, // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional
@@ -236,7 +236,7 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
     locale: 'de', // optional
     pageUrl: 'https://shop.example.com/newsletter', // optional
     phone: '+4915112345678', // optional
-    source: sdk.MarketingConsentsSubscriptionsRequestSource.Form, // optional
+    source: sdk.SubscriptionRequestSource.Form, // optional
     sourceRef: 'form:5e6f7a8b-0000-4000-8000-000000000000', // optional
     userAgent: '', // optional
     idempotencyKey: '' // optional

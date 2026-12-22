@@ -15,7 +15,7 @@ const result = await io.createProfile({
     format: sdk.CreateProfileFormat.Csv,
     name: '',
     vendor: '',
-    applyMode: sdk.ApplyMode.Upsert, // optional
+    applyMode: sdk.CreateProfileApplyMode.Upsert, // optional
     mapping: {}, // optional
     markets: [], // optional
     options: {} // optional

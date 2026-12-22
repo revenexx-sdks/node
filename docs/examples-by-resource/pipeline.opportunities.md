@@ -24,7 +24,7 @@ const result = await pipelineOpportunities.pipelineOpportunitiesList({
     owner: '', // optional
     organizationId: '', // optional
     contactId: '', // optional
-    queue: sdk.Queue.Open, // optional
+    queue: sdk.PipelineOpportunitiesListQueue.Open, // optional
     closeFrom: '2026-01-01', // optional
     closeTo: '2026-01-01' // optional
 });

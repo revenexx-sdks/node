@@ -23,7 +23,7 @@ const result = await customersValueLists.customersCustomerGroupsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Electrical installer', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.CustomerGroupUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersAddressFormatGet({
-    country: sdk.Country.AC
+    country: sdk.CustomersAddressFormatGetCountry.AC
 });
 ```

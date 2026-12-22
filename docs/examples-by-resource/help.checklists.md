@@ -39,7 +39,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsItemsCreate({
     checklistId: '',
     title: {},
-    doneWhen: sdk.DoneWhen.TourCompleted, // optional
+    doneWhen: sdk.HelpItemWriteDoneWhen.TourCompleted, // optional
     path: '', // optional
     position: 1, // optional
     tourId: '', // optional
@@ -103,7 +103,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsItemsUpdate({
     id: '',
     checklistId: '', // optional
-    doneWhen: sdk.DoneWhen.TourCompleted, // optional
+    doneWhen: sdk.HelpItemChangeDoneWhen.TourCompleted, // optional
     path: '', // optional
     position: 1, // optional
     title: {}, // optional
@@ -127,8 +127,8 @@ const client = new sdk.Client()
 const helpChecklists = new sdk.HelpChecklists(client);
 
 const result = await helpChecklists.helpChecklistsList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
-    status: sdk.HelpArticlesListStatus.Draft, // optional
+    surface: sdk.HelpSurface.Shop, // optional
+    status: sdk.HelpStatus.Draft, // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -153,7 +153,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsCreate({
     key: '',
     title: {},
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpChecklistWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -214,7 +214,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsUpdate({
     id: '',
     key: '', // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpChecklistChangeSurface.Shop, // optional
     title: {}, // optional
     idempotencyKey: '' // optional
 });

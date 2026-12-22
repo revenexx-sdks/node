@@ -11,6 +11,6 @@ const sites = new sdk.Sites(client);
 const result = await sites.sitesGetDeploymentDownload({
     siteId: '',
     deploymentId: '',
-    type: sdk.AppsGetDeploymentDownloadType.Source // optional
+    type: sdk.SitesGetDeploymentDownloadType.Source // optional
 });
 ```

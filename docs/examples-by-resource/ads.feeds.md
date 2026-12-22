@@ -43,7 +43,7 @@ const client = new sdk.Client()
 const adsFeeds = new sdk.AdsFeeds(client);
 
 const result = await adsFeeds.adsFeedsCreate({
-    destination: sdk.Destination.GoogleMerchantCenter,
+    destination: sdk.FeedRefWriteDestination.GoogleMerchantCenter,
     market: '',
     active: true, // optional
     feedId: '', // optional
@@ -110,7 +110,7 @@ const adsFeeds = new sdk.AdsFeeds(client);
 const result = await adsFeeds.adsFeedsUpdate({
     id: '',
     active: true, // optional
-    destination: sdk.Destination.GoogleMerchantCenter, // optional
+    destination: sdk.FeedRefPatchDestination.GoogleMerchantCenter, // optional
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional

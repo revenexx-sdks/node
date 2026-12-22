@@ -132,7 +132,7 @@ function getSelfSignedDispatcher(): Promise<any> {
 }
 
 function getUserAgent() {
-    let ua = 'RevenexxNodeJSSDK/0.17.0';
+    let ua = 'RevenexxNodeJSSDK/0.18.0';
 
     // `process` is a global in Node.js, but not fully available in all runtimes.
     const platform: string[] = [];
@@ -208,7 +208,7 @@ class Client {
         'x-sdk-name': 'Revenexx Node',
         'x-sdk-platform': '',
         'x-sdk-language': 'nodejs',
-        'x-sdk-version': '0.17.0',
+        'x-sdk-version': '0.18.0',
         'user-agent' : getUserAgent(),
     };
 
@@ -696,6 +696,25 @@ class Client {
      */
     static serverBase(endpoint: string, server: string): string {
         return new URL(server, endpoint.endsWith('/') ? endpoint : endpoint + '/').toString().replace(/\/$/, '');
+    }
+
+    /**
+     * Refuses a call with positional arguments. TypeScript does that itself;
+     * from plain JavaScript they would be dropped and the request sent without.
+     * An object with one of the `names` is the params, whatever follows it (a
+     * callback gets extra arguments); without one it has to be empty.
+     */
+    static onlyParams(args: ArrayLike<any>, names: string[]): void {
+        const params = args[0] ?? {};
+        const isObject = typeof params === 'object' && !Array.isArray(params);
+        if (isObject && names.some((name) => name in params)) {
+            return;
+        }
+        const proto = isObject ? Object.getPrototypeOf(params) : null;
+        const isEmpty = isObject && (proto === null || Object.getPrototypeOf(proto) === null) && Object.values(params).every((value) => value === undefined);
+        if (!isEmpty || Array.from(args).slice(1).some((arg) => arg !== undefined)) {
+            throw new RevenexxException('Pass the arguments as one object of named parameters (' + names.join(', ') + '). Positional arguments are not supported.');
+        }
     }
 
     /** A path or header parameter in the `simple` style: arrays and objects comma-separated. */
@@ -1219,7 +1238,7 @@ class Client {
     getAbout(): Record<string, string> {
         return {
             name: 'Revenexx Node',
-            version: '0.17.0',
+            version: '0.18.0',
             language: 'nodejs',
             generator: 'revenexx/sdk-generator',
             generatorUrl: 'https://github.com/revenexx/sdk-generator',

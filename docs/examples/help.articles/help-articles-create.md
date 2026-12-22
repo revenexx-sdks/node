@@ -11,12 +11,12 @@ const helpArticles = new sdk.HelpArticles(client);
 const result = await helpArticles.helpArticlesCreate({
     key: '',
     title: {},
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpArticleWriteAudience.Everyone, // optional
     body: {}, // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpArticleWriteSurface.Shop, // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional
 });

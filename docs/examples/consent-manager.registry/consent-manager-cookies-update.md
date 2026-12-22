@@ -18,7 +18,7 @@ const result = await consentManagerRegistry.consentManagerCookiesUpdate({
     }, // optional
     host: 'first-party', // optional
     idBody: '', // optional
-    kind: sdk.ConsentManagerCookiesListKind.Cookie, // optional
+    kind: sdk.CookieUpdateRequestKind.Cookie, // optional
     name: '_ga', // optional
     position: 1, // optional
     updatedAt: '', // optional

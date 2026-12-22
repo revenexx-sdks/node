@@ -23,7 +23,7 @@ const result = await customersValueLists.customersLegalFormsUpdate({
     }, // optional
     position: 1, // optional
     title: 'GmbH', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LegalFormUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

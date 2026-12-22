@@ -22,7 +22,7 @@ const result = await promotionsVouchers.promotionsVouchersUpdate({
     reservationRequired: true, // optional
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.PromotionsBatchesCreateStatus.Active, // optional
+    status: sdk.VoucherPatchStatus.Active, // optional
     usageLimit: 1, // optional
     idempotencyKey: '' // optional
 });

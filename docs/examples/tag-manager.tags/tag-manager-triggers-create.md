@@ -12,7 +12,7 @@ const result = await tagManagerTags.tagManagerTriggersCreate({
     code: '', // optional
     conditions: {}, // optional
     eventName: '', // optional
-    kind: sdk.TagManagerTriggersCreateKind.PageView, // optional
+    kind: sdk.TagManagerTriggerInputKind.PageView, // optional
     name: '', // optional
     idempotencyKey: '' // optional
 });

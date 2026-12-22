@@ -13,9 +13,9 @@ const result = await classificationsMappings.classificationsMappingsCreate({
     fromSystem: 'ETIM',
     toCode: '39111800',
     toSystem: 'UNSPSC',
-    kind: sdk.ClassificationsHiddenListKind.Class, // optional
+    kind: sdk.ClassificationsMappingsCreateKind.Class, // optional
     note: '', // optional
-    relation: sdk.Relation.Exact, // optional
+    relation: sdk.ClassificationsMappingsCreateRelation.Exact, // optional
     idempotencyKey: '' // optional
 });
 ```

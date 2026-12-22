@@ -78,7 +78,7 @@ const result = await customersContacts.customersContactsList({
     salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: sdk.CustomersContactsListStatus.Invited, // optional
-    shopAccess: sdk.ShopAccess.CanOrder, // optional
+    shopAccess: sdk.CustomersContactsListShopAccess.CanOrder, // optional
     invitedAt: '2026-01-01T12:00:00Z', // optional
     accessBlockedReason: '', // optional
     orderApprovalMode: sdk.OrderApprovalMode.None, // optional
@@ -142,7 +142,7 @@ const result = await customersContacts.customersContactsCreate({
     orderApprovalMode: sdk.OrderApprovalMode.Limited, // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    registrationStatus: sdk.CustomersContactsCreateRegistrationStatus.Pending, // optional
+    registrationStatus: sdk.ContactCreateRequestRegistrationStatus.Pending, // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
     status: sdk.ContactStatus.Invited, // optional
@@ -359,7 +359,7 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRevokeAccess({
     contactId: '',
-    reason: sdk.Reason.LeftCompany,
+    reason: sdk.ContactRevokeAccessRequestReason.LeftCompany,
     actor: '', // optional
     note: '', // optional
     idempotencyKey: '' // optional

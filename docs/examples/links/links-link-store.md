@@ -12,12 +12,12 @@ const result = await links.linksLinkStore({
     campaignId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
     host: '', // optional
-    kind: sdk.LinksLinkStoreKind.Short, // optional
-    match: sdk.Match.Exact, // optional
+    kind: sdk.LinkInputKind.Short, // optional
+    match: sdk.LinkInputMatch.Exact, // optional
     passQuery: true, // optional
     path: '', // optional
-    redirectStatus: sdk.RedirectStatus._301, // optional
-    status: sdk.LinksLinkStoreStatus.Active, // optional
+    redirectStatus: sdk.LinkInputRedirectStatus._301, // optional
+    status: sdk.LinkInputStatus.Active, // optional
     tags: [], // optional
     targets: [], // optional
     title: '' // optional

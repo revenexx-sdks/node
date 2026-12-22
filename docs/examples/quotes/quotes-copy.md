@@ -10,7 +10,7 @@ const quotes = new sdk.Quotes(client);
 
 const result = await quotes.quotesCopy({
     id: '',
-    parts: [sdk.QuotesCopyParts.Items], // optional
+    parts: [sdk.CopyQuoteRequestParts.Items], // optional
     idempotencyKey: '' // optional
 });
 ```

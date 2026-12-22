@@ -14,9 +14,9 @@ const result = await quotesTrail.quotesTrailAttach({
     filename: '',
     byteSize: 1, // optional
     contentType: '', // optional
-    direction: sdk.QuotesTrailAttachDirection.Buyer, // optional
+    direction: sdk.AttachRequestDirection.Buyer, // optional
     metadata: {}, // optional
-    visibility: sdk.Visibility.Internal, // optional
+    visibility: sdk.AttachRequestVisibility.Internal, // optional
     idempotencyKey: '' // optional
 });
 ```

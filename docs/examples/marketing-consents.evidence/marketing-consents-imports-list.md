@@ -11,14 +11,14 @@ const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 const result = await marketingConsentsEvidence.marketingConsentsImportsList({
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.MarketingConsentsChannel.Email, // optional
     legalBasis: sdk.MarketingConsentsImportsListLegalBasis.ConsentSingle, // optional
     fileRef: '', // optional
     proofNote: '', // optional
     rows: 1, // optional
     accepted: 1, // optional
     rejected: 1, // optional
-    state: sdk.State.Running, // optional
+    state: sdk.MarketingConsentsImportsListState.Running, // optional
     createdBy: '', // optional
     finishedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional

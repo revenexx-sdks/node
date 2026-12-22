@@ -16,6 +16,6 @@ const result = await storage.uploadStore({
     displayName: '', // optional
     folderId: '', // optional
     tags: [], // optional
-    visibility: sdk.UploadStoreVisibility.Public // optional
+    visibility: sdk.CreateUploadRequestVisibility.Public // optional
 });
 ```

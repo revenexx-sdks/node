@@ -20,7 +20,7 @@ const result = await customersContacts.customersContactsList({
     salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: sdk.CustomersContactsListStatus.Invited, // optional
-    shopAccess: sdk.ShopAccess.CanOrder, // optional
+    shopAccess: sdk.CustomersContactsListShopAccess.CanOrder, // optional
     invitedAt: '2026-01-01T12:00:00Z', // optional
     accessBlockedReason: '', // optional
     orderApprovalMode: sdk.OrderApprovalMode.None, // optional

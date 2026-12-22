@@ -42,7 +42,7 @@ const client = new sdk.Client()
 const visitsActivities = new sdk.VisitsActivities(client);
 
 const result = await visitsActivities.visitsActivitiesCreate({
-    kind: sdk.VisitsActivitiesListKind.Note,
+    kind: sdk.ActivityCreateKind.Note,
     organizationId: '',
     text: '',
     clientId: '', // optional

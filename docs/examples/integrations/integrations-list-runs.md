@@ -12,10 +12,10 @@ const result = await integrations.integrationsListRuns({
     workflowId: '',
     page: 1, // optional
     perPage: 1, // optional
-    status: [sdk.IntegrationsListTenantRunsStatus.Pending], // optional
-    triggerType: sdk.TriggerType.Manual, // optional
-    sort: sdk.Sort.CreatedAt, // optional
-    direction: sdk.Direction.Asc, // optional
+    status: [sdk.IntegrationsStatus.Pending], // optional
+    triggerType: sdk.IntegrationsTriggerType.Manual, // optional
+    sort: sdk.IntegrationsSort.CreatedAt, // optional
+    direction: sdk.IntegrationsDirection.Asc, // optional
     workflowIdQuery: '', // optional
     since: '', // optional
     until: '', // optional

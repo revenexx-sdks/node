@@ -19,7 +19,7 @@ const result = await loyaltyMemberships.loyaltyMembershipsUpdate({
     programId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.LoyaltyMembershipsCreateStatus.Active, // optional
+    status: sdk.LoyaltyMembershipPatchStatus.Active, // optional
     idempotencyKey: '' // optional
 });
 ```

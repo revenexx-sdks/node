@@ -13,12 +13,12 @@ const result = await adsRules.adsRulesUpdate({
     active: true, // optional
     adAccountId: '', // optional
     consentPurpose: '', // optional
-    event: sdk.Event.OrderPlaced, // optional
+    event: sdk.ConversionRulePatchEvent.OrderPlaced, // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: sdk.ValueSource.OrderNet, // optional
+    valueSource: sdk.ConversionRulePatchValueSource.OrderNet, // optional
     idempotencyKey: '' // optional
 });
 ```

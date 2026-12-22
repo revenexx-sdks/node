@@ -11,7 +11,7 @@ const pipelineVocabularyValues = new sdk.PipelineVocabularyValues(client);
 const result = await pipelineVocabularyValues.pipelineVocabularyValuesCreate({
     code: '',
     labels: {},
-    vocabulary: sdk.Vocabulary.LostReasons,
+    vocabulary: sdk.ValueCreateVocabulary.LostReasons,
     position: 1, // optional
     idempotencyKey: '' // optional
 });

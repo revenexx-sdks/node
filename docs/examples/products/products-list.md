@@ -12,10 +12,10 @@ const result = await products.productsList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: sdk.ProductsListTrashed.Only, // optional
+    trashed: sdk.ProductsTrashed.Only, // optional
     id: '', // optional
     sku: 'ACME-4711-BLK', // optional
-    kind: sdk.ProductsListKind.Simple, // optional
+    kind: sdk.ProductsKind.Simple, // optional
     parentId: '', // optional
     familyId: '', // optional
     familyVariantId: '', // optional

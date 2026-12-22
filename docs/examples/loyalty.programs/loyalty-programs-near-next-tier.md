@@ -14,6 +14,6 @@ const result = await loyaltyPrograms.loyaltyProgramsNearNextTier({
     gap: 5000, // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: sdk.Order.GapAsc // optional
+    order: sdk.LoyaltyProgramsNearNextTierOrder.GapAsc // optional
 });
 ```

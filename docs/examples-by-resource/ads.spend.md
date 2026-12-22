@@ -56,7 +56,7 @@ const adsSpend = new sdk.AdsSpend(client);
 
 const result = await adsSpend.adsSpendRoas({
     campaignId: '',
-    model: sdk.Model.FirstTouch // optional
+    model: sdk.AdsSpendRoasModel.FirstTouch // optional
 });
 ```
 

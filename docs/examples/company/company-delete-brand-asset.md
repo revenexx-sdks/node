@@ -10,7 +10,7 @@ const company = new sdk.Company(client);
 
 const result = await company.companyDeleteBrandAsset({
     key: '',
-    slot: sdk.Slot.LogoLight,
+    slot: sdk.CompanySlot.LogoLight,
     ifMatch: ''
 });
 ```

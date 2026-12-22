@@ -13,8 +13,8 @@ const result = await promotions.promotionsConditionsValidate({
     compareValueTo: null, // optional
     comparison: '', // optional
     depth: 1, // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.ConditionValidateRequestKind.Group, // optional
+    matchMode: sdk.ConditionValidateRequestMatchMode.All, // optional
     rightSubject: '', // optional
     subject: '', // optional
     idempotencyKey: '' // optional

@@ -11,9 +11,9 @@ const messaging = new sdk.Messaging(client);
 const result = await messaging.suppressionStore({
     address: '',
     channel: '',
-    reason: sdk.SuppressionIndexReason.HardBounce,
+    reason: sdk.SuppressionStoreReason.HardBounce,
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: sdk.SuppressionIndexScope.All // optional
+    scope: sdk.SuppressionStoreScope.All // optional
 });
 ```

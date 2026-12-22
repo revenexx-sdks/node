@@ -11,7 +11,7 @@ const costCenters = new sdk.CostCenters(client);
 const result = await costCenters.costCentersRestrictionsCreate({
     costCenterId: '',
     parameters: {},
-    type: sdk.CostCentersRestrictionsCreateType.Contact,
+    type: sdk.CostCenterRestrictionCreateRequestType.Contact,
     active: true, // optional
     idempotencyKey: '' // optional
 });

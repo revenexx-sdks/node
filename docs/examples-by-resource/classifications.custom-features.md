@@ -19,7 +19,7 @@ const result = await classificationsCustomFeatures.classificationsCustomFeatures
     system: '', // optional
     classCode: '', // optional
     code: '', // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesListDataType.Select, // optional
     unit: '', // optional
     unitSymbol: '', // optional
     origin: sdk.ClassificationsCustomFeaturesListOrigin.Own, // optional
@@ -51,7 +51,7 @@ const result = await classificationsCustomFeatures.classificationsCustomFeatures
     code: 'X-FINISH',
     system: 'ETIM',
     allowedValues: [], // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesCreateDataType.Select, // optional
     labels: {
         "de": "Leuchte",
         "en": "Luminaire"
@@ -138,7 +138,7 @@ const classificationsCustomFeatures = new sdk.ClassificationsCustomFeatures(clie
 const result = await classificationsCustomFeatures.classificationsCustomFeaturesUpdate({
     id: '',
     allowedValues: [], // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesUpdateDataType.Select, // optional
     labels: {
         "de": "Leuchte",
         "en": "Luminaire"

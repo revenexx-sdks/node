@@ -16,7 +16,7 @@ const result = await visitsTasks.visitsTasksUpdate({
     contactName: '', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
     linkId: '', // optional
-    linkKind: sdk.VisitsTasksCreateLinkKind.Visit, // optional
+    linkKind: sdk.TaskUpdateLinkKind.Visit, // optional
     note: '', // optional
     organizationId: '', // optional
     remindAt: '2026-01-01T12:00:00Z', // optional

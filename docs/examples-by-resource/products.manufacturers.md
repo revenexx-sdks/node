@@ -18,7 +18,7 @@ const result = await productsManufacturers.productsManufacturersList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: sdk.ProductsListTrashed.Only, // optional
+    trashed: sdk.ProductsTrashed.Only, // optional
     id: '', // optional
     code: 'paul_horn', // optional
     name: 'Paul Horn', // optional

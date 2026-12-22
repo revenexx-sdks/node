@@ -16,7 +16,7 @@ const result = await visitsAppointments.visitsAppointmentsCreate({
     contactId: '', // optional
     contactName: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
-    kind: sdk.VisitsAppointmentsListKind.Visit, // optional
+    kind: sdk.AppointmentCreateKind.Visit, // optional
     note: '', // optional
     owner: '', // optional
     placeLatitude: 9.99, // optional

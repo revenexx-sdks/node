@@ -15,8 +15,8 @@ const result = await promotions.promotionsConditionsUpdate({
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.PromotionConditionPatchKind.Group, // optional
+    matchMode: sdk.PromotionConditionPatchMatchMode.All, // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional

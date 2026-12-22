@@ -14,7 +14,7 @@ const result = await apps.appsCreateTemplateDeployment({
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: sdk.Type.Commit,
+    type: sdk.AppsCreateTemplateDeploymentType.Commit,
     activate: true // optional
 });
 ```

@@ -10,6 +10,6 @@ const paymentsProviders = new sdk.PaymentsProviders(client);
 
 const result = await paymentsProviders.paymentsLogosGet({
     slug: 'stripe',
-    variant: sdk.Variant.Logo // optional
+    variant: sdk.PaymentsLogosGetVariant.Logo // optional
 });
 ```

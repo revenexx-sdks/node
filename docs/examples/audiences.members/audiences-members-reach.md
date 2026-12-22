@@ -10,7 +10,7 @@ const audiencesMembers = new sdk.AudiencesMembers(client);
 
 const result = await audiencesMembers.audiencesMembersReach({
     audienceIds: [],
-    channel: sdk.Channel.Email, // optional
+    channel: sdk.AudienceReachRequestChannel.Email, // optional
     idempotencyKey: '' // optional
 });
 ```

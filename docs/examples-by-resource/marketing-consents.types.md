@@ -74,7 +74,7 @@ const client = new sdk.Client()
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
 const result = await marketingConsentsTypes.marketingConsentsConsentTextsSuggestion({
-    locale: sdk.Locale.De // optional
+    locale: sdk.MarketingConsentsConsentTextsSuggestionLocale.De // optional
 });
 ```
 
@@ -232,7 +232,7 @@ const client = new sdk.Client()
 const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 
 const result = await marketingConsentsTypes.marketingConsentsSetupConsentTexts({
-    locales: [sdk.Locales.De], // optional
+    locales: [sdk.SetupConsentTextsRequestLocales.De], // optional
     subscriptionTypeId: '', // optional
     idempotencyKey: '' // optional
 });
@@ -297,7 +297,7 @@ const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesCr
         "en": "Newsletter"
     },
     allowsExistingCustomer: true, // optional
-    channels: [sdk.Channels.Email, sdk.Channels.Sms], // optional
+    channels: [sdk.SubscriptionTypeCreateRequestChannels.Email, sdk.SubscriptionTypeCreateRequestChannels.Sms], // optional
     descriptions: {}, // optional
     position: 10, // optional
     requiresDoi: true, // optional
@@ -403,7 +403,7 @@ const marketingConsentsTypes = new sdk.MarketingConsentsTypes(client);
 const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesUpdate({
     id: '',
     allowsExistingCustomer: true, // optional
-    channels: [sdk.Channels.Email, sdk.Channels.Sms], // optional
+    channels: [sdk.SubscriptionTypeUpdateRequestChannels.Email, sdk.SubscriptionTypeUpdateRequestChannels.Sms], // optional
     code: 'newsletter', // optional
     descriptions: {}, // optional
     labels: {

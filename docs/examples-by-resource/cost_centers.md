@@ -58,7 +58,7 @@ const result = await costCenters.costCentersBudgetsList({
     limit: 1, // optional
     offset: 1, // optional
     order: '', // optional
-    discarded: sdk.Discarded.Include // optional
+    discarded: sdk.CostCentersBudgetsListDiscarded.Include // optional
 });
 ```
 
@@ -406,7 +406,7 @@ const result = await costCenters.costCentersCreate({
     organizationId: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: sdk.BudgetType.Monetary, // optional
+    budgetType: sdk.CostCenterCreateRequestBudgetType.Monetary, // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
     externalRefs: {
@@ -484,7 +484,7 @@ const result = await costCenters.costCentersUpdate({
     id: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: sdk.BudgetType.Monetary, // optional
+    budgetType: sdk.CostCenterUpdateRequestBudgetType.Monetary, // optional
     code: '', // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
@@ -570,7 +570,7 @@ const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersEvaluate({
     amount: 9.99,
-    conditions: [sdk.Conditions.AvailableBudget], // optional
+    conditions: [sdk.EvaluateRequestConditions.AvailableBudget], // optional
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional
@@ -691,7 +691,7 @@ const costCenters = new sdk.CostCenters(client);
 const result = await costCenters.costCentersRestrictionsCreate({
     costCenterId: '',
     parameters: {},
-    type: sdk.CostCentersRestrictionsCreateType.Contact,
+    type: sdk.CostCenterRestrictionCreateRequestType.Contact,
     active: true, // optional
     idempotencyKey: '' // optional
 });
@@ -755,7 +755,7 @@ const result = await costCenters.costCentersRestrictionsUpdate({
     active: true, // optional
     costCenterId: '', // optional
     parameters: {}, // optional
-    type: sdk.CostCentersRestrictionsCreateType.Contact, // optional
+    type: sdk.CostCenterRestrictionUpdateRequestType.Contact, // optional
     idempotencyKey: '' // optional
 });
 ```

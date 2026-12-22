@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMySearch({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '', // optional
     q: '' // optional
 });

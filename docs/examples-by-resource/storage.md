@@ -43,7 +43,7 @@ const result = await storage.assetStore({
     keepArchive: true, // optional
     tags: [], // optional
     unpack: true, // optional
-    visibility: sdk.AssetStoreVisibility.Public // optional
+    visibility: sdk.StoreAssetRequestVisibility.Public // optional
 });
 ```
 
@@ -127,7 +127,7 @@ const result = await storage.assetUpdate({
     folderId: '', // optional
     name: '', // optional
     tags: [], // optional
-    visibility: sdk.AssetStoreVisibility.Public // optional
+    visibility: sdk.AssetUpdateVisibility.Public // optional
 });
 ```
 
@@ -639,7 +639,7 @@ const result = await storage.uploadStore({
     displayName: '', // optional
     folderId: '', // optional
     tags: [], // optional
-    visibility: sdk.UploadStoreVisibility.Public // optional
+    visibility: sdk.CreateUploadRequestVisibility.Public // optional
 });
 ```
 

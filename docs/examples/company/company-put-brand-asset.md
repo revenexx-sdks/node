@@ -10,7 +10,7 @@ const company = new sdk.Company(client);
 
 const result = await company.companyPutBrandAsset({
     key: '',
-    slot: sdk.Slot.LogoLight,
+    slot: sdk.CompanySlot.LogoLight,
     data: '',
     ifMatch: ''
 });

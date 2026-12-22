@@ -41,10 +41,10 @@ const result = await helpTours.helpToursStepsCreate({
     anchor: '',
     title: {},
     tourId: '',
-    advance: sdk.Advance.Next, // optional
+    advance: sdk.HelpStepWriteAdvance.Next, // optional
     body: {}, // optional
     path: '', // optional
-    placement: sdk.Placement.Auto, // optional
+    placement: sdk.HelpStepWritePlacement.Auto, // optional
     position: 1, // optional
     idempotencyKey: '' // optional
 });
@@ -105,11 +105,11 @@ const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursStepsUpdate({
     id: '',
-    advance: sdk.Advance.Next, // optional
+    advance: sdk.HelpStepChangeAdvance.Next, // optional
     anchor: '', // optional
     body: {}, // optional
     path: '', // optional
-    placement: sdk.Placement.Auto, // optional
+    placement: sdk.HelpStepChangePlacement.Auto, // optional
     position: 1, // optional
     title: {}, // optional
     tourId: '', // optional
@@ -132,9 +132,9 @@ const client = new sdk.Client()
 const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
-    status: sdk.HelpArticlesListStatus.Draft, // optional
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    surface: sdk.HelpSurface.Shop, // optional
+    status: sdk.HelpStatus.Draft, // optional
+    audience: sdk.HelpAudience.Everyone, // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -159,13 +159,13 @@ const helpTours = new sdk.HelpTours(client);
 const result = await helpTours.helpToursCreate({
     key: '',
     title: {},
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpTourWriteAudience.Everyone, // optional
     durationSeconds: 1, // optional
     pages: [], // optional
     position: 1, // optional
     startPath: '', // optional
     summary: {}, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpTourWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -225,14 +225,14 @@ const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursUpdate({
     id: '',
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpTourChangeAudience.Everyone, // optional
     durationSeconds: 1, // optional
     key: '', // optional
     pages: [], // optional
     position: 1, // optional
     startPath: '', // optional
     summary: {}, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpTourChangeSurface.Shop, // optional
     title: {}, // optional
     idempotencyKey: '' // optional
 });

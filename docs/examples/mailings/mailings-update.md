@@ -12,7 +12,7 @@ const result = await mailings.mailingsUpdate({
     id: '',
     abTestShare: 1, // optional
     abWaitHours: 1, // optional
-    abWinnerRule: sdk.AbWinnerRule.OpenRate, // optional
+    abWinnerRule: sdk.MailingPatchAbWinnerRule.OpenRate, // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -26,11 +26,11 @@ const result = await mailings.mailingsUpdate({
     sendAt: '2026-01-01T12:00:00Z', // optional
     sender: '', // optional
     senderName: '', // optional
-    starter: sdk.Starter.Blank, // optional
+    starter: sdk.MailingPatchStarter.Blank, // optional
     subject: '', // optional
     subscriptionType: '', // optional
     templateKey: '', // optional
-    timezoneMode: sdk.TimezoneMode.Tenant, // optional
+    timezoneMode: sdk.MailingPatchTimezoneMode.Tenant, // optional
     voucherBatchId: '', // optional
     idempotencyKey: '' // optional
 });

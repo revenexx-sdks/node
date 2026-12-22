@@ -22,7 +22,7 @@ const result = await quotesPricing.quotesPricingAddItem({
     metadata: {}, // optional
     name: '', // optional
     position: 1, // optional
-    priceReason: sdk.PriceReason.Volume, // optional
+    priceReason: sdk.AddItemRequestPriceReason.Volume, // optional
     productId: '', // optional
     quantity: 10, // optional
     quotedPrice: 9.99, // optional

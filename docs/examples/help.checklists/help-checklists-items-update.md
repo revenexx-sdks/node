@@ -11,7 +11,7 @@ const helpChecklists = new sdk.HelpChecklists(client);
 const result = await helpChecklists.helpChecklistsItemsUpdate({
     id: '',
     checklistId: '', // optional
-    doneWhen: sdk.DoneWhen.TourCompleted, // optional
+    doneWhen: sdk.HelpItemChangeDoneWhen.TourCompleted, // optional
     path: '', // optional
     position: 1, // optional
     title: {}, // optional

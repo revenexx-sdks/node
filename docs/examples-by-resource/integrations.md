@@ -218,7 +218,7 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsGetDeadLettersSummary({
-    status: [sdk.IntegrationsListDeadLettersStatus.Pending], // optional
+    status: [sdk.IntegrationsGetDeadLettersSummaryStatus.Pending], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
@@ -283,7 +283,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListNodes({
     namespace: '', // optional
     fields: '', // optional
-    fieldsBody: sdk.Fields.Summary // optional
+    fieldsBody: sdk.IntegrationsListNodesFields.Summary // optional
 });
 ```
 
@@ -392,7 +392,7 @@ const result = await integrations.integrationsCreatePackage({
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.IntegrationsCreatePackageVcsTriggerMode.Push // optional
 });
 ```
 
@@ -459,7 +459,7 @@ const result = await integrations.integrationsUpdatePackage({
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.IntegrationsUpdatePackageVcsTriggerMode.Push // optional
 });
 ```
 
@@ -504,7 +504,7 @@ const result = await integrations.integrationsCreatePackageDeployment({
     packageId: '',
     code: InputFile.fromPath('/path/to/file', 'filename'),
     activate: true, // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.IntegrationsCreatePackageDeploymentReleaseMode.Deploy // optional
 });
 ```
 
@@ -525,7 +525,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsCreatePackageVcsDeployment({
     packageId: '',
     reference: '',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.IntegrationsCreatePackageVcsDeploymentType.Branch,
     activate: true // optional
 });
 ```
@@ -626,16 +626,16 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsListTenantRuns({
-    status: [sdk.IntegrationsListTenantRunsStatus.Pending], // optional
+    status: [sdk.IntegrationsStatus.Pending], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: sdk.TriggerType.Manual, // optional
+    triggerType: sdk.IntegrationsTriggerType.Manual, // optional
     search: '', // optional
-    sort: sdk.Sort.CreatedAt, // optional
-    direction: sdk.Direction.Asc // optional
+    sort: sdk.IntegrationsSort.CreatedAt, // optional
+    direction: sdk.IntegrationsDirection.Asc // optional
 });
 ```
 
@@ -671,16 +671,16 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsGetRunsSummary({
-    status: [sdk.IntegrationsListTenantRunsStatus.Pending], // optional
+    status: [sdk.IntegrationsStatus.Pending], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: sdk.TriggerType.Manual, // optional
+    triggerType: sdk.IntegrationsTriggerType.Manual, // optional
     search: '', // optional
-    sort: sdk.Sort.CreatedAt, // optional
-    direction: sdk.Direction.Asc // optional
+    sort: sdk.IntegrationsSort.CreatedAt, // optional
+    direction: sdk.IntegrationsDirection.Asc // optional
 });
 ```
 
@@ -798,7 +798,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListTemplates({
     include: '', // optional
     slugs: '', // optional
-    includeBody: sdk.Include.Definition, // optional
+    includeBody: sdk.IntegrationsListTemplatesInclude.Definition, // optional
     slugsBody: '' // optional
 });
 ```
@@ -894,12 +894,12 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsCreateWorkflow({
-    blobDefinitionVersion: sdk.BlobDefinitionVersion.V0draft,
+    blobDefinitionVersion: sdk.IntegrationsCreateWorkflowBlobDefinitionVersion.V0draft,
     name: '',
     active: true, // optional
     blob: {}, // optional
     description: '', // optional
-    executionMode: sdk.ExecutionMode.AsyncOnly, // optional
+    executionMode: sdk.IntegrationsCreateWorkflowExecutionMode.AsyncOnly, // optional
     triggers: [] // optional
 });
 ```
@@ -959,8 +959,8 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsUpdateWorkflow({
     id: '',
     active: true,
-    blobDefinitionVersion: sdk.BlobDefinitionVersion.V0draft,
-    executionMode: sdk.ExecutionMode.AsyncOnly,
+    blobDefinitionVersion: sdk.IntegrationsUpdateWorkflowBlobDefinitionVersion.V0draft,
+    executionMode: sdk.IntegrationsUpdateWorkflowExecutionMode.AsyncOnly,
     name: '',
     blob: {}, // optional
     description: '', // optional
@@ -1007,10 +1007,10 @@ const result = await integrations.integrationsListRuns({
     workflowId: '',
     page: 1, // optional
     perPage: 1, // optional
-    status: [sdk.IntegrationsListTenantRunsStatus.Pending], // optional
-    triggerType: sdk.TriggerType.Manual, // optional
-    sort: sdk.Sort.CreatedAt, // optional
-    direction: sdk.Direction.Asc, // optional
+    status: [sdk.IntegrationsStatus.Pending], // optional
+    triggerType: sdk.IntegrationsTriggerType.Manual, // optional
+    sort: sdk.IntegrationsSort.CreatedAt, // optional
+    direction: sdk.IntegrationsDirection.Asc, // optional
     workflowIdQuery: '', // optional
     since: '', // optional
     until: '', // optional
@@ -1201,7 +1201,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListRunSteps({
     workflowId: '',
     runId: '',
-    includePayloads: sdk.IncludePayloads.True // optional
+    includePayloads: sdk.IntegrationsListRunStepsIncludePayloads.True // optional
 });
 ```
 
@@ -1328,7 +1328,7 @@ const result = await integrations.integrationsUpdateTrigger({
     workflowId: '',
     triggerId: '',
     active: true,
-    type: sdk.IntegrationsCreateTriggerType.Manual,
+    type: sdk.IntegrationsUpdateTriggerType.Manual,
     config: {}, // optional
     name: '' // optional
 });

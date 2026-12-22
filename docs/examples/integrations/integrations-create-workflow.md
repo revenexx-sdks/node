@@ -9,12 +9,12 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsCreateWorkflow({
-    blobDefinitionVersion: sdk.BlobDefinitionVersion.V0draft,
+    blobDefinitionVersion: sdk.IntegrationsCreateWorkflowBlobDefinitionVersion.V0draft,
     name: '',
     active: true, // optional
     blob: {}, // optional
     description: '', // optional
-    executionMode: sdk.ExecutionMode.AsyncOnly, // optional
+    executionMode: sdk.IntegrationsCreateWorkflowExecutionMode.AsyncOnly, // optional
     triggers: [] // optional
 });
 ```

@@ -11,7 +11,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListTemplates({
     include: '', // optional
     slugs: '', // optional
-    includeBody: sdk.Include.Definition, // optional
+    includeBody: sdk.IntegrationsListTemplatesInclude.Definition, // optional
     slugsBody: '' // optional
 });
 ```

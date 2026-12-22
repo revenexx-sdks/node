@@ -11,7 +11,7 @@ const procurement = new sdk.Procurement(client);
 const result = await procurement.procurementPurchaseRequestsUpdate({
     id: '',
     billingAddress: {}, // optional
-    budgetBasis: sdk.BudgetBasis.Discounted, // optional
+    budgetBasis: sdk.PurchaseRequestUpdateRequestBudgetBasis.Discounted, // optional
     buyer: {}, // optional
     cartId: '', // optional
     channelId: '', // optional

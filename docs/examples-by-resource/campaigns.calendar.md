@@ -22,6 +22,6 @@ const result = await campaignsCalendar.campaignsCalendarRead({
     status: '', // optional
     ownerId: '', // optional
     campaignId: '', // optional
-    scope: sdk.Scope.All // optional
+    scope: sdk.CampaignsCalendarReadScope.All // optional
 });
 ```

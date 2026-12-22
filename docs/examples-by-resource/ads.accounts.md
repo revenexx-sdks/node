@@ -53,7 +53,7 @@ const adsAccounts = new sdk.AdsAccounts(client);
 const result = await adsAccounts.adsAccountsCreate({
     externalAccountId: '',
     name: '',
-    platform: sdk.Platform.Meta,
+    platform: sdk.AdAccountWritePlatform.Meta,
     clicksTotal: 1, // optional
     connectionRef: '', // optional
     conversionValueTotal: 9.99, // optional
@@ -173,7 +173,7 @@ const result = await adsAccounts.adsAccountsUpdate({
     figuresAt: '2026-01-01T12:00:00Z', // optional
     metadata: null, // optional
     name: '', // optional
-    platform: sdk.Platform.Meta, // optional
+    platform: sdk.AdAccountPatchPlatform.Meta, // optional
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -218,7 +218,7 @@ const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsStatus({
     id: '',
-    status: sdk.Status.Connected,
+    status: sdk.AccountStatusStatus.Connected,
     error: '', // optional
     idempotencyKey: '' // optional
 });

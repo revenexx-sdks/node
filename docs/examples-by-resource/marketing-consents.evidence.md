@@ -19,12 +19,12 @@ const result = await marketingConsentsEvidence.marketingConsentsConsentEventsLis
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.MarketingConsentsChannel.Email, // optional
     addressHash: '', // optional
     kind: sdk.MarketingConsentsConsentEventsListKind.Requested, // optional
     source: sdk.MarketingConsentsConsentEventsListSource.Form, // optional
     sourceRef: '', // optional
-    legalBasis: sdk.MarketingConsentsConsentEventsListLegalBasis.ConsentDoi, // optional
+    legalBasis: sdk.MarketingConsentsLegalBasis.ConsentDoi, // optional
     consentTextId: '', // optional
     campaignRef: '', // optional
     pageUrl: '', // optional
@@ -134,14 +134,14 @@ const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 const result = await marketingConsentsEvidence.marketingConsentsImportsList({
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.MarketingConsentsChannel.Email, // optional
     legalBasis: sdk.MarketingConsentsImportsListLegalBasis.ConsentSingle, // optional
     fileRef: '', // optional
     proofNote: '', // optional
     rows: 1, // optional
     accepted: 1, // optional
     rejected: 1, // optional
-    state: sdk.State.Running, // optional
+    state: sdk.MarketingConsentsImportsListState.Running, // optional
     createdBy: '', // optional
     finishedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
@@ -166,11 +166,11 @@ const client = new sdk.Client()
 const marketingConsentsEvidence = new sdk.MarketingConsentsEvidence(client);
 
 const result = await marketingConsentsEvidence.marketingConsentsImportsCreate({
-    legalBasis: sdk.MarketingConsentsImportsListLegalBasis.ConsentSingle,
+    legalBasis: sdk.ConsentImportRequestLegalBasis.ConsentSingle,
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.ConsentImportRequestChannel.Email, // optional
     fileRef: 'newsletter-export-2026-09.csv', // optional
     idempotencyKey: '' // optional
 });

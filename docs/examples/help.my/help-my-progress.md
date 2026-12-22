@@ -9,13 +9,13 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyProgress({
-    kind: sdk.HelpMyProgressKind.Welcome,
+    kind: sdk.HelpProgressKind.Welcome,
     ref: '',
-    state: sdk.HelpMyProgressState.Started,
+    state: sdk.HelpProgressState.Started,
     acting: true, // optional
     counts: true, // optional
     step: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpProgressSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

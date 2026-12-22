@@ -12,7 +12,7 @@ const result = await pages.pagesSeed({
     actor: {}, // optional
     library: [], // optional
     menus: [], // optional
-    mode: sdk.PagesSeedMode.Fill, // optional
+    mode: sdk.SeedRequestMode.Fill, // optional
     pages: [], // optional
     settings: {}, // optional
     site: sdk.PageSite.Shop, // optional

@@ -36,13 +36,13 @@ const client = new sdk.Client()
 const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementApprovalRulesCreate({
-    condition: sdk.ConditionEnum.Always,
-    effect: sdk.Effect.PendingOrder,
+    condition: sdk.ApprovalRuleCreateRequestCondition.Always,
+    effect: sdk.ApprovalRuleCreateRequestEffect.PendingOrder,
     name: '',
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: sdk.ApproverType.Contact, // optional
+    approverType: sdk.ApprovalRuleCreateRequestApproverType.Contact, // optional
     conditionParameters: {}, // optional
     costCenterId: '', // optional
     effectParameters: {}, // optional
@@ -111,11 +111,11 @@ const result = await procurement.procurementApprovalRulesUpdate({
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: sdk.ApproverType.Contact, // optional
-    condition: sdk.ConditionEnum.Always, // optional
+    approverType: sdk.ApprovalRuleUpdateRequestApproverType.Contact, // optional
+    condition: sdk.ApprovalRuleUpdateRequestCondition.Always, // optional
     conditionParameters: {}, // optional
     costCenterId: '', // optional
-    effect: sdk.Effect.PendingOrder, // optional
+    effect: sdk.ApprovalRuleUpdateRequestEffect.PendingOrder, // optional
     effectParameters: {}, // optional
     metadata: {}, // optional
     name: '', // optional
@@ -495,7 +495,7 @@ const result = await procurement.procurementPurchaseRequestItemsCreate({
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: sdk.ProcurementPurchaseRequestItemsCreateType.Product, // optional
+    type: sdk.PurchaseRequestItemCreateRequestType.Product, // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: {}, // optional
@@ -585,7 +585,7 @@ const result = await procurement.procurementPurchaseRequestItemsUpdate({
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: sdk.ProcurementPurchaseRequestItemsCreateType.Product, // optional
+    type: sdk.PurchaseRequestItemUpdateRequestType.Product, // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: {}, // optional
@@ -632,7 +632,7 @@ const procurement = new sdk.Procurement(client);
 const result = await procurement.procurementPurchaseRequestsImport({
     rows: [],
     dryRun: true, // optional
-    unmatched: sdk.Unmatched.Reject, // optional
+    unmatched: sdk.PurchaseRequestImportRequestUnmatched.Reject, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -693,7 +693,7 @@ const procurement = new sdk.Procurement(client);
 const result = await procurement.procurementPurchaseRequestsUpdate({
     id: '',
     billingAddress: {}, // optional
-    budgetBasis: sdk.BudgetBasis.Discounted, // optional
+    budgetBasis: sdk.PurchaseRequestUpdateRequestBudgetBasis.Discounted, // optional
     buyer: {}, // optional
     cartId: '', // optional
     channelId: '', // optional

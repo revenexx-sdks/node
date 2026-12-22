@@ -9,11 +9,11 @@ const client = new sdk.Client()
 const consentManagerRecords = new sdk.ConsentManagerRecords(client);
 
 const result = await consentManagerRecords.consentManagerRecordsCreate({
-    action: sdk.Action.AcceptAll,
+    action: sdk.ConsentRecordCreateRequestAction.AcceptAll,
     consentId: '',
     locale: 'de',
     policyVersionId: '',
-    surface: sdk.Surface.FirstLayer,
+    surface: sdk.ConsentRecordCreateRequestSurface.FirstLayer,
     clientTs: '2026-01-01T12:00:00Z', // optional
     decisions: {}, // optional
     pagePath: '/produkte/schrauben', // optional

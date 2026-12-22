@@ -10,7 +10,7 @@ const campaigns = new sdk.Campaigns(client);
 
 const result = await campaigns.campaignsCreate({
     name: '',
-    attributionModel: sdk.AttributionModel.FirstTouch, // optional
+    attributionModel: sdk.CampaignWriteAttributionModel.FirstTouch, // optional
     audienceIds: null, // optional
     code: '', // optional
     compareCampaignId: '', // optional
@@ -19,14 +19,14 @@ const result = await campaigns.campaignsCreate({
     endsAt: '2026-01-01T12:00:00Z', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    goalMetric: sdk.GoalMetric.Revenue, // optional
+    goalMetric: sdk.CampaignWriteGoalMetric.Revenue, // optional
     goalValue: 9.99, // optional
     metadata: null, // optional
     ownerId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.CampaignsCreateStatus.Draft, // optional
+    status: sdk.CampaignWriteStatus.Draft, // optional
     tags: null, // optional
     utmCampaign: '', // optional
     idempotencyKey: '' // optional

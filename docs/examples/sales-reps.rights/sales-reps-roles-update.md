@@ -26,7 +26,7 @@ const result = await salesRepsRights.salesRepsRolesUpdate({
     }, // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: sdk.SalesRepsRolesListScope.Own, // optional
+    scope: sdk.SalesRoleUpdateRequestScope.Own, // optional
     title: 'Field sales', // optional
     idempotencyKey: '' // optional
 });

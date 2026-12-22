@@ -111,7 +111,7 @@ const result = await quotesPricing.quotesPricingAddItem({
     metadata: {}, // optional
     name: '', // optional
     position: 1, // optional
-    priceReason: sdk.PriceReason.Volume, // optional
+    priceReason: sdk.AddItemRequestPriceReason.Volume, // optional
     productId: '', // optional
     quantity: 10, // optional
     quotedPrice: 9.99, // optional
@@ -150,7 +150,7 @@ const result = await quotesPricing.quotesPricingItem({
     discountPercent: 8, // optional
     effectiveDiscountPercent: 8, // optional
     leadTimeDays: 1, // optional
-    priceReason: sdk.PriceReason.Volume, // optional
+    priceReason: sdk.PriceItemRequestPriceReason.Volume, // optional
     quantity: 12, // optional
     quotedPrice: 980, // optional
     unitPrice: 980, // optional

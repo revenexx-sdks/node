@@ -23,10 +23,10 @@ const result = await reviews.reviewsCreate({
     productName: '', // optional
     publishedAt: '2026-01-01T12:00:00Z', // optional
     sku: '', // optional
-    source: sdk.ReviewsCreateSource.Admin, // optional
+    source: sdk.ReviewWriteSource.Admin, // optional
     sourceData: {}, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    state: sdk.ReviewsCreateState.Pending, // optional
+    state: sdk.ReviewWriteState.Pending, // optional
     title: '', // optional
     idempotencyKey: '' // optional
 });

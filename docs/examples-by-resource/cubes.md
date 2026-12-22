@@ -45,7 +45,7 @@ const result = await cubes.cubesCreate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.CubesCreateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -111,7 +111,7 @@ const result = await cubes.cubesUpdate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.CubesUpdateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -156,7 +156,7 @@ const result = await cubes.cubesCreateDeployment({
     cubeId: '',
     code: InputFile.fromPath('/path/to/file', 'filename'),
     activate: true, // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.CubesCreateDeploymentReleaseMode.Deploy // optional
 });
 ```
 

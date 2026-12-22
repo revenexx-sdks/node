@@ -10,9 +10,9 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsBlock({
     id: '',
-    reason: sdk.CustomersOrganizationsBlockReason.PaymentOverdue,
+    reason: sdk.OrganizationBlockRequestReason.PaymentOverdue,
     actor: '', // optional
-    kind: sdk.CustomersOrganizationsBlockKind.Order, // optional
+    kind: sdk.OrganizationBlockRequestKind.Order, // optional
     note: '', // optional
     idempotencyKey: '' // optional
 });

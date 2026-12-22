@@ -20,7 +20,7 @@ const result = await adsAccounts.adsAccountsUpdate({
     figuresAt: '2026-01-01T12:00:00Z', // optional
     metadata: null, // optional
     name: '', // optional
-    platform: sdk.Platform.Meta, // optional
+    platform: sdk.AdAccountPatchPlatform.Meta, // optional
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional

@@ -10,7 +10,7 @@ const consentManagerPolicy = new sdk.ConsentManagerPolicy(client);
 
 const result = await consentManagerPolicy.consentManagerBannerUpdate({
     imprintUrl: '/impressum', // optional
-    layout: sdk.Layout.Box, // optional
+    layout: sdk.BannerDraftUpdateRequestLayout.Box, // optional
     privacyUrl: '/datenschutz', // optional
     texts: {}, // optional
     idempotencyKey: '' // optional

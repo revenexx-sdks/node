@@ -18,10 +18,10 @@ const result = await newsAnnouncements.newsAnnouncementsUpdate({
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: sdk.Priority.Normal, // optional
+    priority: sdk.AnnouncementChangePriority.Normal, // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.AnnouncementChangePurpose.Service, // optional
     requiresAck: true, // optional
     title: '', // optional
     translations: {}, // optional

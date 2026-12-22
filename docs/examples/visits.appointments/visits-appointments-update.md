@@ -15,14 +15,14 @@ const result = await visitsAppointments.visitsAppointmentsUpdate({
     contactId: '', // optional
     contactName: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
-    kind: sdk.VisitsAppointmentsListKind.Visit, // optional
+    kind: sdk.AppointmentUpdateKind.Visit, // optional
     note: '', // optional
     organizationId: '', // optional
     owner: '', // optional
     placeLatitude: 9.99, // optional
     placeLongitude: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    state: sdk.VisitsAppointmentsUpdateState.Planned, // optional
+    state: sdk.AppointmentUpdateState.Planned, // optional
     street: '', // optional
     title: '', // optional
     version: 1, // optional

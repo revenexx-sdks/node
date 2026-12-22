@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const pipelineVocabularyValues = new sdk.PipelineVocabularyValues(client);
 
 const result = await pipelineVocabularyValues.pipelineVocabularyValuesList({
-    vocabulary: sdk.Vocabulary.LostReasons // optional
+    vocabulary: sdk.PipelineVocabularyValuesListVocabulary.LostReasons // optional
 });
 ```

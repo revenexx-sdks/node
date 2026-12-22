@@ -11,12 +11,12 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptionsList({
     id: '', // optional
     contactId: '', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.MarketingConsentsChannel.Email, // optional
     address: '', // optional
     addressHash: '', // optional
     subscriptionTypeId: '', // optional
     state: sdk.MarketingConsentsSubscriptionsListState.Pending, // optional
-    legalBasis: sdk.MarketingConsentsConsentEventsListLegalBasis.ConsentDoi, // optional
+    legalBasis: sdk.MarketingConsentsLegalBasis.ConsentDoi, // optional
     consentTextId: '', // optional
     locale: '', // optional
     market: '', // optional

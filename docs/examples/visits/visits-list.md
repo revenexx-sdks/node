@@ -18,7 +18,7 @@ const result = await visits.visitsList({
     purpose: '', // optional
     outcome: '', // optional
     appointmentId: '', // optional
-    reportState: sdk.ReportState.None, // optional
+    reportState: sdk.VisitsListReportState.None, // optional
     visitDate: '2026-01-01' // optional
 });
 ```

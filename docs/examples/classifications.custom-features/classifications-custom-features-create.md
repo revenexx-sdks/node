@@ -13,7 +13,7 @@ const result = await classificationsCustomFeatures.classificationsCustomFeatures
     code: 'X-FINISH',
     system: 'ETIM',
     allowedValues: [], // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesCreateDataType.Select, // optional
     labels: {
         "de": "Leuchte",
         "en": "Luminaire"

@@ -22,7 +22,7 @@ const result = await consentManagerRegistry.consentManagerVendorsList({
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     registryKey: 'googleAnalytics', // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
-    legalBasisOverride: sdk.LegalBasisOverride.Consent, // optional
+    legalBasisOverride: sdk.ConsentManagerVendorsListLegalBasisOverride.Consent, // optional
     catalogKey: 'google-analytics', // optional
     catalogVersion: '2026.10.1', // optional
     position: 1, // optional

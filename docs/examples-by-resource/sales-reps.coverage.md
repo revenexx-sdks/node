@@ -62,7 +62,7 @@ const result = await salesRepsCoverage.salesRepsAssignmentRolesCreate({
         "en": "Field sales"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AssignmentRoleCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -157,7 +157,7 @@ const result = await salesRepsCoverage.salesRepsAssignmentRolesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Field sales', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AssignmentRoleUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

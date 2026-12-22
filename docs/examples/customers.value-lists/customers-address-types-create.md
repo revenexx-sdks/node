@@ -23,7 +23,7 @@ const result = await customersValueLists.customersAddressTypesCreate({
         "en": "Shipping address"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AddressTypeRowCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

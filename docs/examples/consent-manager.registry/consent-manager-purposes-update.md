@@ -13,10 +13,10 @@ const result = await consentManagerRegistry.consentManagerPurposesUpdate({
     code: 'statistics', // optional
     createdAt: '', // optional
     description: null, // optional
-    googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
+    googleSignals: [sdk.PurposeUpdateRequestGoogleSignals.AnalyticsStorage], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasis: sdk.LegalBasis.Consent, // optional
+    legalBasis: sdk.PurposeUpdateRequestLegalBasis.Consent, // optional
     name: {
         "de": "Statistik",
         "en": "Statistics"

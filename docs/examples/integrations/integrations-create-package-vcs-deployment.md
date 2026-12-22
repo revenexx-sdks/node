@@ -11,7 +11,7 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsCreatePackageVcsDeployment({
     packageId: '',
     reference: '',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.IntegrationsCreatePackageVcsDeploymentType.Branch,
     activate: true // optional
 });
 ```

@@ -10,7 +10,7 @@ const search = new sdk.Search(client);
 
 const result = await search.searchEvents({
     collection: '',
-    type: sdk.SearchEventsType.Click,
+    type: sdk.EventRequestType.Click,
     docId: '', // optional
     position: 1, // optional
     q: '', // optional

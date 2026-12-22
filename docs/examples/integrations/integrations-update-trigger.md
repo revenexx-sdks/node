@@ -12,7 +12,7 @@ const result = await integrations.integrationsUpdateTrigger({
     workflowId: '',
     triggerId: '',
     active: true,
-    type: sdk.IntegrationsCreateTriggerType.Manual,
+    type: sdk.IntegrationsUpdateTriggerType.Manual,
     config: {}, // optional
     name: '' // optional
 });

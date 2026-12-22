@@ -15,10 +15,10 @@ const result = await audiences.audiencesUpdate({
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    kind: sdk.Kind.Active, // optional
+    kind: sdk.AudiencePatchKind.Active, // optional
     labels: null, // optional
     metadata: null, // optional
-    ruleMatch: sdk.RuleMatch.All, // optional
+    ruleMatch: sdk.AudiencePatchRuleMatch.All, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional

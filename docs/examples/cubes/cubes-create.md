@@ -18,6 +18,6 @@ const result = await cubes.cubesCreate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.CubesCreateVcsTriggerMode.Push // optional
 });
 ```

@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsGetDeadLettersSummary({
-    status: [sdk.IntegrationsListDeadLettersStatus.Pending], // optional
+    status: [sdk.IntegrationsGetDeadLettersSummaryStatus.Pending], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional

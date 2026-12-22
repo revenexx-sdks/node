@@ -10,13 +10,13 @@ const helpArticles = new sdk.HelpArticles(client);
 
 const result = await helpArticles.helpArticlesUpdate({
     id: '',
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpArticleChangeAudience.Everyone, // optional
     body: {}, // optional
     key: '', // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpArticleChangeSurface.Shop, // optional
     title: {}, // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional

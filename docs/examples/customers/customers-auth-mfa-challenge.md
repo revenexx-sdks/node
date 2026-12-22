@@ -10,7 +10,7 @@ const customers = new sdk.Customers(client);
 
 const result = await customers.customersAuthMfaChallenge({
     sessionSecret: '',
-    factor: sdk.Factor.Email, // optional
+    factor: sdk.AuthMfaChallengeRequestFactor.Email, // optional
     idempotencyKey: '' // optional
 });
 ```

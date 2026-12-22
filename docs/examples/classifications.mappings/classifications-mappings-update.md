@@ -11,7 +11,7 @@ const classificationsMappings = new sdk.ClassificationsMappings(client);
 const result = await classificationsMappings.classificationsMappingsUpdate({
     id: '',
     note: '', // optional
-    relation: sdk.Relation.Exact, // optional
+    relation: sdk.ClassificationsMappingsUpdateRelation.Exact, // optional
     idempotencyKey: '' // optional
 });
 ```

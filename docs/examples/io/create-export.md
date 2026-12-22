@@ -12,7 +12,7 @@ const result = await io.createExport({
     app: '',
     entity: '',
     vendor: '',
-    format: sdk.Format.Csv, // optional
+    format: sdk.CreateExportFormat.Csv, // optional
     profileId: '' // optional
 });
 ```

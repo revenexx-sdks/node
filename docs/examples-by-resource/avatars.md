@@ -15,7 +15,7 @@ const client = new sdk.Client()
 const avatars = new sdk.Avatars(client);
 
 const result = await avatars.avatarsGetBrowser({
-    code: sdk.Code.Aa,
+    code: sdk.AvatarsGetBrowserCode.Aa,
     width: 1, // optional
     height: 1, // optional
     quality: 1 // optional
@@ -151,20 +151,20 @@ const result = await avatars.avatarsGetScreenshot({
     viewportWidth: 1, // optional
     viewportHeight: 1, // optional
     scale: 1, // optional
-    theme: sdk.Theme.Light, // optional
+    theme: sdk.AvatarsGetScreenshotTheme.Light, // optional
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15', // optional
     fullpage: true, // optional
     locale: 'en-US', // optional
-    timezone: sdk.Timezone.AfricaAbidjan, // optional
+    timezone: sdk.AvatarsGetScreenshotTimezone.AfricaAbidjan, // optional
     latitude: 9.99, // optional
     longitude: 9.99, // optional
     accuracy: 9.99, // optional
     touch: true, // optional
-    permissions: [sdk.Permissions.Geolocation], // optional
+    permissions: [sdk.AvatarsGetScreenshotPermissions.Geolocation], // optional
     sleep: 1, // optional
     width: 1, // optional
     height: 1, // optional
     quality: 1, // optional
-    output: sdk.Output.Jpg // optional
+    output: sdk.AvatarsGetScreenshotOutput.Jpg // optional
 });
 ```

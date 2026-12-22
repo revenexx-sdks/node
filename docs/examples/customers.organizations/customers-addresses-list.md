@@ -31,11 +31,11 @@ const result = await customersOrganizations.customersAddressesList({
     streetName: 'Musterstraße', // optional
     houseNumber: '12', // optional
     houseNumberAddition: 'a', // optional
-    deliveryPointType: sdk.DeliveryPointType.Street, // optional
+    deliveryPointType: sdk.CustomersAddressesListDeliveryPointType.Street, // optional
     deliveryPointId: '123', // optional
     languageCode: 'ja', // optional
     script: 'Jpan', // optional
-    validationStatus: sdk.ValidationStatus.Unchecked, // optional
+    validationStatus: sdk.CustomersAddressesListValidationStatus.Unchecked, // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     isDefault: true, // optional

@@ -36,11 +36,11 @@ const client = new sdk.Client()
 const sites = new sdk.Sites(client);
 
 const result = await sites.sitesCreate({
-    buildRuntime: sdk.BuildRuntime.Node18_0,
-    framework: sdk.Framework.Analog,
+    buildRuntime: sdk.SitesCreateBuildRuntime.Node18_0,
+    framework: sdk.SitesCreateFramework.Analog,
     name: '',
     siteId: '',
-    adapter: sdk.Adapter.Static, // optional
+    adapter: sdk.SitesCreateAdapter.Static, // optional
     buildCommand: 'npm run build', // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
@@ -55,7 +55,7 @@ const result = await sites.sitesCreate({
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.SitesCreateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -147,11 +147,11 @@ const sites = new sdk.Sites(client);
 
 const result = await sites.sitesUpdate({
     siteId: '',
-    framework: sdk.Framework.Analog,
+    framework: sdk.SitesUpdateFramework.Analog,
     name: '',
-    adapter: sdk.Adapter.Static, // optional
+    adapter: sdk.SitesUpdateAdapter.Static, // optional
     buildCommand: 'npm run build', // optional
-    buildRuntime: sdk.BuildRuntime.Node18_0, // optional
+    buildRuntime: sdk.SitesUpdateBuildRuntime.Node18_0, // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
     installCommand: 'npm install', // optional
@@ -165,7 +165,7 @@ const result = await sites.sitesUpdate({
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.SitesUpdateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -233,7 +233,7 @@ const result = await sites.sitesCreateDeployment({
     buildCommand: '', // optional
     installCommand: '', // optional
     outputDirectory: '', // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.SitesCreateDeploymentReleaseMode.Deploy // optional
 });
 ```
 
@@ -277,7 +277,7 @@ const result = await sites.sitesCreateTemplateDeployment({
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.SitesCreateTemplateDeploymentType.Branch,
     activate: true // optional
 });
 ```
@@ -299,7 +299,7 @@ const sites = new sdk.Sites(client);
 const result = await sites.sitesCreateVcsDeployment({
     siteId: '',
     reference: 'main',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.SitesCreateVcsDeploymentType.Branch,
     activate: true // optional
 });
 ```
@@ -361,7 +361,7 @@ const sites = new sdk.Sites(client);
 const result = await sites.sitesGetDeploymentDownload({
     siteId: '',
     deploymentId: '',
-    type: sdk.AppsGetDeploymentDownloadType.Source // optional
+    type: sdk.SitesGetDeploymentDownloadType.Source // optional
 });
 ```
 

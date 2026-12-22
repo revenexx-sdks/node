@@ -12,7 +12,7 @@ const result = await productsCategories.productsCategoriesList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: sdk.ProductsListTrashed.Only, // optional
+    trashed: sdk.ProductsTrashed.Only, // optional
     id: '', // optional
     code: 'cordless_drills', // optional
     parentId: '', // optional

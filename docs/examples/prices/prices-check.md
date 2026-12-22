@@ -13,7 +13,7 @@ const result = await prices.pricesCheck({
     channelId: '', // optional
     contactId: '', // optional
     currency: 'EUR', // optional
-    lang: sdk.Lang.De, // optional
+    lang: sdk.PriceCheckRequestLang.De, // optional
     market: 'de', // optional
     organizationId: '', // optional
     productId: '', // optional

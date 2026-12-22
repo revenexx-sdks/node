@@ -11,7 +11,7 @@ const campaigns = new sdk.Campaigns(client);
 const result = await campaigns.campaignsAttach({
     id: '',
     adCampaignLinkId: '', // optional
-    assetApp: sdk.AssetApp.Promotions, // optional
+    assetApp: sdk.CampaignAttachRequestAssetApp.Promotions, // optional
     assetEntity: '', // optional
     assetId: '', // optional
     formId: '', // optional

@@ -14,10 +14,10 @@ const result = await io.createImport({
     objectKey: '',
     vendor: '',
     dryRun: true, // optional
-    format: sdk.Format.Csv, // optional
+    format: sdk.CreateImportFormat.Csv, // optional
     keys: [], // optional
     maxRejects: 1, // optional
-    mode: sdk.Mode.Upsert, // optional
+    mode: sdk.CreateImportMode.Upsert, // optional
     profileId: '', // optional
     target: sdk.CreateImportTarget.Live // optional
 });

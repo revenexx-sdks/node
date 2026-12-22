@@ -68,7 +68,7 @@ const result = await journeys.journeysCreate({
     reenrolGapDays: 1, // optional
     steps: [], // optional
     triggerConfig: null, // optional
-    triggerKind: sdk.TriggerKind.Event, // optional
+    triggerKind: sdk.JourneyWriteTriggerKind.Event, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -175,7 +175,7 @@ const result = await journeys.journeysUpdate({
     reenrol: true, // optional
     reenrolGapDays: 1, // optional
     triggerConfig: null, // optional
-    triggerKind: sdk.TriggerKind.Event, // optional
+    triggerKind: sdk.JourneyPatchTriggerKind.Event, // optional
     idempotencyKey: '' // optional
 });
 ```

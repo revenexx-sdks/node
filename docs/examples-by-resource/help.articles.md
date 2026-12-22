@@ -15,9 +15,9 @@ const client = new sdk.Client()
 const helpArticles = new sdk.HelpArticles(client);
 
 const result = await helpArticles.helpArticlesList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
-    status: sdk.HelpArticlesListStatus.Draft, // optional
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    surface: sdk.HelpSurface.Shop, // optional
+    status: sdk.HelpStatus.Draft, // optional
+    audience: sdk.HelpAudience.Everyone, // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -42,12 +42,12 @@ const helpArticles = new sdk.HelpArticles(client);
 const result = await helpArticles.helpArticlesCreate({
     key: '',
     title: {},
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpArticleWriteAudience.Everyone, // optional
     body: {}, // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpArticleWriteSurface.Shop, // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional
 });
@@ -108,13 +108,13 @@ const helpArticles = new sdk.HelpArticles(client);
 
 const result = await helpArticles.helpArticlesUpdate({
     id: '',
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpArticleChangeAudience.Everyone, // optional
     body: {}, // optional
     key: '', // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpArticleChangeSurface.Shop, // optional
     title: {}, // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional

@@ -95,7 +95,7 @@ const result = await consentManagerRegistry.consentManagerCookiesCreate({
     }, // optional
     host: 'first-party', // optional
     id: '', // optional
-    kind: sdk.ConsentManagerCookiesListKind.Cookie, // optional
+    kind: sdk.CookieCreateRequestKind.Cookie, // optional
     position: 1, // optional
     updatedAt: '', // optional
     idempotencyKey: '' // optional
@@ -165,7 +165,7 @@ const result = await consentManagerRegistry.consentManagerCookiesUpdate({
     }, // optional
     host: 'first-party', // optional
     idBody: '', // optional
-    kind: sdk.ConsentManagerCookiesListKind.Cookie, // optional
+    kind: sdk.CookieUpdateRequestKind.Cookie, // optional
     name: '_ga', // optional
     position: 1, // optional
     updatedAt: '', // optional
@@ -211,7 +211,7 @@ const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 const result = await consentManagerRegistry.consentManagerPurposesList({
     id: '', // optional
     code: 'statistics', // optional
-    legalBasis: sdk.LegalBasis.Consent, // optional
+    legalBasis: sdk.ConsentManagerPurposesListLegalBasis.Consent, // optional
     position: 1, // optional
     isActive: true, // optional
     isSystem: true, // optional
@@ -239,14 +239,14 @@ const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 
 const result = await consentManagerRegistry.consentManagerPurposesCreate({
     code: 'statistics',
-    legalBasis: sdk.LegalBasis.Consent,
+    legalBasis: sdk.PurposeCreateRequestLegalBasis.Consent,
     name: {
         "de": "Statistik",
         "en": "Statistics"
     },
     createdAt: '', // optional
     description: null, // optional
-    googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
+    googleSignals: [sdk.PurposeCreateRequestGoogleSignals.AnalyticsStorage], // optional
     id: '', // optional
     isActive: true, // optional
     position: 1, // optional
@@ -313,10 +313,10 @@ const result = await consentManagerRegistry.consentManagerPurposesUpdate({
     code: 'statistics', // optional
     createdAt: '', // optional
     description: null, // optional
-    googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
+    googleSignals: [sdk.PurposeUpdateRequestGoogleSignals.AnalyticsStorage], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasis: sdk.LegalBasis.Consent, // optional
+    legalBasis: sdk.PurposeUpdateRequestLegalBasis.Consent, // optional
     name: {
         "de": "Statistik",
         "en": "Statistics"
@@ -355,7 +355,7 @@ const result = await consentManagerRegistry.consentManagerVendorsList({
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     registryKey: 'googleAnalytics', // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
-    legalBasisOverride: sdk.LegalBasisOverride.Consent, // optional
+    legalBasisOverride: sdk.ConsentManagerVendorsListLegalBasisOverride.Consent, // optional
     catalogKey: 'google-analytics', // optional
     catalogVersion: '2026.10.1', // optional
     position: 1, // optional
@@ -398,7 +398,7 @@ const result = await consentManagerRegistry.consentManagerVendorsCreate({
     hosts: ["www.google-analytics.com"], // optional
     id: '', // optional
     isActive: true, // optional
-    legalBasisOverride: sdk.LegalBasisOverride.LegitimateInterest, // optional
+    legalBasisOverride: sdk.VendorCreateRequestLegalBasisOverride.LegitimateInterest, // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
@@ -481,7 +481,7 @@ const result = await consentManagerRegistry.consentManagerVendorsUpdate({
     hosts: ["www.google-analytics.com"], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasisOverride: sdk.LegalBasisOverride.LegitimateInterest, // optional
+    legalBasisOverride: sdk.VendorUpdateRequestLegalBasisOverride.LegitimateInterest, // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     name: 'Google Analytics 4', // optional
     position: 1, // optional

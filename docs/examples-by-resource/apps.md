@@ -38,7 +38,7 @@ const apps = new sdk.Apps(client);
 const result = await apps.appsCreate({
     functionId: '',
     name: '',
-    runtime: sdk.Runtime.Node18_0,
+    runtime: sdk.AppsCreateRuntime.Node18_0,
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -51,11 +51,11 @@ const result = await apps.appsCreate({
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [sdk.Scopes.SessionsWrite], // optional
+    scopes: [sdk.AppsCreateScopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.AppsCreateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -170,8 +170,8 @@ const client = new sdk.Client()
 const apps = new sdk.Apps(client);
 
 const result = await apps.appsListTemplates({
-    runtimes: [sdk.Runtimes.Node18_0], // optional
-    useCases: [sdk.UseCases.Starter], // optional
+    runtimes: [sdk.AppsListTemplatesRuntimes.Node18_0], // optional
+    useCases: [sdk.AppsListTemplatesUseCases.Starter], // optional
     limit: 1, // optional
     offset: 1, // optional
     total: true // optional
@@ -212,7 +212,7 @@ const client = new sdk.Client()
 const apps = new sdk.Apps(client);
 
 const result = await apps.appsListUsage({
-    range: sdk.Range._24h // optional
+    range: sdk.AppsRange._24h // optional
 });
 ```
 
@@ -282,13 +282,13 @@ const result = await apps.appsUpdate({
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: sdk.Runtime.Node18_0, // optional
+    runtime: sdk.AppsUpdateRuntime.Node18_0, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [sdk.Scopes.SessionsWrite], // optional
+    scopes: [sdk.AppsUpdateScopes.SessionsWrite], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.AppsUpdateVcsTriggerMode.Push // optional
 });
 ```
 
@@ -355,7 +355,7 @@ const result = await apps.appsCreateDeployment({
     code: InputFile.fromPath('/path/to/file', 'filename'),
     commands: '', // optional
     entrypoint: '', // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.AppsCreateDeploymentReleaseMode.Deploy // optional
 });
 ```
 
@@ -400,7 +400,7 @@ const result = await apps.appsCreateTemplateDeployment({
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: sdk.Type.Commit,
+    type: sdk.AppsCreateTemplateDeploymentType.Commit,
     activate: true // optional
 });
 ```
@@ -548,7 +548,7 @@ const result = await apps.appsCreateExecution({
     async: true, // optional
     body: '', // optional
     headers: {}, // optional
-    method: sdk.Method.GET, // optional
+    method: sdk.AppsCreateExecutionMethod.GET, // optional
     path: '/', // optional
     scheduledAt: '' // optional
 });
@@ -707,7 +707,7 @@ const apps = new sdk.Apps(client);
 
 const result = await apps.appsGetUsage({
     functionId: '',
-    range: sdk.Range._24h // optional
+    range: sdk.AppsRange._24h // optional
 });
 ```
 

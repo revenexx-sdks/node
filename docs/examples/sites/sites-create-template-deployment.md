@@ -14,7 +14,7 @@ const result = await sites.sitesCreateTemplateDeployment({
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.SitesCreateTemplateDeploymentType.Branch,
     activate: true // optional
 });
 ```

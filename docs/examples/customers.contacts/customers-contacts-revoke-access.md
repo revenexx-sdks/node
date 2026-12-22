@@ -10,7 +10,7 @@ const customersContacts = new sdk.CustomersContacts(client);
 
 const result = await customersContacts.customersContactsRevokeAccess({
     contactId: '',
-    reason: sdk.Reason.LeftCompany,
+    reason: sdk.ContactRevokeAccessRequestReason.LeftCompany,
     actor: '', // optional
     note: '', // optional
     idempotencyKey: '' // optional

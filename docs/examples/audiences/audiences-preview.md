@@ -10,7 +10,7 @@ const audiences = new sdk.Audiences(client);
 
 const result = await audiences.audiencesPreview({
     id: '',
-    ruleMatch: sdk.RuleMatch.All, // optional
+    ruleMatch: sdk.AudiencePreviewRequestRuleMatch.All, // optional
     rules: [], // optional
     idempotencyKey: '' // optional
 });

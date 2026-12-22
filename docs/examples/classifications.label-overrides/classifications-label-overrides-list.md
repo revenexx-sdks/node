@@ -11,7 +11,7 @@ const classificationsLabelOverrides = new sdk.ClassificationsLabelOverrides(clie
 const result = await classificationsLabelOverrides.classificationsLabelOverridesList({
     id: '', // optional
     system: '', // optional
-    kind: sdk.ClassificationsHiddenListKind.Class, // optional
+    kind: sdk.ClassificationsLabelOverridesListKind.Class, // optional
     code: '', // optional
     note: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional

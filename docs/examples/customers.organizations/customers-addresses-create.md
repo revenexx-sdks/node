@@ -22,7 +22,7 @@ const result = await customersOrganizations.customersAddressesCreate({
     countryCode: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: sdk.DeliveryPointType.Packstation, // optional
+    deliveryPointType: sdk.AddressCreateRequestDeliveryPointType.Packstation, // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -50,7 +50,7 @@ const result = await customersOrganizations.customersAddressesCreate({
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: sdk.ValidationStatus.Unchecked, // optional
+    validationStatus: sdk.AddressCreateRequestValidationStatus.Unchecked, // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 });

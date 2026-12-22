@@ -13,7 +13,7 @@ const result = await forms.formsSubmissionsPrune({
     formSlug: 'contact', // optional
     isPreview: true, // optional
     olderThanDays: 1, // optional
-    status: sdk.FormsSubmissionsPruneStatus.New, // optional
+    status: sdk.FormSubmissionPruneRequestStatus.New, // optional
     idempotencyKey: '' // optional
 });
 ```

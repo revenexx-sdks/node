@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const company = new sdk.Company(client);
 
 const result = await company.companyListRevisions({
-    entity: sdk.Entity.LegalEntity, // optional
+    entity: sdk.CompanyListRevisionsEntity.LegalEntity, // optional
     key: '', // optional
     before: 1 // optional
 });

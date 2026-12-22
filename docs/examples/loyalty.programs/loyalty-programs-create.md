@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const loyaltyPrograms = new sdk.LoyaltyPrograms(client);
 
 const result = await loyaltyPrograms.loyaltyProgramsCreate({
-    kind: sdk.LoyaltyProgramsCreateKind.Points,
+    kind: sdk.LoyaltyProgramWriteKind.Points,
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
@@ -18,9 +18,9 @@ const result = await loyaltyPrograms.loyaltyProgramsCreate({
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: sdk.Holder.Contact, // optional
+    holder: sdk.LoyaltyProgramWriteHolder.Contact, // optional
     metadata: null, // optional
-    period: sdk.Period.CalendarYear, // optional
+    period: sdk.LoyaltyProgramWritePeriod.CalendarYear, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional

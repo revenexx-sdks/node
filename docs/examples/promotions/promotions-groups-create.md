@@ -14,7 +14,7 @@ const result = await promotions.promotionsGroupsCreate({
     active: true, // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
+    mode: sdk.StackingGroupWriteMode.Stack, // optional
     parentId: '', // optional
     position: 1, // optional
     idempotencyKey: '' // optional

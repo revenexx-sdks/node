@@ -13,7 +13,7 @@ const result = await apps.appsCreateExecution({
     async: true, // optional
     body: '', // optional
     headers: {}, // optional
-    method: sdk.Method.GET, // optional
+    method: sdk.AppsCreateExecutionMethod.GET, // optional
     path: '/', // optional
     scheduledAt: '' // optional
 });

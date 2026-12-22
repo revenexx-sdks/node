@@ -18,7 +18,7 @@ const result = await promotions.promotionsCreate({
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: sdk.ConditionMatch.All, // optional
+    conditionMatch: sdk.PromotionWriteConditionMatch.All, // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -38,16 +38,16 @@ const result = await promotions.promotionsCreate({
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: sdk.Reach.Automatic, // optional
+    reach: sdk.PromotionWriteReach.Automatic, // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: sdk.RecurrenceKind.None, // optional
+    recurrenceKind: sdk.PromotionWriteRecurrenceKind.None, // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: sdk.ReturnBehaviour.ReverseProportionally, // optional
+    returnBehaviour: sdk.PromotionWriteReturnBehaviour.ReverseProportionally, // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.PromotionsCreateStatus.Draft, // optional
+    status: sdk.PromotionWriteStatus.Draft, // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional

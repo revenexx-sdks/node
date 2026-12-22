@@ -19,7 +19,7 @@ const result = await consentManagerRegistry.consentManagerCookiesCreate({
     }, // optional
     host: 'first-party', // optional
     id: '', // optional
-    kind: sdk.ConsentManagerCookiesListKind.Cookie, // optional
+    kind: sdk.CookieCreateRequestKind.Cookie, // optional
     position: 1, // optional
     updatedAt: '', // optional
     idempotencyKey: '' // optional

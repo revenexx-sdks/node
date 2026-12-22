@@ -13,7 +13,7 @@ const result = await classificationsCustomFeatures.classificationsCustomFeatures
     system: '', // optional
     classCode: '', // optional
     code: '', // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesListDataType.Select, // optional
     unit: '', // optional
     unitSymbol: '', // optional
     origin: sdk.ClassificationsCustomFeaturesListOrigin.Own, // optional

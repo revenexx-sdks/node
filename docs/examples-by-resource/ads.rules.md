@@ -45,14 +45,14 @@ const adsRules = new sdk.AdsRules(client);
 
 const result = await adsRules.adsRulesCreate({
     adAccountId: '',
-    event: sdk.Event.OrderPlaced,
+    event: sdk.ConversionRuleWriteEvent.OrderPlaced,
     name: '',
     active: true, // optional
     consentPurpose: '', // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: sdk.ValueSource.OrderNet, // optional
+    valueSource: sdk.ConversionRuleWriteValueSource.OrderNet, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -115,12 +115,12 @@ const result = await adsRules.adsRulesUpdate({
     active: true, // optional
     adAccountId: '', // optional
     consentPurpose: '', // optional
-    event: sdk.Event.OrderPlaced, // optional
+    event: sdk.ConversionRulePatchEvent.OrderPlaced, // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: sdk.ValueSource.OrderNet, // optional
+    valueSource: sdk.ConversionRulePatchValueSource.OrderNet, // optional
     idempotencyKey: '' // optional
 });
 ```

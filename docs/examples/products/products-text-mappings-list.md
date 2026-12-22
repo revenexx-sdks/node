@@ -22,7 +22,7 @@ const result = await products.productsTextMappingsList({
     valueCode: 'EV000154', // optional
     featureLabel: '{}', // optional
     valueLabel: '{}', // optional
-    applyState: sdk.ApplyState.Pending, // optional
+    applyState: sdk.ProductsTextMappingsListApplyState.Pending, // optional
     applyCursor: '', // optional
     appliedProducts: 1, // optional
     appliedAt: '2026-01-01T12:00:00Z', // optional

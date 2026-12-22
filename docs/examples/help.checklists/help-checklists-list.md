@@ -9,8 +9,8 @@ const client = new sdk.Client()
 const helpChecklists = new sdk.HelpChecklists(client);
 
 const result = await helpChecklists.helpChecklistsList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
-    status: sdk.HelpArticlesListStatus.Draft, // optional
+    surface: sdk.HelpSurface.Shop, // optional
+    status: sdk.HelpStatus.Draft, // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional

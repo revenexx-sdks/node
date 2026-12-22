@@ -17,7 +17,7 @@ const result = await messaging.templateUpdate({
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: sdk.MessageClass.Transactional, // optional
+    messageClass: sdk.TemplateUpdateMessageClass.Transactional, // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -25,6 +25,6 @@ const result = await messaging.templateUpdate({
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: sdk.WhatsappCategory.Marketing // optional
+    whatsappCategory: sdk.TemplateUpdateWhatsappCategory.Marketing // optional
 });
 ```

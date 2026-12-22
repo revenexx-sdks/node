@@ -15,6 +15,6 @@ const result = await apps.appsCreateDeployment({
     code: InputFile.fromPath('/path/to/file', 'filename'),
     commands: '', // optional
     entrypoint: '', // optional
-    releaseMode: sdk.ReleaseMode.Deploy // optional
+    releaseMode: sdk.AppsCreateDeploymentReleaseMode.Deploy // optional
 });
 ```

@@ -10,7 +10,7 @@ const classificationsHidden = new sdk.ClassificationsHidden(client);
 
 const result = await classificationsHidden.classificationsHiddenCreate({
     code: 'EV000081',
-    kind: sdk.ClassificationsHiddenListKind.Class,
+    kind: sdk.ClassificationsHiddenCreateKind.Class,
     system: 'ETIM',
     classCode: '', // optional
     featureCode: '', // optional

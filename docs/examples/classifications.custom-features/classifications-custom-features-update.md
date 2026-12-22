@@ -11,7 +11,7 @@ const classificationsCustomFeatures = new sdk.ClassificationsCustomFeatures(clie
 const result = await classificationsCustomFeatures.classificationsCustomFeaturesUpdate({
     id: '',
     allowedValues: [], // optional
-    dataType: sdk.DataType.Select, // optional
+    dataType: sdk.ClassificationsCustomFeaturesUpdateDataType.Select, // optional
     labels: {
         "de": "Leuchte",
         "en": "Luminaire"

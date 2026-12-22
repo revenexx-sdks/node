@@ -23,7 +23,7 @@ const result = await pages.pagesMenusUpdate({
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    site: sdk.Site.Shop, // optional
+    site: sdk.MenuUpdateRequestSite.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

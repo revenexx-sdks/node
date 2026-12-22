@@ -9,6 +9,6 @@ const client = new sdk.Client()
 const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsExpected({
-    surface: sdk.HelpAnchorsListSurface.Shop // optional
+    surface: sdk.HelpSurface.Shop // optional
 });
 ```

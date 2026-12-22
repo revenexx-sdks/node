@@ -37,7 +37,7 @@ const result = await procurement.procurementPurchaseRequestItemsUpdate({
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: sdk.ProcurementPurchaseRequestItemsCreateType.Product, // optional
+    type: sdk.PurchaseRequestItemUpdateRequestType.Product, // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: {}, // optional

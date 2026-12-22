@@ -15,9 +15,9 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyGet({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '', // optional
-    acting: sdk.Acting._0 // optional
+    acting: sdk.HelpMyGetActing._0 // optional
 });
 ```
 
@@ -37,7 +37,7 @@ const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyArticle({
     key: '',
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '' // optional
 });
 ```
@@ -57,13 +57,13 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyProgress({
-    kind: sdk.HelpMyProgressKind.Welcome,
+    kind: sdk.HelpProgressKind.Welcome,
     ref: '',
-    state: sdk.HelpMyProgressState.Started,
+    state: sdk.HelpProgressState.Started,
     acting: true, // optional
     counts: true, // optional
     step: 1, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpProgressSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -84,7 +84,7 @@ const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyTour({
     key: '',
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '', // optional
     preview: '' // optional
 });
@@ -105,7 +105,7 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMySearch({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '', // optional
     q: '' // optional
 });

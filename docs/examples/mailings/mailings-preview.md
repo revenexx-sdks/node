@@ -11,7 +11,7 @@ const mailings = new sdk.Mailings(client);
 const result = await mailings.mailingsPreview({
     id: '',
     contactId: '', // optional
-    device: sdk.Device.Desktop, // optional
+    device: sdk.MailingPreviewRequestDevice.Desktop, // optional
     email: '', // optional
     firstName: '', // optional
     lastName: '', // optional

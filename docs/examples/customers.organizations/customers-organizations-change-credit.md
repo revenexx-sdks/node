@@ -10,9 +10,9 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsChangeCredit({
     id: '',
-    reason: sdk.CustomersOrganizationsChangeCreditReason.RatingChanged,
+    reason: sdk.OrganizationChangeCreditRequestReason.RatingChanged,
     creditLimit: 9.99, // optional
-    creditLimitMode: sdk.CreditLimitMode.Unset, // optional
+    creditLimitMode: sdk.OrganizationChangeCreditRequestCreditLimitMode.Unset, // optional
     note: '', // optional
     idempotencyKey: '' // optional
 });

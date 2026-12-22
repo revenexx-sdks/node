@@ -10,14 +10,14 @@ const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursUpdate({
     id: '',
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpTourChangeAudience.Everyone, // optional
     durationSeconds: 1, // optional
     key: '', // optional
     pages: [], // optional
     position: 1, // optional
     startPath: '', // optional
     summary: {}, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpTourChangeSurface.Shop, // optional
     title: {}, // optional
     idempotencyKey: '' // optional
 });

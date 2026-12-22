@@ -10,7 +10,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsPreferencesLinks({
     recipients: [],
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.PreferenceLinksRequestChannel.Email, // optional
     idempotencyKey: '' // optional
 });
 ```

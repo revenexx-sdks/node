@@ -12,7 +12,7 @@ const result = await costCenters.costCentersUpdate({
     id: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: sdk.BudgetType.Monetary, // optional
+    budgetType: sdk.CostCenterUpdateRequestBudgetType.Monetary, // optional
     code: '', // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional

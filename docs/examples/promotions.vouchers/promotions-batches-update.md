@@ -17,7 +17,7 @@ const result = await promotionsVouchers.promotionsBatchesUpdate({
     promotionId: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: sdk.PromotionsBatchesCreateStatus.Active, // optional
+    status: sdk.VoucherBatchPatchStatus.Active, // optional
     idempotencyKey: '' // optional
 });
 ```

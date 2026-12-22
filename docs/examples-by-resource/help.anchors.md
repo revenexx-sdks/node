@@ -15,7 +15,7 @@ const client = new sdk.Client()
 const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     state: sdk.HelpAnchorsListState.Unknown, // optional
     name: '', // optional
     limit: 1, // optional
@@ -40,7 +40,7 @@ const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsCreate({
     name: '',
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpAnchorWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -60,7 +60,7 @@ const client = new sdk.Client()
 const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsExpected({
-    surface: sdk.HelpAnchorsListSurface.Shop // optional
+    surface: sdk.HelpSurface.Shop // optional
 });
 ```
 
@@ -81,7 +81,7 @@ const helpAnchors = new sdk.HelpAnchors(client);
 const result = await helpAnchors.helpAnchorsReport({
     found: [], // optional
     missing: [], // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.AnchorReportSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -142,7 +142,7 @@ const helpAnchors = new sdk.HelpAnchors(client);
 const result = await helpAnchors.helpAnchorsUpdate({
     id: '',
     name: '', // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpAnchorChangeSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

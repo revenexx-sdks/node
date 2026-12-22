@@ -15,7 +15,7 @@ const result = await marketingConsentsTypes.marketingConsentsSubscriptionTypesCr
         "en": "Newsletter"
     },
     allowsExistingCustomer: true, // optional
-    channels: [sdk.Channels.Email, sdk.Channels.Sms], // optional
+    channels: [sdk.SubscriptionTypeCreateRequestChannels.Email, sdk.SubscriptionTypeCreateRequestChannels.Sms], // optional
     descriptions: {}, // optional
     position: 10, // optional
     requiresDoi: true, // optional

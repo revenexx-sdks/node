@@ -14,7 +14,7 @@ const result = await costCenters.costCentersCreate({
     organizationId: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: sdk.BudgetType.Monetary, // optional
+    budgetType: sdk.CostCenterCreateRequestBudgetType.Monetary, // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
     externalRefs: {

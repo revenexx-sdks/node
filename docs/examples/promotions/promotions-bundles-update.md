@@ -10,7 +10,7 @@ const promotions = new sdk.Promotions(client);
 
 const result = await promotions.promotionsBundlesUpdate({
     id: '',
-    allocation: sdk.Allocation.BestForBuyer, // optional
+    allocation: sdk.PromotionBundlePatchAllocation.BestForBuyer, // optional
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional

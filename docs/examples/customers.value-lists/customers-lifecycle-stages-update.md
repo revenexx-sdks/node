@@ -23,7 +23,7 @@ const result = await customersValueLists.customersLifecycleStagesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Customer', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LifecycleStageUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

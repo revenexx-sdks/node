@@ -32,7 +32,7 @@ const client = new sdk.Client()
 const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersAddressFormatGet({
-    country: sdk.Country.AC
+    country: sdk.CustomersAddressFormatGetCountry.AC
 });
 ```
 
@@ -73,11 +73,11 @@ const result = await customersOrganizations.customersAddressesList({
     streetName: 'Musterstraße', // optional
     houseNumber: '12', // optional
     houseNumberAddition: 'a', // optional
-    deliveryPointType: sdk.DeliveryPointType.Street, // optional
+    deliveryPointType: sdk.CustomersAddressesListDeliveryPointType.Street, // optional
     deliveryPointId: '123', // optional
     languageCode: 'ja', // optional
     script: 'Jpan', // optional
-    validationStatus: sdk.ValidationStatus.Unchecked, // optional
+    validationStatus: sdk.CustomersAddressesListValidationStatus.Unchecked, // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     isDefault: true, // optional
@@ -119,7 +119,7 @@ const result = await customersOrganizations.customersAddressesCreate({
     countryCode: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: sdk.DeliveryPointType.Packstation, // optional
+    deliveryPointType: sdk.AddressCreateRequestDeliveryPointType.Packstation, // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -147,7 +147,7 @@ const result = await customersOrganizations.customersAddressesCreate({
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: sdk.ValidationStatus.Unchecked, // optional
+    validationStatus: sdk.AddressCreateRequestValidationStatus.Unchecked, // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 });
@@ -220,7 +220,7 @@ const result = await customersOrganizations.customersAddressesUpdate({
     country: 'DE', // optional
     countryCode: '', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: sdk.DeliveryPointType.Packstation, // optional
+    deliveryPointType: sdk.AddressUpdateRequestDeliveryPointType.Packstation, // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -248,7 +248,7 @@ const result = await customersOrganizations.customersAddressesUpdate({
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: sdk.ValidationStatus.Unchecked, // optional
+    validationStatus: sdk.AddressUpdateRequestValidationStatus.Unchecked, // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 });
@@ -785,9 +785,9 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsBlock({
     id: '',
-    reason: sdk.CustomersOrganizationsBlockReason.PaymentOverdue,
+    reason: sdk.OrganizationBlockRequestReason.PaymentOverdue,
     actor: '', // optional
-    kind: sdk.CustomersOrganizationsBlockKind.Order, // optional
+    kind: sdk.OrganizationBlockRequestKind.Order, // optional
     note: '', // optional
     idempotencyKey: '' // optional
 });
@@ -828,9 +828,9 @@ const customersOrganizations = new sdk.CustomersOrganizations(client);
 
 const result = await customersOrganizations.customersOrganizationsChangeCredit({
     id: '',
-    reason: sdk.CustomersOrganizationsChangeCreditReason.RatingChanged,
+    reason: sdk.OrganizationChangeCreditRequestReason.RatingChanged,
     creditLimit: 9.99, // optional
-    creditLimitMode: sdk.CreditLimitMode.Unset, // optional
+    creditLimitMode: sdk.OrganizationChangeCreditRequestCreditLimitMode.Unset, // optional
     note: '', // optional
     idempotencyKey: '' // optional
 });

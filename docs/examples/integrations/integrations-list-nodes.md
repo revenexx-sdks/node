@@ -11,6 +11,6 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsListNodes({
     namespace: '', // optional
     fields: '', // optional
-    fieldsBody: sdk.Fields.Summary // optional
+    fieldsBody: sdk.IntegrationsListNodesFields.Summary // optional
 });
 ```

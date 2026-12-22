@@ -15,7 +15,7 @@ const client = new sdk.Client()
 const messaging = new sdk.Messaging(client);
 
 const result = await messaging.auditIndex({
-    resourceType: sdk.ResourceType.Template, // optional
+    resourceType: sdk.AuditIndexResourceType.Template, // optional
     resourceId: '', // optional
     subject: '', // optional
     limit: 1 // optional
@@ -681,10 +681,10 @@ const messaging = new sdk.Messaging(client);
 const result = await messaging.suppressionStore({
     address: '',
     channel: '',
-    reason: sdk.SuppressionIndexReason.HardBounce,
+    reason: sdk.SuppressionStoreReason.HardBounce,
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: sdk.SuppressionIndexScope.All // optional
+    scope: sdk.SuppressionStoreScope.All // optional
 });
 ```
 
@@ -771,7 +771,7 @@ const result = await messaging.templateStore({
     layoutId: '', // optional
     locale: '', // optional
     markets: [], // optional
-    messageClass: sdk.MessageClass.Transactional, // optional
+    messageClass: sdk.TemplateStoreMessageClass.Transactional, // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -779,7 +779,7 @@ const result = await messaging.templateStore({
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: sdk.WhatsappCategory.Marketing // optional
+    whatsappCategory: sdk.TemplateStoreWhatsappCategory.Marketing // optional
 });
 ```
 
@@ -844,7 +844,7 @@ const result = await messaging.templateUpdatePatch({
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: sdk.MessageClass.Transactional, // optional
+    messageClass: sdk.TemplateUpdatePatchMessageClass.Transactional, // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -852,7 +852,7 @@ const result = await messaging.templateUpdatePatch({
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: sdk.WhatsappCategory.Marketing // optional
+    whatsappCategory: sdk.TemplateUpdatePatchWhatsappCategory.Marketing // optional
 });
 ```
 
@@ -879,7 +879,7 @@ const result = await messaging.templateUpdate({
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: sdk.MessageClass.Transactional, // optional
+    messageClass: sdk.TemplateUpdateMessageClass.Transactional, // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -887,7 +887,7 @@ const result = await messaging.templateUpdate({
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: sdk.WhatsappCategory.Marketing // optional
+    whatsappCategory: sdk.TemplateUpdateWhatsappCategory.Marketing // optional
 });
 ```
 

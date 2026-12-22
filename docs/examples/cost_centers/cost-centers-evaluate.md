@@ -10,7 +10,7 @@ const costCenters = new sdk.CostCenters(client);
 
 const result = await costCenters.costCentersEvaluate({
     amount: 9.99,
-    conditions: [sdk.Conditions.AvailableBudget], // optional
+    conditions: [sdk.EvaluateRequestConditions.AvailableBudget], // optional
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional

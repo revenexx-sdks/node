@@ -10,7 +10,7 @@ const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyArticle({
     key: '',
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '' // optional
 });
 ```

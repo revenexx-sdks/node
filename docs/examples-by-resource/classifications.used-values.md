@@ -17,7 +17,7 @@ const classificationsUsedValues = new sdk.ClassificationsUsedValues(client);
 const result = await classificationsUsedValues.classificationsUsedValuesList({
     id: '', // optional
     system: '', // optional
-    kind: sdk.ClassificationsSystemsOptionsKind.Class, // optional
+    kind: sdk.ClassificationsUsedValuesListKind.Class, // optional
     code: '', // optional
     origin: sdk.ClassificationsUsedValuesListOrigin.Standard, // optional
     dataType: '', // optional

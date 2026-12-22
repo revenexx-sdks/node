@@ -19,6 +19,6 @@ const result = await integrations.integrationsCreatePackage({
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.IntegrationsCreatePackageVcsTriggerMode.Push // optional
 });
 ```

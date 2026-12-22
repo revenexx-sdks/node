@@ -206,7 +206,7 @@ const visitsTemplates = new sdk.VisitsTemplates(client);
 
 const result = await visitsTemplates.visitsVocabularyValuesCreate({
     code: '',
-    vocabulary: sdk.VisitsVocabularyValuesListVocabulary.Purpose,
+    vocabulary: sdk.VocabularyValueCreateVocabulary.Purpose,
     active: true, // optional
     labels: {}, // optional
     position: 1, // optional
@@ -273,7 +273,7 @@ const result = await visitsTemplates.visitsVocabularyValuesUpdate({
     code: '', // optional
     labels: {}, // optional
     position: 1, // optional
-    vocabulary: sdk.VisitsVocabularyValuesListVocabulary.Purpose, // optional
+    vocabulary: sdk.VocabularyValueUpdateVocabulary.Purpose, // optional
     idempotencyKey: '' // optional
 });
 ```

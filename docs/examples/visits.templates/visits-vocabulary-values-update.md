@@ -14,7 +14,7 @@ const result = await visitsTemplates.visitsVocabularyValuesUpdate({
     code: '', // optional
     labels: {}, // optional
     position: 1, // optional
-    vocabulary: sdk.VisitsVocabularyValuesListVocabulary.Purpose, // optional
+    vocabulary: sdk.VocabularyValueUpdateVocabulary.Purpose, // optional
     idempotencyKey: '' // optional
 });
 ```

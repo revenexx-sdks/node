@@ -9,15 +9,15 @@ const client = new sdk.Client()
 const integrations = new sdk.Integrations(client);
 
 const result = await integrations.integrationsListTenantRuns({
-    status: [sdk.IntegrationsListTenantRunsStatus.Pending], // optional
+    status: [sdk.IntegrationsStatus.Pending], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: sdk.TriggerType.Manual, // optional
+    triggerType: sdk.IntegrationsTriggerType.Manual, // optional
     search: '', // optional
-    sort: sdk.Sort.CreatedAt, // optional
-    direction: sdk.Direction.Asc // optional
+    sort: sdk.IntegrationsSort.CreatedAt, // optional
+    direction: sdk.IntegrationsDirection.Asc // optional
 });
 ```

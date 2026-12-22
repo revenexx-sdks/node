@@ -44,7 +44,7 @@ const promotions = new sdk.Promotions(client);
 const result = await promotions.promotionsBundlesCreate({
     name: '',
     promotionId: '',
-    allocation: sdk.Allocation.BestForBuyer, // optional
+    allocation: sdk.PromotionBundleWriteAllocation.BestForBuyer, // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
     unitsRequired: 1, // optional
@@ -107,7 +107,7 @@ const promotions = new sdk.Promotions(client);
 
 const result = await promotions.promotionsBundlesUpdate({
     id: '',
-    allocation: sdk.Allocation.BestForBuyer, // optional
+    allocation: sdk.PromotionBundlePatchAllocation.BestForBuyer, // optional
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional
@@ -170,8 +170,8 @@ const result = await promotions.promotionsConditionsCreate({
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.PromotionConditionWriteKind.Group, // optional
+    matchMode: sdk.PromotionConditionWriteMatchMode.All, // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional
@@ -200,8 +200,8 @@ const result = await promotions.promotionsConditionsValidate({
     compareValueTo: null, // optional
     comparison: '', // optional
     depth: 1, // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.ConditionValidateRequestKind.Group, // optional
+    matchMode: sdk.ConditionValidateRequestMatchMode.All, // optional
     rightSubject: '', // optional
     subject: '', // optional
     idempotencyKey: '' // optional
@@ -268,8 +268,8 @@ const result = await promotions.promotionsConditionsUpdate({
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: sdk.AudiencesRulesCreateKind.Group, // optional
-    matchMode: sdk.MatchMode.All, // optional
+    kind: sdk.PromotionConditionPatchKind.Group, // optional
+    matchMode: sdk.PromotionConditionPatchMatchMode.All, // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional
@@ -455,17 +455,17 @@ const result = await promotions.promotionsEffectsCreate({
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: sdk.PromotionsEffectsCreateKind.Discount, // optional
+    kind: sdk.PromotionEffectWriteKind.Discount, // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
     position: 1, // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: sdk.TargetScope.UnitPrice, // optional
-    unitChoice: sdk.UnitChoice.Cheapest, // optional
+    targetScope: sdk.PromotionEffectWriteTargetScope.UnitPrice, // optional
+    unitChoice: sdk.PromotionEffectWriteUnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage, // optional
+    valueType: sdk.PromotionEffectWriteValueType.Percentage, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -533,7 +533,7 @@ const result = await promotions.promotionsEffectsUpdate({
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: sdk.PromotionsEffectsCreateKind.Discount, // optional
+    kind: sdk.PromotionEffectPatchKind.Discount, // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
@@ -541,10 +541,10 @@ const result = await promotions.promotionsEffectsUpdate({
     promotionId: '', // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: sdk.TargetScope.UnitPrice, // optional
-    unitChoice: sdk.UnitChoice.Cheapest, // optional
+    targetScope: sdk.PromotionEffectPatchTargetScope.UnitPrice, // optional
+    unitChoice: sdk.PromotionEffectPatchUnitChoice.Cheapest, // optional
     unitPosition: 1, // optional
-    valueType: sdk.ValueType.Percentage, // optional
+    valueType: sdk.PromotionEffectPatchValueType.Percentage, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -597,7 +597,7 @@ const result = await promotions.promotionsGroupsCreate({
     active: true, // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
+    mode: sdk.StackingGroupWriteMode.Stack, // optional
     parentId: '', // optional
     position: 1, // optional
     idempotencyKey: '' // optional
@@ -663,7 +663,7 @@ const result = await promotions.promotionsGroupsUpdate({
     code: '', // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
+    mode: sdk.StackingGroupPatchMode.Stack, // optional
     name: '', // optional
     parentId: '', // optional
     position: 1, // optional
@@ -732,7 +732,7 @@ const result = await promotions.promotionsCreate({
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: sdk.ConditionMatch.All, // optional
+    conditionMatch: sdk.PromotionWriteConditionMatch.All, // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -752,16 +752,16 @@ const result = await promotions.promotionsCreate({
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: sdk.Reach.Automatic, // optional
+    reach: sdk.PromotionWriteReach.Automatic, // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: sdk.RecurrenceKind.None, // optional
+    recurrenceKind: sdk.PromotionWriteRecurrenceKind.None, // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: sdk.ReturnBehaviour.ReverseProportionally, // optional
+    returnBehaviour: sdk.PromotionWriteReturnBehaviour.ReverseProportionally, // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.PromotionsCreateStatus.Draft, // optional
+    status: sdk.PromotionWriteStatus.Draft, // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
@@ -889,7 +889,7 @@ const result = await promotions.promotionsUpdate({
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: sdk.ConditionMatch.All, // optional
+    conditionMatch: sdk.PromotionPatchConditionMatch.All, // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -910,16 +910,16 @@ const result = await promotions.promotionsUpdate({
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: sdk.Reach.Automatic, // optional
+    reach: sdk.PromotionPatchReach.Automatic, // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: sdk.RecurrenceKind.None, // optional
+    recurrenceKind: sdk.PromotionPatchRecurrenceKind.None, // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: sdk.ReturnBehaviour.ReverseProportionally, // optional
+    returnBehaviour: sdk.PromotionPatchReturnBehaviour.ReverseProportionally, // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: sdk.PromotionsCreateStatus.Draft, // optional
+    status: sdk.PromotionPatchStatus.Draft, // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
@@ -985,7 +985,7 @@ const promotions = new sdk.Promotions(client);
 const result = await promotions.promotionsCopy({
     id: '',
     code: '',
-    parts: [sdk.PromotionsCopyParts.Conditions], // optional
+    parts: [sdk.PromotionCopyRequestParts.Conditions], // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -1008,7 +1008,7 @@ const result = await promotions.promotionsEnd({
     id: '',
     at: '2026-01-01T12:00:00Z', // optional
     honourReservations: true, // optional
-    when: sdk.When.Now, // optional
+    when: sdk.PromotionEndRequestWhen.Now, // optional
     idempotencyKey: '' // optional
 });
 ```

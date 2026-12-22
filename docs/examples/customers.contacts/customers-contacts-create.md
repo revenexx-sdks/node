@@ -21,7 +21,7 @@ const result = await customersContacts.customersContactsCreate({
     orderApprovalMode: sdk.OrderApprovalMode.Limited, // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    registrationStatus: sdk.CustomersContactsCreateRegistrationStatus.Pending, // optional
+    registrationStatus: sdk.ContactCreateRequestRegistrationStatus.Pending, // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
     status: sdk.ContactStatus.Invited, // optional

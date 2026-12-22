@@ -24,10 +24,10 @@ const result = await newsMessages.newsMessagesSend({
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: sdk.Priority.Normal, // optional
+    priority: sdk.MessageWritePriority.Normal, // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.MessageWritePurpose.Service, // optional
     requiresAck: true, // optional
     translations: {}, // optional
     validFrom: '2026-01-01T12:00:00Z', // optional

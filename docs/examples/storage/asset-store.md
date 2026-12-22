@@ -18,6 +18,6 @@ const result = await storage.assetStore({
     keepArchive: true, // optional
     tags: [], // optional
     unpack: true, // optional
-    visibility: sdk.AssetStoreVisibility.Public // optional
+    visibility: sdk.StoreAssetRequestVisibility.Public // optional
 });
 ```

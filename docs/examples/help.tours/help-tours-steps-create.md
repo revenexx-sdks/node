@@ -12,10 +12,10 @@ const result = await helpTours.helpToursStepsCreate({
     anchor: '',
     title: {},
     tourId: '',
-    advance: sdk.Advance.Next, // optional
+    advance: sdk.HelpStepWriteAdvance.Next, // optional
     body: {}, // optional
     path: '', // optional
-    placement: sdk.Placement.Auto, // optional
+    placement: sdk.HelpStepWritePlacement.Auto, // optional
     position: 1, // optional
     idempotencyKey: '' // optional
 });

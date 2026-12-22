@@ -10,6 +10,6 @@ const apps = new sdk.Apps(client);
 
 const result = await apps.appsGetUsage({
     functionId: '',
-    range: sdk.Range._24h // optional
+    range: sdk.AppsRange._24h // optional
 });
 ```

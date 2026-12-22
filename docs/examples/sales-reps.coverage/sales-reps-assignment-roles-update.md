@@ -25,7 +25,7 @@ const result = await salesRepsCoverage.salesRepsAssignmentRolesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Field sales', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AssignmentRoleUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

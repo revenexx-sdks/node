@@ -23,7 +23,7 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
         "utm_source": "google"
     }, // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: sdk.AudiencesRulesCreateChannel.Email, // optional
+    channel: sdk.SubscriptionRequestChannel.Email, // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional
@@ -33,7 +33,7 @@ const result = await marketingConsentsSubscriptions.marketingConsentsSubscriptio
     locale: 'de', // optional
     pageUrl: 'https://shop.example.com/newsletter', // optional
     phone: '+4915112345678', // optional
-    source: sdk.MarketingConsentsSubscriptionsRequestSource.Form, // optional
+    source: sdk.SubscriptionRequestSource.Form, // optional
     sourceRef: 'form:5e6f7a8b-0000-4000-8000-000000000000', // optional
     userAgent: '', // optional
     idempotencyKey: '' // optional

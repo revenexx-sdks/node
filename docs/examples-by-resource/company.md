@@ -137,7 +137,7 @@ const company = new sdk.Company(client);
 
 const result = await company.companyDeleteBrandAsset({
     key: '',
-    slot: sdk.Slot.LogoLight,
+    slot: sdk.CompanySlot.LogoLight,
     ifMatch: ''
 });
 ```
@@ -158,7 +158,7 @@ const company = new sdk.Company(client);
 
 const result = await company.companyPutBrandAsset({
     key: '',
-    slot: sdk.Slot.LogoLight,
+    slot: sdk.CompanySlot.LogoLight,
     data: '',
     ifMatch: ''
 });
@@ -659,7 +659,7 @@ const client = new sdk.Client()
 const company = new sdk.Company(client);
 
 const result = await company.companyListRevisions({
-    entity: sdk.Entity.LegalEntity, // optional
+    entity: sdk.CompanyListRevisionsEntity.LegalEntity, // optional
     key: '', // optional
     before: 1 // optional
 });

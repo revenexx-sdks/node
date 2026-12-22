@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     state: sdk.HelpAnchorsListState.Unknown, // optional
     name: '', // optional
     limit: 1, // optional

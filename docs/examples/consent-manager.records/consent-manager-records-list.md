@@ -11,8 +11,8 @@ const consentManagerRecords = new sdk.ConsentManagerRecords(client);
 const result = await consentManagerRecords.consentManagerRecordsList({
     id: '', // optional
     consentId: '', // optional
-    action: sdk.Action.AcceptAll, // optional
-    surface: sdk.Surface.FirstLayer, // optional
+    action: sdk.ConsentManagerRecordsListAction.AcceptAll, // optional
+    surface: sdk.ConsentManagerRecordsListSurface.FirstLayer, // optional
     policyVersionId: '', // optional
     policyNumber: 7, // optional
     policySha256: 'e903c6b98c176311018c0f737505ecd7cd992728f71b48ec65a2074c79572472', // optional

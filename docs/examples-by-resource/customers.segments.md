@@ -19,7 +19,7 @@ const result = await customersSegments.customersSegmentMembersList({
     segmentId: '', // optional
     organizationId: '', // optional
     contactId: '', // optional
-    source: sdk.Source.Manual, // optional
+    source: sdk.CustomersSegmentMembersListSource.Manual, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -132,7 +132,7 @@ const result = await customersSegments.customersSegmentsList({
     position: 1, // optional
     active: true, // optional
     ruleMatch: sdk.RuleMatch.All, // optional
-    memberType: sdk.MemberType.Organization, // optional
+    memberType: sdk.CustomersSegmentsListMemberType.Organization, // optional
     rulesComputedAt: '2026-01-01T12:00:00Z', // optional
     externalId: 'PREISGRUPPE-03', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -324,8 +324,8 @@ const customersSegments = new sdk.CustomersSegments(client);
 const result = await customersSegments.customersSegmentsRulesPreview({
     segmentId: '',
     conditions: [],
-    ruleMatch: sdk.RuleMatch.All, // optional
-    target: sdk.Target.Organizations, // optional
+    ruleMatch: sdk.SegmentRulePreviewRequestRuleMatch.All, // optional
+    target: sdk.SegmentRulePreviewRequestTarget.Organizations, // optional
     idempotencyKey: '' // optional
 });
 ```

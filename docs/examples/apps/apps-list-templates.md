@@ -9,8 +9,8 @@ const client = new sdk.Client()
 const apps = new sdk.Apps(client);
 
 const result = await apps.appsListTemplates({
-    runtimes: [sdk.Runtimes.Node18_0], // optional
-    useCases: [sdk.UseCases.Starter], // optional
+    runtimes: [sdk.AppsListTemplatesRuntimes.Node18_0], // optional
+    useCases: [sdk.AppsListTemplatesUseCases.Starter], // optional
     limit: 1, // optional
     offset: 1, // optional
     total: true // optional

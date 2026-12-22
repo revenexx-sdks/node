@@ -19,7 +19,7 @@ const result = await prices.pricesCheck({
     channelId: '', // optional
     contactId: '', // optional
     currency: 'EUR', // optional
-    lang: sdk.Lang.De, // optional
+    lang: sdk.PriceCheckRequestLang.De, // optional
     market: 'de', // optional
     organizationId: '', // optional
     productId: '', // optional
@@ -374,7 +374,7 @@ const prices = new sdk.Prices(client);
 const result = await prices.pricesListsCopy({
     id: '',
     code: 'dealer-de-2027',
-    parts: [sdk.Parts.Prices], // optional
+    parts: [sdk.PriceListCopyRequestParts.Prices], // optional
     idempotencyKey: '' // optional
 });
 ```

@@ -48,7 +48,7 @@ const result = await customersValueLists.customersAddressTypesCreate({
         "en": "Shipping address"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AddressTypeRowCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -121,7 +121,7 @@ const result = await customersValueLists.customersAddressTypesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Shipping address', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.AddressTypeRowUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -174,7 +174,7 @@ const result = await customersValueLists.customersContactEventKindsCreate({
         "en": "Phone call"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactEventKindCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -247,7 +247,7 @@ const result = await customersValueLists.customersContactEventKindsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Phone call', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactEventKindUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -300,7 +300,7 @@ const result = await customersValueLists.customersContactLifecycleStagesCreate({
         "en": "Lead"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactLifecycleStageCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -373,7 +373,7 @@ const result = await customersValueLists.customersContactLifecycleStagesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Lead', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactLifecycleStageUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -426,7 +426,7 @@ const result = await customersValueLists.customersContactPointKindsCreate({
         "en": "Invoice"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactPointKindCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -499,7 +499,7 @@ const result = await customersValueLists.customersContactPointKindsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Invoice', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ContactPointKindUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -552,7 +552,7 @@ const result = await customersValueLists.customersCustomerGroupsCreate({
         "en": "Electrical installer"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.CustomerGroupCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -625,7 +625,7 @@ const result = await customersValueLists.customersCustomerGroupsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Electrical installer', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.CustomerGroupUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -698,7 +698,7 @@ const result = await customersValueLists.customersLegalFormsCreate({
         "en": "GmbH"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LegalFormCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -771,7 +771,7 @@ const result = await customersValueLists.customersLegalFormsUpdate({
     }, // optional
     position: 1, // optional
     title: 'GmbH', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LegalFormUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -824,7 +824,7 @@ const result = await customersValueLists.customersLifecycleStagesCreate({
         "en": "Customer"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LifecycleStageCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -897,7 +897,7 @@ const result = await customersValueLists.customersLifecycleStagesUpdate({
     }, // optional
     position: 1, // optional
     title: 'Customer', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.LifecycleStageUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -950,7 +950,7 @@ const result = await customersValueLists.customersPaymentTermsCreate({
         "en": "Net 30 days"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.PaymentTermCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -1023,7 +1023,7 @@ const result = await customersValueLists.customersPaymentTermsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Net 30 days', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.PaymentTermUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

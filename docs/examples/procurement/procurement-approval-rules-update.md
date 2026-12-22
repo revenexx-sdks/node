@@ -13,11 +13,11 @@ const result = await procurement.procurementApprovalRulesUpdate({
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: sdk.ApproverType.Contact, // optional
-    condition: sdk.ConditionEnum.Always, // optional
+    approverType: sdk.ApprovalRuleUpdateRequestApproverType.Contact, // optional
+    condition: sdk.ApprovalRuleUpdateRequestCondition.Always, // optional
     conditionParameters: {}, // optional
     costCenterId: '', // optional
-    effect: sdk.Effect.PendingOrder, // optional
+    effect: sdk.ApprovalRuleUpdateRequestEffect.PendingOrder, // optional
     effectParameters: {}, // optional
     metadata: {}, // optional
     name: '', // optional

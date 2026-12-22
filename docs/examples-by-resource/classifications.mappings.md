@@ -16,12 +16,12 @@ const classificationsMappings = new sdk.ClassificationsMappings(client);
 
 const result = await classificationsMappings.classificationsMappingsList({
     id: '', // optional
-    kind: sdk.ClassificationsHiddenListKind.Class, // optional
+    kind: sdk.ClassificationsMappingsListKind.Class, // optional
     fromSystem: '', // optional
     fromCode: '', // optional
     toSystem: '', // optional
     toCode: '', // optional
-    relation: sdk.Relation.Exact, // optional
+    relation: sdk.ClassificationsMappingsListRelation.Exact, // optional
     note: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
@@ -50,9 +50,9 @@ const result = await classificationsMappings.classificationsMappingsCreate({
     fromSystem: 'ETIM',
     toCode: '39111800',
     toSystem: 'UNSPSC',
-    kind: sdk.ClassificationsHiddenListKind.Class, // optional
+    kind: sdk.ClassificationsMappingsCreateKind.Class, // optional
     note: '', // optional
-    relation: sdk.Relation.Exact, // optional
+    relation: sdk.ClassificationsMappingsCreateRelation.Exact, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -113,7 +113,7 @@ const classificationsMappings = new sdk.ClassificationsMappings(client);
 const result = await classificationsMappings.classificationsMappingsUpdate({
     id: '',
     note: '', // optional
-    relation: sdk.Relation.Exact, // optional
+    relation: sdk.ClassificationsMappingsUpdateRelation.Exact, // optional
     idempotencyKey: '' // optional
 });
 ```

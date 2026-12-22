@@ -19,7 +19,7 @@ const result = await newsAnnouncements.newsAnnouncementsList({
     offset: 1, // optional
     state: sdk.NewsAnnouncementsListState.Draft, // optional
     kind: sdk.NewsAnnouncementsListKind.Announcement, // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.NewsAnnouncementsListPurpose.Service, // optional
     author: '' // optional
 });
 ```
@@ -48,10 +48,10 @@ const result = await newsAnnouncements.newsAnnouncementsCreate({
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: sdk.Priority.Normal, // optional
+    priority: sdk.AnnouncementWritePriority.Normal, // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.AnnouncementWritePurpose.Service, // optional
     requiresAck: true, // optional
     translations: {}, // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
@@ -103,10 +103,10 @@ const result = await newsAnnouncements.newsAnnouncementsUpdate({
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: sdk.Priority.Normal, // optional
+    priority: sdk.AnnouncementChangePriority.Normal, // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: sdk.Purpose.Service, // optional
+    purpose: sdk.AnnouncementChangePurpose.Service, // optional
     requiresAck: true, // optional
     title: '', // optional
     translations: {}, // optional

@@ -13,7 +13,7 @@ const result = await consentManagerPolicy.consentManagerBannerUpdateById({
     createdAt: '', // optional
     idBody: '', // optional
     imprintUrl: '/impressum', // optional
-    layout: sdk.Layout.Box, // optional
+    layout: sdk.BannerDraftUpdateByIdRequestLayout.Box, // optional
     market: 'de', // optional
     privacyUrl: '/datenschutz', // optional
     texts: {}, // optional

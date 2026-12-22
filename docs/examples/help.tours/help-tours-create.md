@@ -11,13 +11,13 @@ const helpTours = new sdk.HelpTours(client);
 const result = await helpTours.helpToursCreate({
     key: '',
     title: {},
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    audience: sdk.HelpTourWriteAudience.Everyone, // optional
     durationSeconds: 1, // optional
     pages: [], // optional
     position: 1, // optional
     startPath: '', // optional
     summary: {}, // optional
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpTourWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

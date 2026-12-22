@@ -9,8 +9,8 @@ const client = new sdk.Client()
 const helpMy = new sdk.HelpMy(client);
 
 const result = await helpMy.helpMyGet({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpSurface.Shop, // optional
     lang: '', // optional
-    acting: sdk.Acting._0 // optional
+    acting: sdk.HelpMyGetActing._0 // optional
 });
 ```

@@ -78,7 +78,7 @@ const result = await io.createExport({
     app: '',
     entity: '',
     vendor: '',
-    format: sdk.Format.Csv, // optional
+    format: sdk.CreateExportFormat.Csv, // optional
     profileId: '' // optional
 });
 ```
@@ -122,10 +122,10 @@ const result = await io.createImport({
     objectKey: '',
     vendor: '',
     dryRun: true, // optional
-    format: sdk.Format.Csv, // optional
+    format: sdk.CreateImportFormat.Csv, // optional
     keys: [], // optional
     maxRejects: 1, // optional
-    mode: sdk.Mode.Upsert, // optional
+    mode: sdk.CreateImportMode.Upsert, // optional
     profileId: '', // optional
     target: sdk.CreateImportTarget.Live // optional
 });
@@ -188,7 +188,7 @@ const result = await io.createProfile({
     format: sdk.CreateProfileFormat.Csv,
     name: '',
     vendor: '',
-    applyMode: sdk.ApplyMode.Upsert, // optional
+    applyMode: sdk.CreateProfileApplyMode.Upsert, // optional
     mapping: {}, // optional
     markets: [], // optional
     options: {} // optional
@@ -250,12 +250,12 @@ const io = new sdk.Io(client);
 const result = await io.updateProfile({
     id: '',
     app: '',
-    direction: sdk.CreateProfileDirection.Import,
+    direction: sdk.UpdateProfileDirection.Import,
     entity: '',
-    format: sdk.CreateProfileFormat.Csv,
+    format: sdk.UpdateProfileFormat.Csv,
     name: '',
     vendor: '',
-    applyMode: sdk.ApplyMode.Upsert, // optional
+    applyMode: sdk.UpdateProfileApplyMode.Upsert, // optional
     mapping: {}, // optional
     markets: [], // optional
     options: {} // optional

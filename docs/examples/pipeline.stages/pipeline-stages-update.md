@@ -15,7 +15,7 @@ const result = await pipelineStages.pipelineStagesUpdate({
     labels: {}, // optional
     name: '', // optional
     probability: 1, // optional
-    reachedBy: sdk.ReachedBy.QuoteSent, // optional
+    reachedBy: sdk.StageUpdateReachedBy.QuoteSent, // optional
     staleAfterDays: 1, // optional
     idempotencyKey: '' // optional
 });

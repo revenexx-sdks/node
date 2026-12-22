@@ -10,7 +10,7 @@ const helpAnchors = new sdk.HelpAnchors(client);
 
 const result = await helpAnchors.helpAnchorsCreate({
     name: '',
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
+    surface: sdk.HelpAnchorWriteSurface.Shop, // optional
     idempotencyKey: '' // optional
 });
 ```

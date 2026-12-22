@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const adsFeeds = new sdk.AdsFeeds(client);
 
 const result = await adsFeeds.adsFeedsCreate({
-    destination: sdk.Destination.GoogleMerchantCenter,
+    destination: sdk.FeedRefWriteDestination.GoogleMerchantCenter,
     market: '',
     active: true, // optional
     feedId: '', // optional

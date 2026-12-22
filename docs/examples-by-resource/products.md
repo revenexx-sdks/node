@@ -18,10 +18,10 @@ const result = await products.productsList({
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: sdk.ProductsListTrashed.Only, // optional
+    trashed: sdk.ProductsTrashed.Only, // optional
     id: '', // optional
     sku: 'ACME-4711-BLK', // optional
-    kind: sdk.ProductsListKind.Simple, // optional
+    kind: sdk.ProductsKind.Simple, // optional
     parentId: '', // optional
     familyId: '', // optional
     familyVariantId: '', // optional
@@ -269,7 +269,7 @@ const result = await products.productsGrid({
     offset: 1, // optional
     order: 'created_at.desc', // optional
     q: 'cordless drill', // optional
-    kind: sdk.ProductsListKind.Simple, // optional
+    kind: sdk.ProductsKind.Simple, // optional
     enabled: true, // optional
     familyId: '' // optional
 });
@@ -463,7 +463,7 @@ const result = await products.productsProductClassificationsList({
     release: '10.0', // optional
     classCode: 'EC000062', // optional
     source: sdk.ProductsProductClassificationsListSource.Import, // optional
-    checkState: sdk.CheckState.Verified, // optional
+    checkState: sdk.ProductsProductClassificationsListCheckState.Verified, // optional
     completeness: '{}', // optional
     position: 1, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
@@ -686,7 +686,7 @@ const result = await products.productsTextMappingsList({
     valueCode: 'EV000154', // optional
     featureLabel: '{}', // optional
     valueLabel: '{}', // optional
-    applyState: sdk.ApplyState.Pending, // optional
+    applyState: sdk.ProductsTextMappingsListApplyState.Pending, // optional
     applyCursor: '', // optional
     appliedProducts: 1, // optional
     appliedAt: '2026-01-01T12:00:00Z', // optional
@@ -1063,7 +1063,7 @@ const products = new sdk.Products(client);
 const result = await products.productsChannelsAssign({
     id: '',
     channels: ["webshop-de","punchout"],
-    mode: sdk.ProductsChannelsAssignMode.Add, // optional
+    mode: sdk.ProductChannelsAssignRequestMode.Add, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -1200,7 +1200,7 @@ const products = new sdk.Products(client);
 const result = await products.productsCopy({
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [sdk.ProductsCopyParts.Attributes, sdk.ProductsCopyParts.Images], // optional
+    parts: [sdk.ProductCopyRequestParts.Attributes, sdk.ProductCopyRequestParts.Images], // optional
     idempotencyKey: '' // optional
 });
 ```

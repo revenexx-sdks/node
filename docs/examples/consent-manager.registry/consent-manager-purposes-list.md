@@ -11,7 +11,7 @@ const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 const result = await consentManagerRegistry.consentManagerPurposesList({
     id: '', // optional
     code: 'statistics', // optional
-    legalBasis: sdk.LegalBasis.Consent, // optional
+    legalBasis: sdk.ConsentManagerPurposesListLegalBasis.Consent, // optional
     position: 1, // optional
     isActive: true, // optional
     isSystem: true, // optional

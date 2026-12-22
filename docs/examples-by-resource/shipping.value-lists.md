@@ -50,7 +50,7 @@ const result = await shippingValueLists.shippingServiceLevelsCreate({
         "en": "Night courier"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ShippingServiceLevelCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -123,7 +123,7 @@ const result = await shippingValueLists.shippingServiceLevelsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Night courier', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ShippingServiceLevelUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -236,7 +236,7 @@ const result = await shippingValueLists.shippingWeightUnitsCreate({
         "en": "Tonne"
     }, // optional
     position: 1, // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ShippingWeightUnitCreateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```
@@ -310,7 +310,7 @@ const result = await shippingValueLists.shippingWeightUnitsUpdate({
     }, // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: sdk.Tone.Neutral, // optional
+    tone: sdk.ShippingWeightUnitUpdateRequestTone.Neutral, // optional
     idempotencyKey: '' // optional
 });
 ```

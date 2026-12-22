@@ -14,7 +14,7 @@ const result = await promotions.promotionsGroupsUpdate({
     code: '', // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: sdk.PromotionsGroupsCreateMode.Stack, // optional
+    mode: sdk.StackingGroupPatchMode.Stack, // optional
     name: '', // optional
     parentId: '', // optional
     position: 1, // optional

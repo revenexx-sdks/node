@@ -11,8 +11,8 @@ const visitsRecording = new sdk.VisitsRecording(client);
 const result = await visitsRecording.visitsRecordingUpdate({
     id: '',
     changedBy: '', // optional
-    checkIn: sdk.CheckIn.Off, // optional
-    onSwitchOff: sdk.OnSwitchOff.Keep, // optional
+    checkIn: sdk.RecordingPolicyUpdateCheckIn.Off, // optional
+    onSwitchOff: sdk.RecordingPolicyUpdateOnSwitchOff.Keep, // optional
     recordTimes: true, // optional
     retentionDays: 1, // optional
     storeCoordinates: true, // optional

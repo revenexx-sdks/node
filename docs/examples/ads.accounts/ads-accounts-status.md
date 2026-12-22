@@ -10,7 +10,7 @@ const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsStatus({
     id: '',
-    status: sdk.Status.Connected,
+    status: sdk.AccountStatusStatus.Connected,
     error: '', // optional
     idempotencyKey: '' // optional
 });

@@ -10,14 +10,14 @@ const adsRules = new sdk.AdsRules(client);
 
 const result = await adsRules.adsRulesCreate({
     adAccountId: '',
-    event: sdk.Event.OrderPlaced,
+    event: sdk.ConversionRuleWriteEvent.OrderPlaced,
     name: '',
     active: true, // optional
     consentPurpose: '', // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: sdk.ValueSource.OrderNet, // optional
+    valueSource: sdk.ConversionRuleWriteValueSource.OrderNet, // optional
     idempotencyKey: '' // optional
 });
 ```

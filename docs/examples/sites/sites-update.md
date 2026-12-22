@@ -10,11 +10,11 @@ const sites = new sdk.Sites(client);
 
 const result = await sites.sitesUpdate({
     siteId: '',
-    framework: sdk.Framework.Analog,
+    framework: sdk.SitesUpdateFramework.Analog,
     name: '',
-    adapter: sdk.Adapter.Static, // optional
+    adapter: sdk.SitesUpdateAdapter.Static, // optional
     buildCommand: 'npm run build', // optional
-    buildRuntime: sdk.BuildRuntime.Node18_0, // optional
+    buildRuntime: sdk.SitesUpdateBuildRuntime.Node18_0, // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
     installCommand: 'npm install', // optional
@@ -28,6 +28,6 @@ const result = await sites.sitesUpdate({
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: sdk.VcsTriggerMode.Push // optional
+    vcsTriggerMode: sdk.SitesUpdateVcsTriggerMode.Push // optional
 });
 ```

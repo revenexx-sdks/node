@@ -9,9 +9,9 @@ const client = new sdk.Client()
 const helpTours = new sdk.HelpTours(client);
 
 const result = await helpTours.helpToursList({
-    surface: sdk.HelpAnchorsListSurface.Shop, // optional
-    status: sdk.HelpArticlesListStatus.Draft, // optional
-    audience: sdk.HelpArticlesListAudience.Everyone, // optional
+    surface: sdk.HelpSurface.Shop, // optional
+    status: sdk.HelpStatus.Draft, // optional
+    audience: sdk.HelpAudience.Everyone, // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional

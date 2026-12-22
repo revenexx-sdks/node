@@ -14,7 +14,7 @@ const result = await customersSegments.customersSegmentsList({
     position: 1, // optional
     active: true, // optional
     ruleMatch: sdk.RuleMatch.All, // optional
-    memberType: sdk.MemberType.Organization, // optional
+    memberType: sdk.CustomersSegmentsListMemberType.Organization, // optional
     rulesComputedAt: '2026-01-01T12:00:00Z', // optional
     externalId: 'PREISGRUPPE-03', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional

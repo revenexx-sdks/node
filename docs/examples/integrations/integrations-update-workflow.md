@@ -11,8 +11,8 @@ const integrations = new sdk.Integrations(client);
 const result = await integrations.integrationsUpdateWorkflow({
     id: '',
     active: true,
-    blobDefinitionVersion: sdk.BlobDefinitionVersion.V0draft,
-    executionMode: sdk.ExecutionMode.AsyncOnly,
+    blobDefinitionVersion: sdk.IntegrationsUpdateWorkflowBlobDefinitionVersion.V0draft,
+    executionMode: sdk.IntegrationsUpdateWorkflowExecutionMode.AsyncOnly,
     name: '',
     blob: {}, // optional
     description: '', // optional

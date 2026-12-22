@@ -9,13 +9,13 @@ const client = new sdk.Client()
 const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementApprovalRulesCreate({
-    condition: sdk.ConditionEnum.Always,
-    effect: sdk.Effect.PendingOrder,
+    condition: sdk.ApprovalRuleCreateRequestCondition.Always,
+    effect: sdk.ApprovalRuleCreateRequestEffect.PendingOrder,
     name: '',
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: sdk.ApproverType.Contact, // optional
+    approverType: sdk.ApprovalRuleCreateRequestApproverType.Contact, // optional
     conditionParameters: {}, // optional
     costCenterId: '', // optional
     effectParameters: {}, // optional

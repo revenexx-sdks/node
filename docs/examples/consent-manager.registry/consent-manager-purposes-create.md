@@ -10,14 +10,14 @@ const consentManagerRegistry = new sdk.ConsentManagerRegistry(client);
 
 const result = await consentManagerRegistry.consentManagerPurposesCreate({
     code: 'statistics',
-    legalBasis: sdk.LegalBasis.Consent,
+    legalBasis: sdk.PurposeCreateRequestLegalBasis.Consent,
     name: {
         "de": "Statistik",
         "en": "Statistics"
     },
     createdAt: '', // optional
     description: null, // optional
-    googleSignals: [sdk.GoogleSignals.AnalyticsStorage], // optional
+    googleSignals: [sdk.PurposeCreateRequestGoogleSignals.AnalyticsStorage], // optional
     id: '', // optional
     isActive: true, // optional
     position: 1, // optional

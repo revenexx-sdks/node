@@ -115,7 +115,7 @@ const result = await classificationsReleases.classificationsReleasesCompare({
     from: '9.0', // optional
     to: '10.0', // optional
     kind: sdk.ClassificationsReleasesCompareKind.Classes, // optional
-    change: sdk.Change.New, // optional
+    change: sdk.ClassificationsReleasesCompareChange.New, // optional
     q: '', // optional
     lang: '', // optional
     page: 1, // optional

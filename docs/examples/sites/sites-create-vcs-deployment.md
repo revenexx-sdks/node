@@ -11,7 +11,7 @@ const sites = new sdk.Sites(client);
 const result = await sites.sitesCreateVcsDeployment({
     siteId: '',
     reference: 'main',
-    type: sdk.CubesCreateVcsDeploymentType.Branch,
+    type: sdk.SitesCreateVcsDeploymentType.Branch,
     activate: true // optional
 });
 ```
