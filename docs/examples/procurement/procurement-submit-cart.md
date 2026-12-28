@@ -9,9 +9,13 @@ const client = new sdk.Client()
 const procurement = new sdk.Procurement(client);
 
 const result = await procurement.procurementSubmitCart({
-    cartId: '',
+    cartId: '', // optional
     costCenterId: '', // optional
     customerOrderNumber: '', // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    calculationId: '', // optional
+    metadata: {}, // optional
+    placedByRep: '', // optional
+    userData: {} // optional
 });
 ```

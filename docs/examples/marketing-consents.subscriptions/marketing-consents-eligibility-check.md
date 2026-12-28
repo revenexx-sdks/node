@@ -10,7 +10,7 @@ const marketingConsentsSubscriptions = new sdk.MarketingConsentsSubscriptions(cl
 
 const result = await marketingConsentsSubscriptions.marketingConsentsEligibilityCheck({
     recipients: [],
-    subscriptionType: 'newsletter',
+    subscriptionType: 'newsletter', // optional
     channel: sdk.EligibilityRequestChannel.Email, // optional
     idempotencyKey: '' // optional
 });

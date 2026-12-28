@@ -103,6 +103,7 @@ const result = await orders.ordersPlace({
     }, // optional
     surcharges: [], // optional
     idempotencyKey: '', // optional
-    charges: [] // optional
+    charges: [], // optional
+    checkout: {} // optional
 });
 ```

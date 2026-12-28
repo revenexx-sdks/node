@@ -10,6 +10,7 @@ export class JourneysVocabularies {
     }
 
     /**
+     * Lists the closed lists this app enforces, such as journey statuses, triggers and step kinds. The values are not included; read one list by name for them.
      *
      * @throws {RevenexxException}
      * @returns {Promise<Models.JourneysVocabularyIndex>}
@@ -33,6 +34,7 @@ export class JourneysVocabularies {
     }
 
     /**
+     * Returns one list with its values in display order, each with its stored key, its titles and a tone. An unknown name answers 404.
      *
      * @param {string} params.name - e.g. step-kinds
      * @throws {RevenexxException}

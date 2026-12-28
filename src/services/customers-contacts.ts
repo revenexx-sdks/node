@@ -169,11 +169,12 @@ export class CustomersContacts {
      * @param {number} params.limit - Page size (default 50, max 200).
      * @param {number} params.offset - Row offset for pagination (default 0).
      * @param {string} params.order - Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. Anything else is refused with 400.
+     * @param {string} params.deletionRequestedAt - Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the person closed their own account (POST /customers/my/account/close). They are deleted for good thirty days later at the latest, whatever the trash retention says. Null when the merchant deleted them, and cleared by a restore. Server-owned.
      * @throws {RevenexxException}
      * @returns {Promise<{}>}
      */
-    customersContactsList(params?: { id?: string, organizationId?: string, email?: string, username?: string, firstName?: string, lastName?: string, phone?: string, jobTitle?: string, salutation?: string, role?: string, status?: CustomersContactsListStatus, shopAccess?: CustomersContactsListShopAccess, invitedAt?: string, accessBlockedReason?: string, orderApprovalMode?: OrderApprovalMode, orderApprovalLimit?: number, registrationStatus?: RegistrationStatus, registrationDecidedAt?: string, registrationDecidedBy?: string, registrationReason?: string, locale?: string, consentMarketing?: boolean, lifecycleStage?: string, lifecycleChangedAt?: string, leadSource?: LeadSource, leadSourceRef?: string, ownerId?: string, leadScore?: number, consentMarketingSyncedAt?: string, isPrimary?: boolean, externalUserId?: string, externalId?: string, sourceSyncedAt?: string, deletedAt?: string, deletedBy?: string, deletedById?: string, trashBatch?: string, purgeAt?: string, purgeBlockedReason?: string, createdAt?: string, updatedAt?: string, trashed?: Trashed, limit?: number, offset?: number, order?: string }): Promise<{}> {
-        Client.onlyParams(arguments, ['id', 'organizationId', 'email', 'username', 'firstName', 'lastName', 'phone', 'jobTitle', 'salutation', 'role', 'status', 'shopAccess', 'invitedAt', 'accessBlockedReason', 'orderApprovalMode', 'orderApprovalLimit', 'registrationStatus', 'registrationDecidedAt', 'registrationDecidedBy', 'registrationReason', 'locale', 'consentMarketing', 'lifecycleStage', 'lifecycleChangedAt', 'leadSource', 'leadSourceRef', 'ownerId', 'leadScore', 'consentMarketingSyncedAt', 'isPrimary', 'externalUserId', 'externalId', 'sourceSyncedAt', 'deletedAt', 'deletedBy', 'deletedById', 'trashBatch', 'purgeAt', 'purgeBlockedReason', 'createdAt', 'updatedAt', 'trashed', 'limit', 'offset', 'order']);
+    customersContactsList(params?: { id?: string, organizationId?: string, email?: string, username?: string, firstName?: string, lastName?: string, phone?: string, jobTitle?: string, salutation?: string, role?: string, status?: CustomersContactsListStatus, shopAccess?: CustomersContactsListShopAccess, invitedAt?: string, accessBlockedReason?: string, orderApprovalMode?: OrderApprovalMode, orderApprovalLimit?: number, registrationStatus?: RegistrationStatus, registrationDecidedAt?: string, registrationDecidedBy?: string, registrationReason?: string, locale?: string, consentMarketing?: boolean, lifecycleStage?: string, lifecycleChangedAt?: string, leadSource?: LeadSource, leadSourceRef?: string, ownerId?: string, leadScore?: number, consentMarketingSyncedAt?: string, isPrimary?: boolean, externalUserId?: string, externalId?: string, sourceSyncedAt?: string, deletedAt?: string, deletedBy?: string, deletedById?: string, trashBatch?: string, purgeAt?: string, purgeBlockedReason?: string, createdAt?: string, updatedAt?: string, trashed?: Trashed, limit?: number, offset?: number, order?: string, deletionRequestedAt?: string }): Promise<{}> {
+        Client.onlyParams(arguments, ['id', 'organizationId', 'email', 'username', 'firstName', 'lastName', 'phone', 'jobTitle', 'salutation', 'role', 'status', 'shopAccess', 'invitedAt', 'accessBlockedReason', 'orderApprovalMode', 'orderApprovalLimit', 'registrationStatus', 'registrationDecidedAt', 'registrationDecidedBy', 'registrationReason', 'locale', 'consentMarketing', 'lifecycleStage', 'lifecycleChangedAt', 'leadSource', 'leadSourceRef', 'ownerId', 'leadScore', 'consentMarketingSyncedAt', 'isPrimary', 'externalUserId', 'externalId', 'sourceSyncedAt', 'deletedAt', 'deletedBy', 'deletedById', 'trashBatch', 'purgeAt', 'purgeBlockedReason', 'createdAt', 'updatedAt', 'trashed', 'limit', 'offset', 'order', 'deletionRequestedAt']);
         const id = params?.id;
         const organizationId = params?.organizationId;
         const email = params?.email;
@@ -219,6 +220,7 @@ export class CustomersContacts {
         const limit = params?.limit;
         const offset = params?.offset;
         const order = params?.order;
+        const deletionRequestedAt = params?.deletionRequestedAt;
 
 
         const apiPath = '/v1/customers/contacts';
@@ -263,6 +265,7 @@ export class CustomersContacts {
         Client.appendQuery(uri, "trash_batch", trashBatch);
         Client.appendQuery(uri, "purge_at", purgeAt);
         Client.appendQuery(uri, "purge_blocked_reason", purgeBlockedReason);
+        Client.appendQuery(uri, "deletion_requested_at", deletionRequestedAt);
         Client.appendQuery(uri, "created_at", createdAt);
         Client.appendQuery(uri, "updated_at", updatedAt);
         Client.appendQuery(uri, "trashed", trashed);
@@ -1252,6 +1255,50 @@ Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up t
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
+            "accept": "application/json",
+        }
+        if (typeof idempotencyKey !== 'undefined') {
+            apiHeaders["Idempotency-Key"] = Client.simpleValue(idempotencyKey, false, false);
+        }
+
+        return this.client.call(
+            'post',
+            uri,
+            apiHeaders,
+            apiPayload,
+        );
+    }
+
+    /**
+     * The buyer leaves. They are signed out everywhere, cannot sign in any more and are gone from every list at once; what is stored about them is deleted for good when the tenant's trash retention runs out, thirty days later at the latest. Until then the merchant can restore the person. Their company, its orders and its documents stay. The call names nobody: it closes the account of the buyer the session belongs to.
+     *
+     * @param {boolean} params.confirm - Must be `true`: the buyer was told what happens and agreed.
+     * @param {string} params.idempotencyKey - Makes a retried write safe. An opaque key of 1 to 255 visible ASCII characters, made by the caller for one request (an outbox item's id, say), unique per tenant, credential and acting person.
+
+The first call with a key runs. A later call with the same key and the same request (method, route, query and body) is answered with the first call's answer, marked `Idempotent-Replayed: true`, and does not reach the app again. The same key with another request is `422 idempotency_key_reuse`; a call while the first is still running is `409 idempotency_key_in_use` with `Retry-After`.
+
+Answers are kept 24 hours from the first call, for `2xx` and `4xx` only and up to 1 MB: after a `5xx` a retry with the same key runs again. The key is passed on to the app.
+     * @throws {RevenexxException}
+     * @returns {Promise<Models.AccountCloseResult>}
+     */
+    customersMyAccountClose(params: { confirm: boolean, idempotencyKey?: string }): Promise<Models.AccountCloseResult> {
+        Client.onlyParams(arguments, ['confirm', 'idempotencyKey']);
+        const confirm = params?.confirm;
+        const idempotencyKey = params?.idempotencyKey;
+
+        if (typeof confirm === 'undefined') {
+            throw new RevenexxException('Missing required parameter: "confirm"');
+        }
+
+        const apiPath = '/v1/customers/my/account/close';
+        const apiPayload: Payload = {};
+        if (typeof confirm !== 'undefined') {
+            apiPayload['confirm'] = confirm;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            "content-type": "application/json",
             "accept": "application/json",
         }
         if (typeof idempotencyKey !== 'undefined') {

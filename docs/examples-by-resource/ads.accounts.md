@@ -32,7 +32,12 @@ const result = await adsAccounts.adsAccountsList({
     deletedBy: '', // optional
     deletedById: '', // optional
     trashBatch: '', // optional
-    purgeBlockedReason: '' // optional
+    purgeBlockedReason: '', // optional
+    connectionSource: '', // optional
+    managerAccountId: '', // optional
+    customerTermsAccepted: '', // optional
+    problem: '', // optional
+    spendThrough: '' // optional
 });
 ```
 
@@ -66,7 +71,8 @@ const result = await adsAccounts.adsAccountsCreate({
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99, // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    customerTermsAccepted: true // optional
 });
 ```
 
@@ -178,6 +184,28 @@ const result = await adsAccounts.adsAccountsUpdate({
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99, // optional
+    idempotencyKey: '', // optional
+    customerTermsAccepted: true // optional
+});
+```
+
+## ads-accounts-connect
+
+Use the own login for an ad account that is already here
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const adsAccounts = new sdk.AdsAccounts(client);
+
+const result = await adsAccounts.adsAccountsConnect({
+    id: '',
+    data: {},
     idempotencyKey: '' // optional
 });
 ```
@@ -198,6 +226,27 @@ const adsAccounts = new sdk.AdsAccounts(client);
 
 const result = await adsAccounts.adsAccountsRestore({
     id: '',
+    idempotencyKey: '' // optional
+});
+```
+
+## ads-accounts-import-spend
+
+Import the daily spend of an ad account now
+
+```javascript
+const sdk = require('@revenexx/node');
+
+const client = new sdk.Client()
+    .setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    .setTenant('<TENANT_SLUG>') // Your tenant slug
+    .setApiKeyAuth('<API_KEY>'); // A gateway-managed scoped API key (rvxk_…).
+
+const adsAccounts = new sdk.AdsAccounts(client);
+
+const result = await adsAccounts.adsAccountsImportSpend({
+    id: '',
+    data: {},
     idempotencyKey: '' // optional
 });
 ```
